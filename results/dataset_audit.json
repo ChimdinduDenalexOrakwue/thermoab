@@ -1,0 +1,240 @@
+{
+  "datasets": {
+    "GDPa1": {
+      "source": "ginkgobioworks/abdev-benchmark (GDPa1_v1.2_20250814.csv)",
+      "rows": 246,
+      "unique_fv": 245,
+      "duplicate_fv_note": "iscalimab & lucatumumab share identical VH+VL, both in fold 1",
+      "hc_subtypes": {
+        "IgG1": 169,
+        "IgG4": 46,
+        "IgG2": 31
+      },
+      "lc_subtypes": {
+        "Kappa": 217,
+        "Lambda": 29
+      },
+      "abb3_pdb_coverage": "244/246",
+      "assays": {
+        "HIC": {
+          "n": 242,
+          "missing": 4,
+          "min": 2.43,
+          "median": 2.7375,
+          "mean": 2.8211,
+          "std": 0.3378,
+          "max": 4.5
+        },
+        "Tm2": {
+          "n": 193,
+          "missing": 53,
+          "min": 75.01,
+          "median": 82.8,
+          "mean": 82.1645,
+          "std": 3.006,
+          "max": 88.57
+        },
+        "Titer": {
+          "n": 239,
+          "missing": 7,
+          "min": 34.26,
+          "median": 224.95,
+          "mean": 240.6328,
+          "std": 122.7767,
+          "max": 781.93
+        },
+        "PR_CHO": {
+          "n": 197,
+          "missing": 49,
+          "min": 0.0,
+          "median": 0.1243,
+          "mean": 0.1723,
+          "std": 0.1564,
+          "max": 0.547
+        },
+        "AC-SINS_pH7.4": {
+          "n": 242,
+          "missing": 4,
+          "min": -1.875,
+          "median": 1.625,
+          "mean": 6.4236,
+          "std": 8.7657,
+          "max": 29.5
+        },
+        "AC-SINS_pH6.0": {
+          "n": 242,
+          "missing": 4,
+          "min": -0.4,
+          "median": 0.85,
+          "mean": 2.2935,
+          "std": 4.8858,
+          "max": 30.6
+        },
+        "PR_Ova": {
+          "n": 197,
+          "missing": 49,
+          "min": 0.0,
+          "median": 0.1005,
+          "mean": 0.1145,
+          "std": 0.1315,
+          "max": 0.6037
+        },
+        "SMAC": {
+          "n": 242,
+          "missing": 4,
+          "min": 2.615,
+          "median": 2.75,
+          "mean": 2.9896,
+          "std": 0.932,
+          "max": 10.0
+        },
+        "HAC": {
+          "n": 94,
+          "missing": 152,
+          "min": 1.005,
+          "median": 3.785,
+          "mean": 3.4678,
+          "std": 1.2,
+          "max": 6.53
+        },
+        "Tonset": {
+          "n": 234,
+          "missing": 12,
+          "min": 54.31,
+          "median": 60.82,
+          "mean": 60.6894,
+          "std": 2.5949,
+          "max": 73.26
+        },
+        "Tm1": {
+          "n": 234,
+          "missing": 12,
+          "min": 64.05,
+          "median": 70.53,
+          "mean": 70.712,
+          "std": 2.1378,
+          "max": 81.43
+        },
+        "Purity": {
+          "n": 242,
+          "missing": 4,
+          "min": 61.54,
+          "median": 99.335,
+          "mean": 97.9088,
+          "std": 4.9095,
+          "max": 100.0
+        },
+        "SEC %Monomer": {
+          "n": 242,
+          "missing": 4,
+          "min": 75.3,
+          "median": 97.445,
+          "mean": 95.8181,
+          "std": 3.9628,
+          "max": 100.0
+        }
+      }
+    },
+    "Jain2017": {
+      "source": "Graylab/FLAb (Jain et al. 2017 PNAS, 12 biophysical assays)",
+      "rows": 137,
+      "unique_fv": 137,
+      "exact_overlap_with_GDPa1": 135,
+      "abb3_pdb_coverage": "133/137",
+      "assays": {
+        "ACSINS": 137,
+        "HIC": 137,
+        "PSR": 137,
+        "BVP_ELISA": 137,
+        "ELISA": 137,
+        "CIC": 137,
+        "SMAC": 137,
+        "CSI_BLI": 137,
+        "SGAC_SINS": 137,
+        "SAS": 137,
+        "HEK_Titer": 137,
+        "Fab_Tm": 137
+      }
+    },
+    "Jain2024": {
+      "source": "Graylab/FLAb (Jain et al. 2024, 12 assays incl. tg32 PK)",
+      "rows": 43,
+      "unique_fv": 43,
+      "exact_overlap_with_GDPa1": 0,
+      "max_fv_id_to_GDPa1_max": 0.9478,
+      "count_lt_90pct_id_to_GDPa1": 33
+    },
+    "Jetha2019_HIC": {
+      "source": "Graylab/FLAb (jetha2019homology_RT.csv)",
+      "rows": 97,
+      "max_fv_id_to_GDPa1_max": 0.8943,
+      "count_lt_90pct_id_to_GDPa1": 97
+    },
+    "Kraft2019_Heparin": {
+      "source": "Graylab/FLAb",
+      "rows": 128
+    },
+    "Jain2023_Heparin": {
+      "source": "Graylab/FLAb",
+      "rows": 130
+    },
+    "Garbinski2023": {
+      "rows_tm1": 86,
+      "rows_exp": 94
+    }
+  },
+  "cross_dataset_disjoint_counts": {
+    "GDPa1_not_exact_in_Jain2017": 111,
+    "GDPa1_lt_90pct_id_to_Jain2017": 103,
+    "GDPa1_lt_85pct_id_to_Jain2017": 79,
+    "Jain2024_lt_95pct_id_to_GDPa1": 43,
+    "Jain2024_lt_90pct_id_to_GDPa1": 33
+  },
+  "interlab_experimental_ceilings": {
+    "HIC_vs_Jain2017_HIC": {
+      "n": 131,
+      "spearman": 0.9679,
+      "p_value": 2.889e-79
+    },
+    "AC-SINS_pH7.4_vs_Jain2017_ACSINS": {
+      "n": 131,
+      "spearman": 0.8901,
+      "p_value": 7.503e-46
+    },
+    "AC-SINS_pH6.0_vs_Jain2017_ACSINS": {
+      "n": 131,
+      "spearman": 0.6575,
+      "p_value": 1.468e-17
+    },
+    "PR_CHO_vs_Jain2017_PSR": {
+      "n": 108,
+      "spearman": 0.6508,
+      "p_value": 2.447e-14
+    },
+    "PR_Ova_vs_Jain2017_PSR": {
+      "n": 108,
+      "spearman": 0.584,
+      "p_value": 3.262e-11
+    },
+    "SMAC_vs_Jain2017_SMAC": {
+      "n": 131,
+      "spearman": 0.9116,
+      "p_value": 1.221e-51
+    },
+    "Titer_vs_Jain2017_HEK_Titer": {
+      "n": 129,
+      "spearman": 0.3255,
+      "p_value": 0.0001673
+    },
+    "Tm2_vs_Jain2017_Fab_Tm": {
+      "n": 104,
+      "spearman": -0.0608,
+      "p_value": 0.54
+    },
+    "Tm1_vs_Jain2017_Fab_Tm": {
+      "n": 129,
+      "spearman": 0.0878,
+      "p_value": 0.3225
+    }
+  }
+}

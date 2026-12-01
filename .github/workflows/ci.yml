@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    name: Python ${{ matrix.python-version }} (pure-stdlib + wheel)
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.9", "3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - run: uv python install ${{ matrix.python-version }}
+      - name: Pure-stdlib pytest suite (zero external dependencies)
+        run: uv run --isolated --no-project --python ${{ matrix.python-version }} --with-editable . --with pytest pytest -v tests/test_thermoab.py
+      - name: Pure -S stdlib 1D import & scoring smoke test
+        env:
+          PYTHONPATH: src
+        run: |
+          uv run --isolated --no-project --python ${{ matrix.python-version }} python -S -c "
+          import math
+          from thermoab import score_antibody_seq
+          vh = 'EVQLVESGGGLVQPGRSLRLSCAASGFTFDDYAMHWVRQAPGKGLEWVSAITWNSGHIDYADSVEGRFTISRDNAKNSLYLQMNSLRAEDTAVYYCAKVSYLSTASSLDYWGQGTLVTVSS'
+          vl = 'DIQMTQSPSSLSASVGDRVTITCRASQGIRNYLAWYQQKPGKAPKLLIYAASTLQSGVPSRFSGSGSGTDFTLTISSLQPEDVATYYCQRYNRAPYTFGQGTKVEIK'
+          p = score_antibody_seq(vh, vl)
+          assert len(p) >= 100 and all(math.isfinite(v) for v in p.values())
+          assert 6.0 < p['pi_fv'] < 10.0
+          print(f'pure-stdlib -S ok: features={len(p)}, pi_fv={p[\"pi_fv\"]:.4f}, zs_hic_seq={p[\"zs_hic_seq\"]:.4f}')
+          "
+      - name: Full ML fusion & 3D import test suite (Python 3.12)
+        if: matrix.python-version == '3.12'
+        run: uv run --isolated --no-project --python 3.12 --with-editable . --with pytest --with numpy --with scipy --with scikit-learn pytest -v tests/test_thermoab.py
+      - name: Build sdist/wheel and smoke-test wheel install
+        if: matrix.python-version == '3.12'
+        run: |
+          uv build
+          uv run --isolated --no-project --python 3.12 --with dist/*.whl python -c "
+          from thermoab import score_antibody_seq, segment_vh, segment_vl
+          vh = 'EVQLVESGGGLVQPGRSLRLSCAASGFTFDDYAMHWVRQAPGKGLEWVSAITWNSGHIDYADSVEGRFTISRDNAKNSLYLQMNSLRAEDTAVYYCAKVSYLSTASSLDYWGQGTLVTVSS'
+          vl = 'DIQMTQSPSSLSASVGDRVTITCRASQGIRNYLAWYQQKPGKAPKLLIYAASTLQSGVPSRFSGSGSGTDFTLTISSLQPEDVATYYCQRYNRAPYTFGQGTKVEIK'
+          p = score_antibody_seq(vh, vl)
+          assert segment_vh(vh).cdr3 == 'AKVSYLSTASSLDY'
+          print('wheel ok:', round(p['pi_fv'], 4), round(p['zs_acsins_74_seq'], 4))
+          "

@@ -1,0 +1,4578 @@
+{
+  "official_abdev_baselines": {
+    "ablang2_elastic_net": {
+      "HIC": 0.442,
+      "Tm2": 0.0907,
+      "Titer": 0.3269,
+      "PR_CHO": 0.3815,
+      "AC-SINS_pH7.4": 0.5344,
+      "Mean5": 0.3551
+    },
+    "aggrescan3d": {
+      "HIC": 0.4228,
+      "PR_CHO": 0.1354
+    },
+    "antifold": {
+      "Tm2": 0.1218,
+      "Titer": 0.1879
+    },
+    "deepsp_ridge": {
+      "HIC": 0.5322,
+      "Tm2": 0.0289,
+      "Titer": 0.095,
+      "PR_CHO": 0.3388,
+      "AC-SINS_pH7.4": 0.3524,
+      "Mean5": 0.2695
+    },
+    "deepviscosity": {
+      "HIC": 0.1806
+    },
+    "esm2_ridge": {
+      "HIC": 0.4187,
+      "Tm2": -0.0996,
+      "Titer": 0.208,
+      "PR_CHO": 0.4786,
+      "AC-SINS_pH7.4": 0.3724,
+      "Mean5": 0.2756
+    },
+    "esm2_tap_rf": {
+      "HIC": 0.2913,
+      "Tm2": 0.2733,
+      "Titer": 0.1591,
+      "PR_CHO": 0.2369,
+      "AC-SINS_pH7.4": 0.2664,
+      "Mean5": 0.2454
+    },
+    "esm2_tap_ridge": {
+      "HIC": 0.4138,
+      "Tm2": 0.2455,
+      "Titer": 0.2233,
+      "PR_CHO": 0.522,
+      "AC-SINS_pH7.4": 0.4416,
+      "Mean5": 0.3693
+    },
+    "esm2_tap_xgb": {
+      "HIC": 0.2776,
+      "Tm2": 0.2877,
+      "Titer": 0.0584,
+      "PR_CHO": 0.1835,
+      "AC-SINS_pH7.4": 0.2039,
+      "Mean5": 0.2022
+    },
+    "moe_baseline": {
+      "HIC": 0.6446,
+      "Tm2": 0.0873,
+      "Titer": 0.2237,
+      "PR_CHO": 0.3638,
+      "AC-SINS_pH7.4": 0.4656,
+      "Mean5": 0.357
+    },
+    "onehot_ridge": {
+      "HIC": 0.2201,
+      "Tm2": 0.0328,
+      "Titer": 0.193,
+      "PR_CHO": 0.2548,
+      "AC-SINS_pH7.4": 0.2074,
+      "Mean5": 0.1816
+    },
+    "piggen": {
+      "HIC": 0.3297,
+      "Tm2": -0.0968,
+      "Titer": 0.2439,
+      "PR_CHO": 0.493,
+      "AC-SINS_pH7.4": 0.3902,
+      "Mean5": 0.272
+    },
+    "random_predictor": {
+      "HIC": 0.0084,
+      "Tm2": -0.0561,
+      "Titer": 0.0494,
+      "PR_CHO": -0.0658,
+      "AC-SINS_pH7.4": -0.0809,
+      "Mean5": -0.029
+    },
+    "saprot_vh": {
+      "PR_CHO": 0.3255,
+      "Tm2": 0.1925
+    },
+    "saprot_vh_vl": {
+      "HIC": 0.364,
+      "Tm2": -0.0985,
+      "Titer": 0.2852,
+      "PR_CHO": 0.5031,
+      "AC-SINS_pH7.4": 0.3609,
+      "Mean5": 0.2829
+    },
+    "tap_linear": {
+      "HIC": 0.2314,
+      "Tm2": -0.1454,
+      "Titer": 0.0267,
+      "PR_CHO": 0.07,
+      "AC-SINS_pH7.4": 0.2743,
+      "Mean5": 0.0914
+    },
+    "tap_single_features": {
+      "AC-SINS_pH7.4": 0.351,
+      "HIC": 0.2451,
+      "PR_CHO": 0.1531,
+      "Titer": 0.1424
+    }
+  },
+  "zero_shot": {
+    "GDPa1": {
+      "HIC": {
+        "ThermoAb_ZS_Seq": {
+          "n": 242,
+          "spearman": 0.3671,
+          "spearman_ci95_lo": 0.2483,
+          "spearman_ci95_hi": 0.4722,
+          "pearson": 0.3626,
+          "roc_auc": 0.708
+        },
+        "ThermoAb_ZS_3D": {
+          "n": 242,
+          "spearman": 0.5345,
+          "spearman_ci95_lo": 0.4306,
+          "spearman_ci95_hi": 0.6244,
+          "pearson": 0.5359,
+          "roc_auc": 0.8348
+        },
+        "ThermoAb_ZS_3D_strict244": {
+          "n": 242,
+          "spearman": 0.5345,
+          "spearman_ci95_lo": 0.4306,
+          "spearman_ci95_hi": 0.6244,
+          "pearson": 0.5359,
+          "roc_auc": 0.8348
+        },
+        "AbLang2_PLL": {
+          "n": 242,
+          "spearman": -0.0296,
+          "spearman_ci95_lo": -0.1532,
+          "spearman_ci95_hi": 0.0964,
+          "pearson": -0.0053,
+          "roc_auc": 0.5314
+        },
+        "ThermoAb_ZS_Hybrid": {
+          "n": 242,
+          "spearman": 0.5345,
+          "spearman_ci95_lo": 0.4306,
+          "spearman_ci95_hi": 0.6244,
+          "pearson": 0.5359,
+          "roc_auc": 0.8348
+        }
+      },
+      "PR_CHO": {
+        "ThermoAb_ZS_Seq": {
+          "n": 197,
+          "spearman": 0.3824,
+          "spearman_ci95_lo": 0.259,
+          "spearman_ci95_hi": 0.4946,
+          "pearson": 0.4014,
+          "roc_auc": 0.7317
+        },
+        "ThermoAb_ZS_3D": {
+          "n": 197,
+          "spearman": 0.4218,
+          "spearman_ci95_lo": 0.3008,
+          "spearman_ci95_hi": 0.5327,
+          "pearson": 0.4154,
+          "roc_auc": 0.7403
+        },
+        "ThermoAb_ZS_3D_strict244": {
+          "n": 197,
+          "spearman": 0.4218,
+          "spearman_ci95_lo": 0.3008,
+          "spearman_ci95_hi": 0.5327,
+          "pearson": 0.4154,
+          "roc_auc": 0.7403
+        },
+        "AbLang2_PLL": {
+          "n": 197,
+          "spearman": 0.0101,
+          "spearman_ci95_lo": -0.1301,
+          "spearman_ci95_hi": 0.1605,
+          "pearson": 0.0004,
+          "roc_auc": 0.4944
+        },
+        "ThermoAb_ZS_Hybrid": {
+          "n": 197,
+          "spearman": 0.4218,
+          "spearman_ci95_lo": 0.3008,
+          "spearman_ci95_hi": 0.5327,
+          "pearson": 0.4154,
+          "roc_auc": 0.7403
+        }
+      },
+      "AC-SINS_pH7.4": {
+        "ThermoAb_ZS_Seq": {
+          "n": 242,
+          "spearman": 0.3794,
+          "spearman_ci95_lo": 0.2641,
+          "spearman_ci95_hi": 0.4801,
+          "pearson": 0.3699,
+          "roc_auc": 0.7126
+        },
+        "ThermoAb_ZS_3D": {
+          "n": 242,
+          "spearman": 0.5518,
+          "spearman_ci95_lo": 0.4575,
+          "spearman_ci95_hi": 0.6362,
+          "pearson": 0.4971,
+          "roc_auc": 0.7868
+        },
+        "ThermoAb_ZS_3D_strict244": {
+          "n": 242,
+          "spearman": 0.5518,
+          "spearman_ci95_lo": 0.4575,
+          "spearman_ci95_hi": 0.6362,
+          "pearson": 0.4971,
+          "roc_auc": 0.7868
+        },
+        "AbLang2_PLL": {
+          "n": 242,
+          "spearman": 0.1122,
+          "spearman_ci95_lo": -0.006,
+          "spearman_ci95_hi": 0.2267,
+          "pearson": 0.1126,
+          "roc_auc": 0.5774
+        },
+        "ThermoAb_ZS_Hybrid": {
+          "n": 242,
+          "spearman": 0.5518,
+          "spearman_ci95_lo": 0.4575,
+          "spearman_ci95_hi": 0.6362,
+          "pearson": 0.4971,
+          "roc_auc": 0.7868
+        }
+      },
+      "Tm2": {
+        "ThermoAb_ZS_Seq": {
+          "n": 193,
+          "spearman": 0.0641,
+          "spearman_ci95_lo": -0.0808,
+          "spearman_ci95_hi": 0.2024,
+          "pearson": 0.1208,
+          "roc_auc": 0.5731
+        },
+        "ThermoAb_ZS_3D": {
+          "n": 193,
+          "spearman": 0.0582,
+          "spearman_ci95_lo": -0.077,
+          "spearman_ci95_hi": 0.1877,
+          "pearson": 0.0583,
+          "roc_auc": 0.5064
+        },
+        "ThermoAb_ZS_3D_strict244": {
+          "n": 193,
+          "spearman": 0.0582,
+          "spearman_ci95_lo": -0.077,
+          "spearman_ci95_hi": 0.1877,
+          "pearson": 0.0583,
+          "roc_auc": 0.5064
+        },
+        "AbLang2_PLL": {
+          "n": 193,
+          "spearman": 0.0225,
+          "spearman_ci95_lo": -0.1227,
+          "spearman_ci95_hi": 0.1606,
+          "pearson": 0.0409,
+          "roc_auc": 0.5175
+        },
+        "ThermoAb_ZS_Hybrid": {
+          "n": 193,
+          "spearman": 0.0225,
+          "spearman_ci95_lo": -0.1227,
+          "spearman_ci95_hi": 0.1606,
+          "pearson": 0.0409,
+          "roc_auc": 0.5175
+        }
+      },
+      "Titer": {
+        "ThermoAb_ZS_Seq": {
+          "n": 239,
+          "spearman": 0.0383,
+          "spearman_ci95_lo": -0.0973,
+          "spearman_ci95_hi": 0.1695,
+          "pearson": 0.0303,
+          "roc_auc": 0.5686
+        },
+        "ThermoAb_ZS_3D": {
+          "n": 239,
+          "spearman": -0.1304,
+          "spearman_ci95_lo": -0.256,
+          "spearman_ci95_hi": -0.002,
+          "pearson": -0.1693,
+          "roc_auc": 0.4304
+        },
+        "ThermoAb_ZS_3D_strict244": {
+          "n": 239,
+          "spearman": -0.1304,
+          "spearman_ci95_lo": -0.256,
+          "spearman_ci95_hi": -0.002,
+          "pearson": -0.1693,
+          "roc_auc": 0.4304
+        },
+        "AbLang2_PLL": {
+          "n": 239,
+          "spearman": -0.0312,
+          "spearman_ci95_lo": -0.153,
+          "spearman_ci95_hi": 0.0911,
+          "pearson": -0.064,
+          "roc_auc": 0.5222
+        },
+        "ThermoAb_ZS_Hybrid": {
+          "n": 239,
+          "spearman": -0.0312,
+          "spearman_ci95_lo": -0.153,
+          "spearman_ci95_hi": 0.0911,
+          "pearson": -0.064,
+          "roc_auc": 0.5222
+        }
+      },
+      "AC-SINS_pH6.0": {
+        "ThermoAb_ZS_Seq": {
+          "n": 242,
+          "spearman": 0.2425,
+          "spearman_ci95_lo": 0.1209,
+          "spearman_ci95_hi": 0.3583,
+          "pearson": 0.2239,
+          "roc_auc": null
+        },
+        "ThermoAb_ZS_3D": {
+          "n": 242,
+          "spearman": 0.397,
+          "spearman_ci95_lo": 0.2852,
+          "spearman_ci95_hi": 0.4971,
+          "pearson": 0.2964,
+          "roc_auc": null
+        },
+        "ThermoAb_ZS_3D_strict244": {
+          "n": 242,
+          "spearman": 0.397,
+          "spearman_ci95_lo": 0.2852,
+          "spearman_ci95_hi": 0.4971,
+          "pearson": 0.2964,
+          "roc_auc": null
+        },
+        "AbLang2_PLL": {
+          "n": 242,
+          "spearman": 0.0732,
+          "spearman_ci95_lo": -0.0489,
+          "spearman_ci95_hi": 0.192,
+          "pearson": 0.0375,
+          "roc_auc": null
+        },
+        "ThermoAb_ZS_Hybrid": {
+          "n": 242,
+          "spearman": 0.397,
+          "spearman_ci95_lo": 0.2852,
+          "spearman_ci95_hi": 0.4971,
+          "pearson": 0.2964,
+          "roc_auc": null
+        }
+      },
+      "PR_Ova": {
+        "ThermoAb_ZS_Seq": {
+          "n": 197,
+          "spearman": 0.5267,
+          "spearman_ci95_lo": 0.423,
+          "spearman_ci95_hi": 0.6135,
+          "pearson": 0.5012,
+          "roc_auc": null
+        },
+        "ThermoAb_ZS_3D": {
+          "n": 197,
+          "spearman": 0.5239,
+          "spearman_ci95_lo": 0.4091,
+          "spearman_ci95_hi": 0.6251,
+          "pearson": 0.5023,
+          "roc_auc": null
+        },
+        "ThermoAb_ZS_3D_strict244": {
+          "n": 197,
+          "spearman": 0.5239,
+          "spearman_ci95_lo": 0.4091,
+          "spearman_ci95_hi": 0.6251,
+          "pearson": 0.5023,
+          "roc_auc": null
+        },
+        "AbLang2_PLL": {
+          "n": 197,
+          "spearman": 0.0495,
+          "spearman_ci95_lo": -0.0885,
+          "spearman_ci95_hi": 0.1873,
+          "pearson": -0.001,
+          "roc_auc": null
+        },
+        "ThermoAb_ZS_Hybrid": {
+          "n": 197,
+          "spearman": 0.5239,
+          "spearman_ci95_lo": 0.4091,
+          "spearman_ci95_hi": 0.6251,
+          "pearson": 0.5023,
+          "roc_auc": null
+        }
+      },
+      "SMAC": {
+        "ThermoAb_ZS_Seq": {
+          "n": 242,
+          "spearman": 0.3396,
+          "spearman_ci95_lo": 0.2179,
+          "spearman_ci95_hi": 0.4508,
+          "pearson": 0.2672,
+          "roc_auc": null
+        },
+        "ThermoAb_ZS_3D": {
+          "n": 242,
+          "spearman": 0.5059,
+          "spearman_ci95_lo": 0.4036,
+          "spearman_ci95_hi": 0.5972,
+          "pearson": 0.3566,
+          "roc_auc": null
+        },
+        "ThermoAb_ZS_3D_strict244": {
+          "n": 242,
+          "spearman": 0.5059,
+          "spearman_ci95_lo": 0.4036,
+          "spearman_ci95_hi": 0.5972,
+          "pearson": 0.3566,
+          "roc_auc": null
+        },
+        "AbLang2_PLL": {
+          "n": 242,
+          "spearman": 0.0096,
+          "spearman_ci95_lo": -0.1273,
+          "spearman_ci95_hi": 0.1403,
+          "pearson": 0.1312,
+          "roc_auc": null
+        },
+        "ThermoAb_ZS_Hybrid": {
+          "n": 242,
+          "spearman": 0.5059,
+          "spearman_ci95_lo": 0.4036,
+          "spearman_ci95_hi": 0.5972,
+          "pearson": 0.3566,
+          "roc_auc": null
+        }
+      },
+      "HAC": {
+        "ThermoAb_ZS_Seq": {
+          "n": 94,
+          "spearman": 0.7138,
+          "spearman_ci95_lo": 0.5962,
+          "spearman_ci95_hi": 0.8002,
+          "pearson": 0.6513,
+          "roc_auc": null
+        },
+        "ThermoAb_ZS_3D": {
+          "n": 94,
+          "spearman": 0.7687,
+          "spearman_ci95_lo": 0.6596,
+          "spearman_ci95_hi": 0.8402,
+          "pearson": 0.6997,
+          "roc_auc": null
+        },
+        "ThermoAb_ZS_3D_strict244": {
+          "n": 94,
+          "spearman": 0.7687,
+          "spearman_ci95_lo": 0.6596,
+          "spearman_ci95_hi": 0.8402,
+          "pearson": 0.6997,
+          "roc_auc": null
+        },
+        "AbLang2_PLL": {
+          "n": 94,
+          "spearman": 0.0446,
+          "spearman_ci95_lo": -0.1571,
+          "spearman_ci95_hi": 0.2421,
+          "pearson": 0.009,
+          "roc_auc": null
+        },
+        "ThermoAb_ZS_Hybrid": {
+          "n": 94,
+          "spearman": 0.7687,
+          "spearman_ci95_lo": 0.6596,
+          "spearman_ci95_hi": 0.8402,
+          "pearson": 0.6997,
+          "roc_auc": null
+        }
+      }
+    },
+    "Jain2017": {
+      "HIC": {
+        "ThermoAb_ZS_Seq": {
+          "n": 137,
+          "spearman": 0.4526,
+          "spearman_ci95_lo": 0.3149,
+          "spearman_ci95_hi": 0.5729,
+          "pearson": 0.3309,
+          "roc_auc": 0.7683
+        },
+        "ThermoAb_ZS_3D": {
+          "n": 133,
+          "spearman": 0.6294,
+          "spearman_ci95_lo": 0.5048,
+          "spearman_ci95_hi": 0.7318,
+          "pearson": 0.3895,
+          "roc_auc": 0.8339
+        },
+        "AbLang2_PLL": {
+          "n": 137,
+          "spearman": 0.0767,
+          "spearman_ci95_lo": -0.0953,
+          "spearman_ci95_hi": 0.2499,
+          "pearson": -0.0068,
+          "roc_auc": 0.4514
+        }
+      },
+      "SMAC": {
+        "ThermoAb_ZS_Seq": {
+          "n": 137,
+          "spearman": 0.4293,
+          "spearman_ci95_lo": 0.2866,
+          "spearman_ci95_hi": 0.5502,
+          "pearson": 0.3295,
+          "roc_auc": 0.7143
+        },
+        "ThermoAb_ZS_3D": {
+          "n": 133,
+          "spearman": 0.6079,
+          "spearman_ci95_lo": 0.4857,
+          "spearman_ci95_hi": 0.7054,
+          "pearson": 0.4444,
+          "roc_auc": 0.8506
+        },
+        "AbLang2_PLL": {
+          "n": 137,
+          "spearman": 0.0527,
+          "spearman_ci95_lo": -0.12,
+          "spearman_ci95_hi": 0.2233,
+          "pearson": 0.1491,
+          "roc_auc": 0.6028
+        }
+      },
+      "ACSINS": {
+        "ThermoAb_ZS_Seq": {
+          "n": 137,
+          "spearman": 0.3481,
+          "spearman_ci95_lo": 0.1907,
+          "spearman_ci95_hi": 0.4988,
+          "pearson": 0.2768,
+          "roc_auc": 0.7058
+        },
+        "ThermoAb_ZS_3D": {
+          "n": 133,
+          "spearman": 0.6004,
+          "spearman_ci95_lo": 0.4594,
+          "spearman_ci95_hi": 0.7153,
+          "pearson": 0.4464,
+          "roc_auc": 0.8275
+        },
+        "AbLang2_PLL": {
+          "n": 137,
+          "spearman": 0.1271,
+          "spearman_ci95_lo": -0.0387,
+          "spearman_ci95_hi": 0.2814,
+          "pearson": 0.137,
+          "roc_auc": 0.5967
+        }
+      },
+      "CSI_BLI": {
+        "ThermoAb_ZS_Seq": {
+          "n": 137,
+          "spearman": 0.325,
+          "spearman_ci95_lo": 0.1581,
+          "spearman_ci95_hi": 0.4819,
+          "pearson": 0.053,
+          "roc_auc": 0.6821
+        },
+        "ThermoAb_ZS_3D": {
+          "n": 133,
+          "spearman": 0.4742,
+          "spearman_ci95_lo": 0.3148,
+          "spearman_ci95_hi": 0.6138,
+          "pearson": 0.0481,
+          "roc_auc": 0.7576
+        },
+        "AbLang2_PLL": {
+          "n": 137,
+          "spearman": 0.1222,
+          "spearman_ci95_lo": -0.0484,
+          "spearman_ci95_hi": 0.278,
+          "pearson": -0.111,
+          "roc_auc": 0.4708
+        }
+      },
+      "SGAC_SINS": {
+        "ThermoAb_ZS_Seq": {
+          "n": 137,
+          "spearman": -0.2756,
+          "spearman_ci95_lo": -0.4206,
+          "spearman_ci95_hi": -0.1242,
+          "pearson": -0.2078,
+          "roc_auc": null
+        },
+        "ThermoAb_ZS_3D": {
+          "n": 133,
+          "spearman": -0.5049,
+          "spearman_ci95_lo": -0.6326,
+          "spearman_ci95_hi": -0.3523,
+          "pearson": -0.3814,
+          "roc_auc": null
+        },
+        "AbLang2_PLL": {
+          "n": 137,
+          "spearman": -0.1128,
+          "spearman_ci95_lo": -0.2755,
+          "spearman_ci95_hi": 0.0505,
+          "pearson": -0.1291,
+          "roc_auc": null
+        }
+      },
+      "CIC": {
+        "ThermoAb_ZS_Seq": {
+          "n": 137,
+          "spearman": 0.3677,
+          "spearman_ci95_lo": 0.2069,
+          "spearman_ci95_hi": 0.5135,
+          "pearson": 0.2934,
+          "roc_auc": 0.6701
+        },
+        "ThermoAb_ZS_3D": {
+          "n": 133,
+          "spearman": 0.3569,
+          "spearman_ci95_lo": 0.1859,
+          "spearman_ci95_hi": 0.5125,
+          "pearson": 0.282,
+          "roc_auc": 0.6408
+        },
+        "AbLang2_PLL": {
+          "n": 137,
+          "spearman": 0.185,
+          "spearman_ci95_lo": 0.0187,
+          "spearman_ci95_hi": 0.3369,
+          "pearson": 0.2026,
+          "roc_auc": 0.6637
+        }
+      },
+      "PSR": {
+        "ThermoAb_ZS_Seq": {
+          "n": 137,
+          "spearman": 0.3917,
+          "spearman_ci95_lo": 0.2306,
+          "spearman_ci95_hi": 0.54,
+          "pearson": 0.4477,
+          "roc_auc": 0.7617
+        },
+        "ThermoAb_ZS_3D": {
+          "n": 133,
+          "spearman": 0.4133,
+          "spearman_ci95_lo": 0.2483,
+          "spearman_ci95_hi": 0.5616,
+          "pearson": 0.4212,
+          "roc_auc": 0.7944
+        },
+        "AbLang2_PLL": {
+          "n": 137,
+          "spearman": 0.1342,
+          "spearman_ci95_lo": -0.0316,
+          "spearman_ci95_hi": 0.2917,
+          "pearson": 0.0979,
+          "roc_auc": 0.5346
+        }
+      },
+      "BVP_ELISA": {
+        "ThermoAb_ZS_Seq": {
+          "n": 137,
+          "spearman": 0.352,
+          "spearman_ci95_lo": 0.182,
+          "spearman_ci95_hi": 0.4994,
+          "pearson": 0.4276,
+          "roc_auc": 0.7216
+        },
+        "ThermoAb_ZS_3D": {
+          "n": 133,
+          "spearman": 0.2979,
+          "spearman_ci95_lo": 0.1315,
+          "spearman_ci95_hi": 0.4532,
+          "pearson": 0.2834,
+          "roc_auc": 0.7035
+        },
+        "AbLang2_PLL": {
+          "n": 137,
+          "spearman": 0.0286,
+          "spearman_ci95_lo": -0.1344,
+          "spearman_ci95_hi": 0.1902,
+          "pearson": -0.0555,
+          "roc_auc": 0.4776
+        }
+      },
+      "ELISA": {
+        "ThermoAb_ZS_Seq": {
+          "n": 137,
+          "spearman": 0.341,
+          "spearman_ci95_lo": 0.1646,
+          "spearman_ci95_hi": 0.5042,
+          "pearson": 0.3696,
+          "roc_auc": 0.7087
+        },
+        "ThermoAb_ZS_3D": {
+          "n": 133,
+          "spearman": 0.3063,
+          "spearman_ci95_lo": 0.1303,
+          "spearman_ci95_hi": 0.4663,
+          "pearson": 0.2362,
+          "roc_auc": 0.6469
+        },
+        "AbLang2_PLL": {
+          "n": 137,
+          "spearman": 0.0405,
+          "spearman_ci95_lo": -0.1253,
+          "spearman_ci95_hi": 0.1965,
+          "pearson": -0.1031,
+          "roc_auc": 0.5118
+        }
+      },
+      "Fab_Tm": {
+        "ThermoAb_ZS_Seq": {
+          "n": 137,
+          "spearman": 0.0493,
+          "spearman_ci95_lo": -0.1225,
+          "spearman_ci95_hi": 0.2091,
+          "pearson": 0.0629,
+          "roc_auc": 0.5938
+        },
+        "ThermoAb_ZS_3D": {
+          "n": 133,
+          "spearman": 0.1467,
+          "spearman_ci95_lo": -0.025,
+          "spearman_ci95_hi": 0.3175,
+          "pearson": 0.1511,
+          "roc_auc": 0.5616
+        },
+        "AbLang2_PLL": {
+          "n": 137,
+          "spearman": -0.2076,
+          "spearman_ci95_lo": -0.3644,
+          "spearman_ci95_hi": -0.0446,
+          "pearson": -0.2245,
+          "roc_auc": 0.4153
+        }
+      },
+      "HEK_Titer": {
+        "ThermoAb_ZS_Seq": {
+          "n": 137,
+          "spearman": 0.0118,
+          "spearman_ci95_lo": -0.1625,
+          "spearman_ci95_hi": 0.186,
+          "pearson": 0.0027,
+          "roc_auc": 0.714
+        },
+        "ThermoAb_ZS_3D": {
+          "n": 133,
+          "spearman": 0.0285,
+          "spearman_ci95_lo": -0.1433,
+          "spearman_ci95_hi": 0.1961,
+          "pearson": 0.0426,
+          "roc_auc": 0.5789
+        },
+        "AbLang2_PLL": {
+          "n": 137,
+          "spearman": -0.0095,
+          "spearman_ci95_lo": -0.1836,
+          "spearman_ci95_hi": 0.1603,
+          "pearson": 0.0128,
+          "roc_auc": 0.5819
+        }
+      }
+    },
+    "Jain2024": {
+      "HIC": {
+        "feature": "zs_hic_seq",
+        "n": 43,
+        "spearman": 0.5791,
+        "spearman_ci95_lo": 0.3445,
+        "spearman_ci95_hi": 0.753,
+        "pearson": 0.6086,
+        "roc_auc": null
+      },
+      "ACSINS": {
+        "feature": "zs_acsins_74_seq",
+        "n": 43,
+        "spearman": 0.2959,
+        "spearman_ci95_lo": -0.0332,
+        "spearman_ci95_hi": 0.588,
+        "pearson": 0.3656,
+        "roc_auc": null
+      },
+      "PSR": {
+        "feature": "zs_pr_seq",
+        "n": 43,
+        "spearman": 0.1788,
+        "spearman_ci95_lo": -0.1426,
+        "spearman_ci95_hi": 0.464,
+        "pearson": 0.1595,
+        "roc_auc": null
+      },
+      "Heparin_RT": {
+        "feature": "zs_pr_seq",
+        "n": 43,
+        "spearman": 0.3466,
+        "spearman_ci95_lo": 0.0302,
+        "spearman_ci95_hi": 0.6211,
+        "pearson": 0.3832,
+        "roc_auc": null
+      },
+      "CIC": {
+        "feature": "zs_pr_seq",
+        "n": 43,
+        "spearman": 0.2931,
+        "spearman_ci95_lo": 0.0027,
+        "spearman_ci95_hi": 0.5563,
+        "pearson": 0.1135,
+        "roc_auc": null
+      },
+      "Fab_pI": {
+        "feature": "pi_fv",
+        "n": 43,
+        "spearman": 0.9777,
+        "spearman_ci95_lo": 0.9445,
+        "spearman_ci95_hi": 0.9897,
+        "pearson": 0.9266,
+        "roc_auc": null
+      },
+      "FcRn": {
+        "feature": "q_fv_60",
+        "n": 43,
+        "spearman": 0.431,
+        "spearman_ci95_lo": 0.1426,
+        "spearman_ci95_hi": 0.6657,
+        "pearson": 0.3052,
+        "roc_auc": null
+      },
+      "tg32_clearance": {
+        "feature": "zs_pr_seq",
+        "n": 43,
+        "spearman": 0.1982,
+        "spearman_ci95_lo": -0.1074,
+        "spearman_ci95_hi": 0.4687,
+        "pearson": 0.0556,
+        "roc_auc": null
+      },
+      "tg32_halflife": {
+        "feature": "zs_pr_seq",
+        "n": 43,
+        "spearman": -0.211,
+        "spearman_ci95_lo": -0.4824,
+        "spearman_ci95_hi": 0.0975,
+        "pearson": -0.1482,
+        "roc_auc": null
+      },
+      "Tm": {
+        "feature": "zs_tm_seq",
+        "n": 43,
+        "spearman": 0.1087,
+        "spearman_ci95_lo": -0.2208,
+        "spearman_ci95_hi": 0.4187,
+        "pearson": 0.1019,
+        "roc_auc": null
+      }
+    },
+    "Extra_FLAb": {
+      "kraft2019_heparin": {
+        "n": 128,
+        "spearman": 0.7838,
+        "spearman_ci95_lo": 0.6986,
+        "spearman_ci95_hi": 0.8483,
+        "pearson": 0.7612,
+        "roc_auc": null
+      },
+      "kraft2019_heparin_zspr": {
+        "n": 128,
+        "spearman": 0.6206,
+        "spearman_ci95_lo": 0.4881,
+        "spearman_ci95_hi": 0.7249,
+        "pearson": 0.6324,
+        "roc_auc": null
+      },
+      "jain2023_heparin": {
+        "n": 130,
+        "spearman": 0.7844,
+        "spearman_ci95_lo": 0.6991,
+        "spearman_ci95_hi": 0.8484,
+        "pearson": 0.7595,
+        "roc_auc": null
+      },
+      "jetha2019_hic": {
+        "n": 97,
+        "spearman": 0.4475,
+        "spearman_ci95_lo": 0.2579,
+        "spearman_ci95_hi": 0.6125,
+        "pearson": 0.468,
+        "roc_auc": null
+      }
+    }
+  },
+  "gdpa1_5fold_cv": {
+    "OneHot_Ridge": {
+      "HIC": {
+        "n": 242,
+        "spearman": 0.1598,
+        "spearman_ci95_lo": 0.0385,
+        "spearman_ci95_hi": 0.2824,
+        "pearson": 0.0663,
+        "roc_auc": 0.5888,
+        "fold_avg_spearman": 0.2037
+      },
+      "Tm2": {
+        "n": 193,
+        "spearman": 0.0301,
+        "spearman_ci95_lo": -0.1146,
+        "spearman_ci95_hi": 0.1737,
+        "pearson": 0.0442,
+        "roc_auc": 0.5279,
+        "fold_avg_spearman": 0.009
+      },
+      "Titer": {
+        "n": 239,
+        "spearman": 0.1544,
+        "spearman_ci95_lo": 0.0275,
+        "spearman_ci95_hi": 0.2778,
+        "pearson": 0.2604,
+        "roc_auc": 0.5776,
+        "fold_avg_spearman": 0.1074
+      },
+      "PR_CHO": {
+        "n": 197,
+        "spearman": 0.3414,
+        "spearman_ci95_lo": 0.2157,
+        "spearman_ci95_hi": 0.4601,
+        "pearson": 0.3533,
+        "roc_auc": 0.6805,
+        "fold_avg_spearman": 0.3056
+      },
+      "AC-SINS_pH7.4": {
+        "n": 242,
+        "spearman": 0.2642,
+        "spearman_ci95_lo": 0.1395,
+        "spearman_ci95_hi": 0.386,
+        "pearson": 0.2471,
+        "roc_auc": 0.6139,
+        "fold_avg_spearman": 0.2707
+      },
+      "Mean5_spearman": 0.19,
+      "Mean5_fold_avg": 0.1793
+    },
+    "TAP5_Ridge": {
+      "HIC": {
+        "n": 242,
+        "spearman": 0.4952,
+        "spearman_ci95_lo": 0.3974,
+        "spearman_ci95_hi": 0.5852,
+        "pearson": 0.403,
+        "roc_auc": 0.7397,
+        "fold_avg_spearman": 0.506
+      },
+      "Tm2": {
+        "n": 193,
+        "spearman": -0.0758,
+        "spearman_ci95_lo": -0.2187,
+        "spearman_ci95_hi": 0.0679,
+        "pearson": -0.11,
+        "roc_auc": 0.4344,
+        "fold_avg_spearman": -0.0559
+      },
+      "Titer": {
+        "n": 239,
+        "spearman": -0.1104,
+        "spearman_ci95_lo": -0.2363,
+        "spearman_ci95_hi": 0.0171,
+        "pearson": -0.0759,
+        "roc_auc": 0.448,
+        "fold_avg_spearman": 0.0279
+      },
+      "PR_CHO": {
+        "n": 197,
+        "spearman": 0.2962,
+        "spearman_ci95_lo": 0.161,
+        "spearman_ci95_hi": 0.4179,
+        "pearson": 0.3026,
+        "roc_auc": 0.6985,
+        "fold_avg_spearman": 0.2831
+      },
+      "AC-SINS_pH7.4": {
+        "n": 242,
+        "spearman": 0.3317,
+        "spearman_ci95_lo": 0.2078,
+        "spearman_ci95_hi": 0.4476,
+        "pearson": 0.3545,
+        "roc_auc": 0.7191,
+        "fold_avg_spearman": 0.3169
+      },
+      "Mean5_spearman": 0.1874,
+      "Mean5_fold_avg": 0.2156
+    },
+    "TAP5_RF": {
+      "HIC": {
+        "n": 242,
+        "spearman": 0.4525,
+        "spearman_ci95_lo": 0.348,
+        "spearman_ci95_hi": 0.5442,
+        "pearson": 0.408,
+        "roc_auc": 0.763,
+        "fold_avg_spearman": 0.4792
+      },
+      "Tm2": {
+        "n": 193,
+        "spearman": -0.1148,
+        "spearman_ci95_lo": -0.2457,
+        "spearman_ci95_hi": 0.026,
+        "pearson": -0.1297,
+        "roc_auc": 0.3722,
+        "fold_avg_spearman": -0.093
+      },
+      "Titer": {
+        "n": 239,
+        "spearman": 0.1411,
+        "spearman_ci95_lo": 0.0084,
+        "spearman_ci95_hi": 0.2647,
+        "pearson": 0.1318,
+        "roc_auc": 0.5432,
+        "fold_avg_spearman": 0.1949
+      },
+      "PR_CHO": {
+        "n": 197,
+        "spearman": 0.1215,
+        "spearman_ci95_lo": -0.029,
+        "spearman_ci95_hi": 0.2602,
+        "pearson": 0.1935,
+        "roc_auc": 0.6026,
+        "fold_avg_spearman": 0.1153
+      },
+      "AC-SINS_pH7.4": {
+        "n": 242,
+        "spearman": 0.2274,
+        "spearman_ci95_lo": 0.1014,
+        "spearman_ci95_hi": 0.3492,
+        "pearson": 0.3089,
+        "roc_auc": 0.6766,
+        "fold_avg_spearman": 0.2165
+      },
+      "Mean5_spearman": 0.1655,
+      "Mean5_fold_avg": 0.1826
+    },
+    "ESM2_650M_Ridge": {
+      "HIC": {
+        "n": 242,
+        "spearman": 0.4452,
+        "spearman_ci95_lo": 0.3293,
+        "spearman_ci95_hi": 0.5496,
+        "pearson": 0.4225,
+        "roc_auc": 0.7942,
+        "fold_avg_spearman": 0.4529
+      },
+      "Tm2": {
+        "n": 193,
+        "spearman": -0.167,
+        "spearman_ci95_lo": -0.3063,
+        "spearman_ci95_hi": -0.0221,
+        "pearson": -0.1987,
+        "roc_auc": 0.3981,
+        "fold_avg_spearman": -0.0942
+      },
+      "Titer": {
+        "n": 239,
+        "spearman": 0.3546,
+        "spearman_ci95_lo": 0.2316,
+        "spearman_ci95_hi": 0.4694,
+        "pearson": 0.3582,
+        "roc_auc": 0.7299,
+        "fold_avg_spearman": 0.3304
+      },
+      "PR_CHO": {
+        "n": 197,
+        "spearman": 0.5001,
+        "spearman_ci95_lo": 0.3893,
+        "spearman_ci95_hi": 0.5956,
+        "pearson": 0.479,
+        "roc_auc": 0.7536,
+        "fold_avg_spearman": 0.3981
+      },
+      "AC-SINS_pH7.4": {
+        "n": 242,
+        "spearman": 0.3365,
+        "spearman_ci95_lo": 0.2182,
+        "spearman_ci95_hi": 0.448,
+        "pearson": 0.3335,
+        "roc_auc": 0.6686,
+        "fold_avg_spearman": 0.3642
+      },
+      "Mean5_spearman": 0.2939,
+      "Mean5_fold_avg": 0.2903
+    },
+    "AntiBERTa2_Ridge": {
+      "HIC": {
+        "n": 242,
+        "spearman": 0.2414,
+        "spearman_ci95_lo": 0.1189,
+        "spearman_ci95_hi": 0.3566,
+        "pearson": 0.2101,
+        "roc_auc": 0.6401,
+        "fold_avg_spearman": 0.2497
+      },
+      "Tm2": {
+        "n": 193,
+        "spearman": -0.0009,
+        "spearman_ci95_lo": -0.1491,
+        "spearman_ci95_hi": 0.1469,
+        "pearson": 0.022,
+        "roc_auc": 0.5125,
+        "fold_avg_spearman": -0.0159
+      },
+      "Titer": {
+        "n": 239,
+        "spearman": 0.2073,
+        "spearman_ci95_lo": 0.0747,
+        "spearman_ci95_hi": 0.3318,
+        "pearson": 0.2886,
+        "roc_auc": 0.608,
+        "fold_avg_spearman": 0.1747
+      },
+      "PR_CHO": {
+        "n": 197,
+        "spearman": 0.3076,
+        "spearman_ci95_lo": 0.1704,
+        "spearman_ci95_hi": 0.4375,
+        "pearson": 0.3117,
+        "roc_auc": 0.6547,
+        "fold_avg_spearman": 0.276
+      },
+      "AC-SINS_pH7.4": {
+        "n": 242,
+        "spearman": 0.5327,
+        "spearman_ci95_lo": 0.4417,
+        "spearman_ci95_hi": 0.6161,
+        "pearson": 0.5375,
+        "roc_auc": 0.8048,
+        "fold_avg_spearman": 0.5293
+      },
+      "Mean5_spearman": 0.2576,
+      "Mean5_fold_avg": 0.2428
+    },
+    "AbLang2_Ridge": {
+      "HIC": {
+        "n": 242,
+        "spearman": 0.4799,
+        "spearman_ci95_lo": 0.3706,
+        "spearman_ci95_hi": 0.5748,
+        "pearson": 0.4403,
+        "roc_auc": 0.7502,
+        "fold_avg_spearman": 0.5112
+      },
+      "Tm2": {
+        "n": 193,
+        "spearman": 0.0419,
+        "spearman_ci95_lo": -0.1052,
+        "spearman_ci95_hi": 0.1919,
+        "pearson": 0.019,
+        "roc_auc": 0.5139,
+        "fold_avg_spearman": 0.1175
+      },
+      "Titer": {
+        "n": 239,
+        "spearman": 0.255,
+        "spearman_ci95_lo": 0.1287,
+        "spearman_ci95_hi": 0.3743,
+        "pearson": 0.2494,
+        "roc_auc": 0.6731,
+        "fold_avg_spearman": 0.3019
+      },
+      "PR_CHO": {
+        "n": 197,
+        "spearman": 0.4758,
+        "spearman_ci95_lo": 0.3599,
+        "spearman_ci95_hi": 0.5779,
+        "pearson": 0.4981,
+        "roc_auc": 0.7728,
+        "fold_avg_spearman": 0.4377
+      },
+      "AC-SINS_pH7.4": {
+        "n": 242,
+        "spearman": 0.5634,
+        "spearman_ci95_lo": 0.4646,
+        "spearman_ci95_hi": 0.6508,
+        "pearson": 0.5588,
+        "roc_auc": 0.7938,
+        "fold_avg_spearman": 0.5477
+      },
+      "Mean5_spearman": 0.3632,
+      "Mean5_fold_avg": 0.3832
+    },
+    "AbLang2_RF": {
+      "HIC": {
+        "n": 242,
+        "spearman": 0.3403,
+        "spearman_ci95_lo": 0.2195,
+        "spearman_ci95_hi": 0.4475,
+        "pearson": 0.2525,
+        "roc_auc": 0.6964,
+        "fold_avg_spearman": 0.3566
+      },
+      "Tm2": {
+        "n": 193,
+        "spearman": -0.0032,
+        "spearman_ci95_lo": -0.1473,
+        "spearman_ci95_hi": 0.1448,
+        "pearson": 0.0089,
+        "roc_auc": 0.509,
+        "fold_avg_spearman": 0.0429
+      },
+      "Titer": {
+        "n": 239,
+        "spearman": 0.2652,
+        "spearman_ci95_lo": 0.1451,
+        "spearman_ci95_hi": 0.3762,
+        "pearson": 0.2372,
+        "roc_auc": 0.7273,
+        "fold_avg_spearman": 0.2826
+      },
+      "PR_CHO": {
+        "n": 197,
+        "spearman": 0.3452,
+        "spearman_ci95_lo": 0.2078,
+        "spearman_ci95_hi": 0.4697,
+        "pearson": 0.394,
+        "roc_auc": 0.7146,
+        "fold_avg_spearman": 0.4115
+      },
+      "AC-SINS_pH7.4": {
+        "n": 242,
+        "spearman": 0.4558,
+        "spearman_ci95_lo": 0.3408,
+        "spearman_ci95_hi": 0.5548,
+        "pearson": 0.4903,
+        "roc_auc": 0.7489,
+        "fold_avg_spearman": 0.4433
+      },
+      "Mean5_spearman": 0.2807,
+      "Mean5_fold_avg": 0.3074
+    },
+    "MultiLM_Ensemble": {
+      "HIC": {
+        "n": 242,
+        "spearman": 0.5188,
+        "spearman_ci95_lo": 0.413,
+        "spearman_ci95_hi": 0.6118,
+        "pearson": 0.4846,
+        "roc_auc": 0.8036,
+        "fold_avg_spearman": 0.5532
+      },
+      "Tm2": {
+        "n": 193,
+        "spearman": -0.004,
+        "spearman_ci95_lo": -0.1521,
+        "spearman_ci95_hi": 0.141,
+        "pearson": 0.0052,
+        "roc_auc": 0.5139,
+        "fold_avg_spearman": 0.0433
+      },
+      "Titer": {
+        "n": 239,
+        "spearman": 0.3346,
+        "spearman_ci95_lo": 0.2102,
+        "spearman_ci95_hi": 0.455,
+        "pearson": 0.3776,
+        "roc_auc": 0.7181,
+        "fold_avg_spearman": 0.3167
+      },
+      "PR_CHO": {
+        "n": 197,
+        "spearman": 0.544,
+        "spearman_ci95_lo": 0.4378,
+        "spearman_ci95_hi": 0.6363,
+        "pearson": 0.5325,
+        "roc_auc": 0.7881,
+        "fold_avg_spearman": 0.4566
+      },
+      "AC-SINS_pH7.4": {
+        "n": 242,
+        "spearman": 0.6089,
+        "spearman_ci95_lo": 0.5174,
+        "spearman_ci95_hi": 0.6871,
+        "pearson": 0.5969,
+        "roc_auc": 0.8248,
+        "fold_avg_spearman": 0.5805
+      },
+      "Mean5_spearman": 0.4005,
+      "Mean5_fold_avg": 0.3901
+    },
+    "ThermoAb_ZS_3D": {
+      "HIC": {
+        "n": 242,
+        "spearman": 0.5345,
+        "spearman_ci95_lo": 0.4306,
+        "spearman_ci95_hi": 0.6244,
+        "pearson": 0.5359,
+        "roc_auc": 0.8348,
+        "fold_avg_spearman": 0.5021
+      },
+      "Tm2": {
+        "n": 193,
+        "spearman": 0.0582,
+        "spearman_ci95_lo": -0.077,
+        "spearman_ci95_hi": 0.1877,
+        "pearson": 0.0583,
+        "roc_auc": 0.5064,
+        "fold_avg_spearman": 0.0349
+      },
+      "Titer": {
+        "n": 239,
+        "spearman": -0.1304,
+        "spearman_ci95_lo": -0.256,
+        "spearman_ci95_hi": -0.002,
+        "pearson": -0.1693,
+        "roc_auc": 0.4304,
+        "fold_avg_spearman": -0.0966
+      },
+      "PR_CHO": {
+        "n": 197,
+        "spearman": 0.4218,
+        "spearman_ci95_lo": 0.3008,
+        "spearman_ci95_hi": 0.5327,
+        "pearson": 0.4154,
+        "roc_auc": 0.7403,
+        "fold_avg_spearman": 0.369
+      },
+      "AC-SINS_pH7.4": {
+        "n": 242,
+        "spearman": 0.5518,
+        "spearman_ci95_lo": 0.4575,
+        "spearman_ci95_hi": 0.6362,
+        "pearson": 0.4971,
+        "roc_auc": 0.7868,
+        "fold_avg_spearman": 0.4913
+      },
+      "Mean5_spearman": 0.2872,
+      "Mean5_fold_avg": 0.2601
+    },
+    "ThermoAb_Seq_Ridge": {
+      "HIC": {
+        "n": 242,
+        "spearman": 0.5599,
+        "spearman_ci95_lo": 0.4591,
+        "spearman_ci95_hi": 0.6454,
+        "pearson": 0.5012,
+        "roc_auc": 0.8185,
+        "fold_avg_spearman": 0.5518
+      },
+      "Tm2": {
+        "n": 193,
+        "spearman": 0.0306,
+        "spearman_ci95_lo": -0.1177,
+        "spearman_ci95_hi": 0.1744,
+        "pearson": 0.0069,
+        "roc_auc": 0.4875,
+        "fold_avg_spearman": 0.0187
+      },
+      "Titer": {
+        "n": 239,
+        "spearman": 0.223,
+        "spearman_ci95_lo": 0.0981,
+        "spearman_ci95_hi": 0.3429,
+        "pearson": 0.3309,
+        "roc_auc": 0.6188,
+        "fold_avg_spearman": 0.2022
+      },
+      "PR_CHO": {
+        "n": 197,
+        "spearman": 0.3935,
+        "spearman_ci95_lo": 0.2709,
+        "spearman_ci95_hi": 0.5134,
+        "pearson": 0.3755,
+        "roc_auc": 0.6753,
+        "fold_avg_spearman": 0.3501
+      },
+      "AC-SINS_pH7.4": {
+        "n": 242,
+        "spearman": 0.3625,
+        "spearman_ci95_lo": 0.249,
+        "spearman_ci95_hi": 0.471,
+        "pearson": 0.4036,
+        "roc_auc": 0.711,
+        "fold_avg_spearman": 0.3796
+      },
+      "Mean5_spearman": 0.3139,
+      "Mean5_fold_avg": 0.3005
+    },
+    "ThermoAb_3D_Ridge": {
+      "HIC": {
+        "n": 242,
+        "spearman": 0.6614,
+        "spearman_ci95_lo": 0.5813,
+        "spearman_ci95_hi": 0.7292,
+        "pearson": 0.6358,
+        "roc_auc": 0.8748,
+        "fold_avg_spearman": 0.6409
+      },
+      "Tm2": {
+        "n": 193,
+        "spearman": 0.031,
+        "spearman_ci95_lo": -0.1088,
+        "spearman_ci95_hi": 0.1708,
+        "pearson": -0.015,
+        "roc_auc": 0.5113,
+        "fold_avg_spearman": 0.0612
+      },
+      "Titer": {
+        "n": 239,
+        "spearman": 0.2153,
+        "spearman_ci95_lo": 0.0893,
+        "spearman_ci95_hi": 0.3379,
+        "pearson": 0.2782,
+        "roc_auc": 0.618,
+        "fold_avg_spearman": 0.199
+      },
+      "PR_CHO": {
+        "n": 197,
+        "spearman": 0.4132,
+        "spearman_ci95_lo": 0.2951,
+        "spearman_ci95_hi": 0.5247,
+        "pearson": 0.422,
+        "roc_auc": 0.7183,
+        "fold_avg_spearman": 0.3641
+      },
+      "AC-SINS_pH7.4": {
+        "n": 242,
+        "spearman": 0.5512,
+        "spearman_ci95_lo": 0.4497,
+        "spearman_ci95_hi": 0.6417,
+        "pearson": 0.5478,
+        "roc_auc": 0.8113,
+        "fold_avg_spearman": 0.5329
+      },
+      "Mean5_spearman": 0.3744,
+      "Mean5_fold_avg": 0.3596
+    },
+    "ThermoAb_Gate_Seq": {
+      "HIC": {
+        "n": 242,
+        "spearman": 0.6024,
+        "spearman_ci95_lo": 0.5114,
+        "spearman_ci95_hi": 0.6803,
+        "pearson": 0.5518,
+        "roc_auc": 0.8394,
+        "fold_avg_spearman": 0.5987
+      },
+      "Tm2": {
+        "n": 193,
+        "spearman": 0.0145,
+        "spearman_ci95_lo": -0.1343,
+        "spearman_ci95_hi": 0.1619,
+        "pearson": 0.0329,
+        "roc_auc": 0.5246,
+        "fold_avg_spearman": 0.0488
+      },
+      "Titer": {
+        "n": 239,
+        "spearman": 0.3385,
+        "spearman_ci95_lo": 0.2146,
+        "spearman_ci95_hi": 0.4562,
+        "pearson": 0.3785,
+        "roc_auc": 0.7233,
+        "fold_avg_spearman": 0.306
+      },
+      "PR_CHO": {
+        "n": 197,
+        "spearman": 0.5865,
+        "spearman_ci95_lo": 0.4894,
+        "spearman_ci95_hi": 0.6722,
+        "pearson": 0.561,
+        "roc_auc": 0.8103,
+        "fold_avg_spearman": 0.4822
+      },
+      "AC-SINS_pH7.4": {
+        "n": 242,
+        "spearman": 0.6055,
+        "spearman_ci95_lo": 0.5167,
+        "spearman_ci95_hi": 0.6815,
+        "pearson": 0.5905,
+        "roc_auc": 0.8275,
+        "fold_avg_spearman": 0.5789
+      },
+      "Mean5_spearman": 0.4295,
+      "Mean5_fold_avg": 0.4029
+    },
+    "ThermoAb_Gate_3D": {
+      "HIC": {
+        "n": 242,
+        "spearman": 0.6765,
+        "spearman_ci95_lo": 0.5952,
+        "spearman_ci95_hi": 0.7437,
+        "pearson": 0.6465,
+        "roc_auc": 0.8868,
+        "fold_avg_spearman": 0.6712
+      },
+      "Tm2": {
+        "n": 193,
+        "spearman": 0.023,
+        "spearman_ci95_lo": -0.1269,
+        "spearman_ci95_hi": 0.1722,
+        "pearson": 0.0162,
+        "roc_auc": 0.5067,
+        "fold_avg_spearman": 0.0749
+      },
+      "Titer": {
+        "n": 239,
+        "spearman": 0.3466,
+        "spearman_ci95_lo": 0.2221,
+        "spearman_ci95_hi": 0.4628,
+        "pearson": 0.3841,
+        "roc_auc": 0.7176,
+        "fold_avg_spearman": 0.3264
+      },
+      "PR_CHO": {
+        "n": 197,
+        "spearman": 0.5847,
+        "spearman_ci95_lo": 0.4838,
+        "spearman_ci95_hi": 0.6703,
+        "pearson": 0.5683,
+        "roc_auc": 0.8121,
+        "fold_avg_spearman": 0.4965
+      },
+      "AC-SINS_pH7.4": {
+        "n": 242,
+        "spearman": 0.6496,
+        "spearman_ci95_lo": 0.5618,
+        "spearman_ci95_hi": 0.7213,
+        "pearson": 0.6189,
+        "roc_auc": 0.8569,
+        "fold_avg_spearman": 0.6139
+      },
+      "Mean5_spearman": 0.4561,
+      "Mean5_fold_avg": 0.4366
+    },
+    "Isotype_Only_Ridge": {
+      "HIC": {
+        "n": 242,
+        "spearman": 0.227,
+        "spearman_ci95_lo": 0.1034,
+        "spearman_ci95_hi": 0.3415,
+        "pearson": 0.1528,
+        "roc_auc": 0.513,
+        "fold_avg_spearman": 0.2341
+      },
+      "Tm2": {
+        "n": 193,
+        "spearman": 0.3284,
+        "spearman_ci95_lo": 0.1834,
+        "spearman_ci95_hi": 0.4556,
+        "pearson": 0.4388,
+        "roc_auc": 0.7695,
+        "fold_avg_spearman": 0.3317
+      },
+      "Titer": {
+        "n": 239,
+        "spearman": 0.2158,
+        "spearman_ci95_lo": 0.086,
+        "spearman_ci95_hi": 0.3386,
+        "pearson": 0.2779,
+        "roc_auc": 0.6112,
+        "fold_avg_spearman": 0.3013
+      },
+      "PR_CHO": {
+        "n": 197,
+        "spearman": 0.2956,
+        "spearman_ci95_lo": 0.1645,
+        "spearman_ci95_hi": 0.4198,
+        "pearson": 0.3005,
+        "roc_auc": 0.6557,
+        "fold_avg_spearman": 0.2915
+      },
+      "AC-SINS_pH7.4": {
+        "n": 242,
+        "spearman": 0.4225,
+        "spearman_ci95_lo": 0.3017,
+        "spearman_ci95_hi": 0.5345,
+        "pearson": 0.4316,
+        "roc_auc": 0.7572,
+        "fold_avg_spearman": 0.424
+      },
+      "Mean5_spearman": 0.2979,
+      "Mean5_fold_avg": 0.3165
+    },
+    "ESM2_650M_FullIgG": {
+      "HIC": {
+        "n": 242,
+        "spearman": 0.4421,
+        "spearman_ci95_lo": 0.3296,
+        "spearman_ci95_hi": 0.5441,
+        "pearson": 0.4141,
+        "roc_auc": 0.7459,
+        "fold_avg_spearman": 0.4477
+      },
+      "Tm2": {
+        "n": 193,
+        "spearman": 0.3224,
+        "spearman_ci95_lo": 0.18,
+        "spearman_ci95_hi": 0.4497,
+        "pearson": 0.416,
+        "roc_auc": 0.7866,
+        "fold_avg_spearman": 0.3169
+      },
+      "Titer": {
+        "n": 239,
+        "spearman": 0.3186,
+        "spearman_ci95_lo": 0.1981,
+        "spearman_ci95_hi": 0.4361,
+        "pearson": 0.3416,
+        "roc_auc": 0.714,
+        "fold_avg_spearman": 0.3201
+      },
+      "PR_CHO": {
+        "n": 197,
+        "spearman": 0.5398,
+        "spearman_ci95_lo": 0.4337,
+        "spearman_ci95_hi": 0.6315,
+        "pearson": 0.5144,
+        "roc_auc": 0.7712,
+        "fold_avg_spearman": 0.4126
+      },
+      "AC-SINS_pH7.4": {
+        "n": 242,
+        "spearman": 0.456,
+        "spearman_ci95_lo": 0.3384,
+        "spearman_ci95_hi": 0.5625,
+        "pearson": 0.4664,
+        "roc_auc": 0.7656,
+        "fold_avg_spearman": 0.4389
+      },
+      "Mean5_spearman": 0.4158,
+      "Mean5_fold_avg": 0.3872
+    },
+    "AbLang2_FullIgG": {
+      "HIC": {
+        "n": 242,
+        "spearman": 0.47,
+        "spearman_ci95_lo": 0.3606,
+        "spearman_ci95_hi": 0.5671,
+        "pearson": 0.4181,
+        "roc_auc": 0.7284,
+        "fold_avg_spearman": 0.487
+      },
+      "Tm2": {
+        "n": 193,
+        "spearman": 0.3248,
+        "spearman_ci95_lo": 0.1798,
+        "spearman_ci95_hi": 0.4583,
+        "pearson": 0.4002,
+        "roc_auc": 0.7584,
+        "fold_avg_spearman": 0.3442
+      },
+      "Titer": {
+        "n": 239,
+        "spearman": 0.2836,
+        "spearman_ci95_lo": 0.1597,
+        "spearman_ci95_hi": 0.4042,
+        "pearson": 0.3059,
+        "roc_auc": 0.67,
+        "fold_avg_spearman": 0.339
+      },
+      "PR_CHO": {
+        "n": 197,
+        "spearman": 0.5221,
+        "spearman_ci95_lo": 0.4164,
+        "spearman_ci95_hi": 0.615,
+        "pearson": 0.5275,
+        "roc_auc": 0.7834,
+        "fold_avg_spearman": 0.4302
+      },
+      "AC-SINS_pH7.4": {
+        "n": 242,
+        "spearman": 0.5771,
+        "spearman_ci95_lo": 0.479,
+        "spearman_ci95_hi": 0.6613,
+        "pearson": 0.5838,
+        "roc_auc": 0.8033,
+        "fold_avg_spearman": 0.544
+      },
+      "Mean5_spearman": 0.4355,
+      "Mean5_fold_avg": 0.4289
+    },
+    "MultiLM_FullIgG": {
+      "HIC": {
+        "n": 242,
+        "spearman": 0.5128,
+        "spearman_ci95_lo": 0.412,
+        "spearman_ci95_hi": 0.6031,
+        "pearson": 0.4525,
+        "roc_auc": 0.7717,
+        "fold_avg_spearman": 0.5515
+      },
+      "Tm2": {
+        "n": 193,
+        "spearman": 0.3217,
+        "spearman_ci95_lo": 0.1799,
+        "spearman_ci95_hi": 0.4541,
+        "pearson": 0.3876,
+        "roc_auc": 0.7585,
+        "fold_avg_spearman": 0.3183
+      },
+      "Titer": {
+        "n": 239,
+        "spearman": 0.2614,
+        "spearman_ci95_lo": 0.1351,
+        "spearman_ci95_hi": 0.3859,
+        "pearson": 0.3283,
+        "roc_auc": 0.6758,
+        "fold_avg_spearman": 0.3031
+      },
+      "PR_CHO": {
+        "n": 197,
+        "spearman": 0.5394,
+        "spearman_ci95_lo": 0.4367,
+        "spearman_ci95_hi": 0.6303,
+        "pearson": 0.5202,
+        "roc_auc": 0.7758,
+        "fold_avg_spearman": 0.4223
+      },
+      "AC-SINS_pH7.4": {
+        "n": 242,
+        "spearman": 0.5977,
+        "spearman_ci95_lo": 0.5053,
+        "spearman_ci95_hi": 0.6786,
+        "pearson": 0.5968,
+        "roc_auc": 0.8255,
+        "fold_avg_spearman": 0.5674
+      },
+      "Mean5_spearman": 0.4466,
+      "Mean5_fold_avg": 0.4325
+    },
+    "ThermoAb_3D_FullIgG": {
+      "HIC": {
+        "n": 242,
+        "spearman": 0.6722,
+        "spearman_ci95_lo": 0.5932,
+        "spearman_ci95_hi": 0.7376,
+        "pearson": 0.6449,
+        "roc_auc": 0.8821,
+        "fold_avg_spearman": 0.6498
+      },
+      "Tm2": {
+        "n": 193,
+        "spearman": 0.3418,
+        "spearman_ci95_lo": 0.2041,
+        "spearman_ci95_hi": 0.4706,
+        "pearson": 0.418,
+        "roc_auc": 0.7804,
+        "fold_avg_spearman": 0.3162
+      },
+      "Titer": {
+        "n": 239,
+        "spearman": 0.2267,
+        "spearman_ci95_lo": 0.0959,
+        "spearman_ci95_hi": 0.3489,
+        "pearson": 0.2803,
+        "roc_auc": 0.6206,
+        "fold_avg_spearman": 0.2476
+      },
+      "PR_CHO": {
+        "n": 197,
+        "spearman": 0.4685,
+        "spearman_ci95_lo": 0.3578,
+        "spearman_ci95_hi": 0.5696,
+        "pearson": 0.4665,
+        "roc_auc": 0.7517,
+        "fold_avg_spearman": 0.3854
+      },
+      "AC-SINS_pH7.4": {
+        "n": 242,
+        "spearman": 0.6241,
+        "spearman_ci95_lo": 0.5316,
+        "spearman_ci95_hi": 0.7029,
+        "pearson": 0.5884,
+        "roc_auc": 0.8489,
+        "fold_avg_spearman": 0.5818
+      },
+      "Mean5_spearman": 0.4667,
+      "Mean5_fold_avg": 0.4362
+    },
+    "ThermoAb_Gate_3D_FullIgG": {
+      "HIC": {
+        "n": 242,
+        "spearman": 0.6747,
+        "spearman_ci95_lo": 0.5944,
+        "spearman_ci95_hi": 0.7419,
+        "pearson": 0.644,
+        "roc_auc": 0.8815,
+        "fold_avg_spearman": 0.6674
+      },
+      "Tm2": {
+        "n": 193,
+        "spearman": 0.3112,
+        "spearman_ci95_lo": 0.1649,
+        "spearman_ci95_hi": 0.4455,
+        "pearson": 0.3757,
+        "roc_auc": 0.7444,
+        "fold_avg_spearman": 0.2975
+      },
+      "Titer": {
+        "n": 239,
+        "spearman": 0.2719,
+        "spearman_ci95_lo": 0.1452,
+        "spearman_ci95_hi": 0.3944,
+        "pearson": 0.3259,
+        "roc_auc": 0.6717,
+        "fold_avg_spearman": 0.3108
+      },
+      "PR_CHO": {
+        "n": 197,
+        "spearman": 0.5614,
+        "spearman_ci95_lo": 0.4594,
+        "spearman_ci95_hi": 0.6492,
+        "pearson": 0.5514,
+        "roc_auc": 0.8001,
+        "fold_avg_spearman": 0.4622
+      },
+      "AC-SINS_pH7.4": {
+        "n": 242,
+        "spearman": 0.6498,
+        "spearman_ci95_lo": 0.5632,
+        "spearman_ci95_hi": 0.7221,
+        "pearson": 0.6201,
+        "roc_auc": 0.859,
+        "fold_avg_spearman": 0.6138
+      },
+      "Mean5_spearman": 0.4938,
+      "Mean5_fold_avg": 0.4703
+    }
+  },
+  "gate_diagnostics": {
+    "HIC": {
+      "TrackA_Seq_mean_g_phys": 0.62,
+      "TrackA_Seq_fold_gates": [
+        0.5,
+        0.7,
+        0.65,
+        0.6,
+        0.65
+      ],
+      "TrackA_3D_mean_g_phys": 0.77,
+      "TrackA_3D_fold_gates": [
+        0.7,
+        0.8,
+        0.95,
+        0.7,
+        0.7
+      ],
+      "TrackA_3D_zs_weights": [
+        0.3,
+        0.3,
+        0.15,
+        0.15,
+        0.0
+      ],
+      "TrackB_3D_FullIgG_mean_g_fv_phys": 0.74,
+      "TrackB_3D_FullIgG_mean_g_const": 0.04
+    },
+    "Tm2": {
+      "TrackA_Seq_mean_g_phys": 0.23,
+      "TrackA_Seq_fold_gates": [
+        0.55,
+        0.2,
+        0.4,
+        0.0,
+        0.0
+      ],
+      "TrackA_3D_mean_g_phys": 0.21,
+      "TrackA_3D_fold_gates": [
+        0.4,
+        0.05,
+        0.6,
+        0.0,
+        0.0
+      ],
+      "TrackA_3D_zs_weights": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "TrackB_3D_FullIgG_mean_g_fv_phys": 0.06,
+      "TrackB_3D_FullIgG_mean_g_const": 0.68
+    },
+    "Titer": {
+      "TrackA_Seq_mean_g_phys": 0.2,
+      "TrackA_Seq_fold_gates": [
+        0.05,
+        0.4,
+        0.25,
+        0.3,
+        0.0
+      ],
+      "TrackA_3D_mean_g_phys": 0.27,
+      "TrackA_3D_fold_gates": [
+        0.0,
+        0.25,
+        0.3,
+        0.45,
+        0.35
+      ],
+      "TrackA_3D_zs_weights": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "TrackB_3D_FullIgG_mean_g_fv_phys": 0.18,
+      "TrackB_3D_FullIgG_mean_g_const": 0.4
+    },
+    "PR_CHO": {
+      "TrackA_Seq_mean_g_phys": 0.44,
+      "TrackA_Seq_fold_gates": [
+        0.5,
+        0.35,
+        0.35,
+        0.55,
+        0.45
+      ],
+      "TrackA_3D_mean_g_phys": 0.39,
+      "TrackA_3D_fold_gates": [
+        0.35,
+        0.3,
+        0.45,
+        0.45,
+        0.4
+      ],
+      "TrackA_3D_zs_weights": [
+        0.7,
+        0.5,
+        0.5,
+        0.3,
+        0.5
+      ],
+      "TrackB_3D_FullIgG_mean_g_fv_phys": 0.4,
+      "TrackB_3D_FullIgG_mean_g_const": 0.06
+    },
+    "AC-SINS_pH7.4": {
+      "TrackA_Seq_mean_g_phys": 0.22,
+      "TrackA_Seq_fold_gates": [
+        0.15,
+        0.15,
+        0.25,
+        0.1,
+        0.45
+      ],
+      "TrackA_3D_mean_g_phys": 0.67,
+      "TrackA_3D_fold_gates": [
+        0.55,
+        0.5,
+        0.8,
+        0.7,
+        0.8
+      ],
+      "TrackA_3D_zs_weights": [
+        0.7,
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "TrackB_3D_FullIgG_mean_g_fv_phys": 0.66,
+      "TrackB_3D_FullIgG_mean_g_const": 0.04
+    }
+  },
+  "paired_bootstrap_vs_baselines_trackA": {
+    "OneHot_Ridge": {
+      "HIC": {
+        "n": 242,
+        "rho_a": 0.6765,
+        "rho_b": 0.1598,
+        "delta_rho": 0.5167,
+        "delta_ci95_lo": 0.3791,
+        "delta_ci95_hi": 0.6495,
+        "p_value_two_sided": 0.0
+      },
+      "Tm2": {
+        "n": 193,
+        "rho_a": 0.023,
+        "rho_b": 0.0301,
+        "delta_rho": -0.0071,
+        "delta_ci95_lo": -0.1634,
+        "delta_ci95_hi": 0.1523,
+        "p_value_two_sided": 0.9408
+      },
+      "Titer": {
+        "n": 239,
+        "rho_a": 0.3466,
+        "rho_b": 0.1544,
+        "delta_rho": 0.1922,
+        "delta_ci95_lo": 0.0888,
+        "delta_ci95_hi": 0.2936,
+        "p_value_two_sided": 0.0
+      },
+      "PR_CHO": {
+        "n": 197,
+        "rho_a": 0.5847,
+        "rho_b": 0.3414,
+        "delta_rho": 0.2434,
+        "delta_ci95_lo": 0.1227,
+        "delta_ci95_hi": 0.3628,
+        "p_value_two_sided": 0.0
+      },
+      "AC-SINS_pH7.4": {
+        "n": 242,
+        "rho_a": 0.6496,
+        "rho_b": 0.2642,
+        "delta_rho": 0.3854,
+        "delta_ci95_lo": 0.266,
+        "delta_ci95_hi": 0.504,
+        "p_value_two_sided": 0.0
+      },
+      "Mean5": {
+        "delta_mean5": 0.2661,
+        "ci95_lo": 0.2059,
+        "ci95_hi": 0.3241,
+        "p_value_two_sided": 0.0
+      }
+    },
+    "TAP5_Ridge": {
+      "HIC": {
+        "n": 242,
+        "rho_a": 0.6765,
+        "rho_b": 0.4952,
+        "delta_rho": 0.1813,
+        "delta_ci95_lo": 0.0837,
+        "delta_ci95_hi": 0.2791,
+        "p_value_two_sided": 0.0
+      },
+      "Tm2": {
+        "n": 193,
+        "rho_a": 0.023,
+        "rho_b": -0.0758,
+        "delta_rho": 0.0987,
+        "delta_ci95_lo": -0.1035,
+        "delta_ci95_hi": 0.2965,
+        "p_value_two_sided": 0.3148
+      },
+      "Titer": {
+        "n": 239,
+        "rho_a": 0.3466,
+        "rho_b": -0.1104,
+        "delta_rho": 0.457,
+        "delta_ci95_lo": 0.2647,
+        "delta_ci95_hi": 0.6397,
+        "p_value_two_sided": 0.0
+      },
+      "PR_CHO": {
+        "n": 197,
+        "rho_a": 0.5847,
+        "rho_b": 0.2962,
+        "delta_rho": 0.2885,
+        "delta_ci95_lo": 0.1547,
+        "delta_ci95_hi": 0.4283,
+        "p_value_two_sided": 0.0
+      },
+      "AC-SINS_pH7.4": {
+        "n": 242,
+        "rho_a": 0.6496,
+        "rho_b": 0.3317,
+        "delta_rho": 0.3179,
+        "delta_ci95_lo": 0.2081,
+        "delta_ci95_hi": 0.4327,
+        "p_value_two_sided": 0.0
+      },
+      "Mean5": {
+        "delta_mean5": 0.2687,
+        "ci95_lo": 0.1964,
+        "ci95_hi": 0.3375,
+        "p_value_two_sided": 0.0
+      }
+    },
+    "ESM2_650M_Ridge": {
+      "HIC": {
+        "n": 242,
+        "rho_a": 0.6765,
+        "rho_b": 0.4452,
+        "delta_rho": 0.2313,
+        "delta_ci95_lo": 0.1363,
+        "delta_ci95_hi": 0.3272,
+        "p_value_two_sided": 0.0
+      },
+      "Tm2": {
+        "n": 193,
+        "rho_a": 0.023,
+        "rho_b": -0.167,
+        "delta_rho": 0.19,
+        "delta_ci95_lo": 0.0388,
+        "delta_ci95_hi": 0.3448,
+        "p_value_two_sided": 0.0116
+      },
+      "Titer": {
+        "n": 239,
+        "rho_a": 0.3466,
+        "rho_b": 0.3546,
+        "delta_rho": -0.008,
+        "delta_ci95_lo": -0.0719,
+        "delta_ci95_hi": 0.0574,
+        "p_value_two_sided": 0.8048
+      },
+      "PR_CHO": {
+        "n": 197,
+        "rho_a": 0.5847,
+        "rho_b": 0.5001,
+        "delta_rho": 0.0846,
+        "delta_ci95_lo": 0.0097,
+        "delta_ci95_hi": 0.1582,
+        "p_value_two_sided": 0.0252
+      },
+      "AC-SINS_pH7.4": {
+        "n": 242,
+        "rho_a": 0.6496,
+        "rho_b": 0.3365,
+        "delta_rho": 0.3131,
+        "delta_ci95_lo": 0.2116,
+        "delta_ci95_hi": 0.4163,
+        "p_value_two_sided": 0.0
+      },
+      "Mean5": {
+        "delta_mean5": 0.1622,
+        "ci95_lo": 0.1233,
+        "ci95_hi": 0.2007,
+        "p_value_two_sided": 0.0
+      }
+    },
+    "AntiBERTa2_Ridge": {
+      "HIC": {
+        "n": 242,
+        "rho_a": 0.6765,
+        "rho_b": 0.2414,
+        "delta_rho": 0.435,
+        "delta_ci95_lo": 0.3095,
+        "delta_ci95_hi": 0.5574,
+        "p_value_two_sided": 0.0
+      },
+      "Tm2": {
+        "n": 193,
+        "rho_a": 0.023,
+        "rho_b": -0.0009,
+        "delta_rho": 0.0238,
+        "delta_ci95_lo": -0.1533,
+        "delta_ci95_hi": 0.198,
+        "p_value_two_sided": 0.782
+      },
+      "Titer": {
+        "n": 239,
+        "rho_a": 0.3466,
+        "rho_b": 0.2073,
+        "delta_rho": 0.1393,
+        "delta_ci95_lo": 0.0398,
+        "delta_ci95_hi": 0.2399,
+        "p_value_two_sided": 0.0032
+      },
+      "PR_CHO": {
+        "n": 197,
+        "rho_a": 0.5847,
+        "rho_b": 0.3076,
+        "delta_rho": 0.2771,
+        "delta_ci95_lo": 0.1783,
+        "delta_ci95_hi": 0.3783,
+        "p_value_two_sided": 0.0
+      },
+      "AC-SINS_pH7.4": {
+        "n": 242,
+        "rho_a": 0.6496,
+        "rho_b": 0.5327,
+        "delta_rho": 0.1169,
+        "delta_ci95_lo": 0.0404,
+        "delta_ci95_hi": 0.1931,
+        "p_value_two_sided": 0.002
+      },
+      "Mean5": {
+        "delta_mean5": 0.1984,
+        "ci95_lo": 0.1454,
+        "ci95_hi": 0.2503,
+        "p_value_two_sided": 0.0
+      }
+    },
+    "AbLang2_Ridge": {
+      "HIC": {
+        "n": 242,
+        "rho_a": 0.6765,
+        "rho_b": 0.4799,
+        "delta_rho": 0.1966,
+        "delta_ci95_lo": 0.1052,
+        "delta_ci95_hi": 0.2923,
+        "p_value_two_sided": 0.0
+      },
+      "Tm2": {
+        "n": 193,
+        "rho_a": 0.023,
+        "rho_b": 0.0419,
+        "delta_rho": -0.019,
+        "delta_ci95_lo": -0.1008,
+        "delta_ci95_hi": 0.0634,
+        "p_value_two_sided": 0.6928
+      },
+      "Titer": {
+        "n": 239,
+        "rho_a": 0.3466,
+        "rho_b": 0.255,
+        "delta_rho": 0.0916,
+        "delta_ci95_lo": 0.0034,
+        "delta_ci95_hi": 0.1822,
+        "p_value_two_sided": 0.0416
+      },
+      "PR_CHO": {
+        "n": 197,
+        "rho_a": 0.5847,
+        "rho_b": 0.4758,
+        "delta_rho": 0.1089,
+        "delta_ci95_lo": 0.0178,
+        "delta_ci95_hi": 0.2035,
+        "p_value_two_sided": 0.0176
+      },
+      "AC-SINS_pH7.4": {
+        "n": 242,
+        "rho_a": 0.6496,
+        "rho_b": 0.5634,
+        "delta_rho": 0.0861,
+        "delta_ci95_lo": 0.0136,
+        "delta_ci95_hi": 0.1599,
+        "p_value_two_sided": 0.0216
+      },
+      "Mean5": {
+        "delta_mean5": 0.0928,
+        "ci95_lo": 0.0493,
+        "ci95_hi": 0.1351,
+        "p_value_two_sided": 0.0
+      }
+    },
+    "MultiLM_Ensemble": {
+      "HIC": {
+        "n": 242,
+        "rho_a": 0.6765,
+        "rho_b": 0.5188,
+        "delta_rho": 0.1577,
+        "delta_ci95_lo": 0.0831,
+        "delta_ci95_hi": 0.2375,
+        "p_value_two_sided": 0.0
+      },
+      "Tm2": {
+        "n": 193,
+        "rho_a": 0.023,
+        "rho_b": -0.004,
+        "delta_rho": 0.027,
+        "delta_ci95_lo": -0.0236,
+        "delta_ci95_hi": 0.0781,
+        "p_value_two_sided": 0.2728
+      },
+      "Titer": {
+        "n": 239,
+        "rho_a": 0.3466,
+        "rho_b": 0.3346,
+        "delta_rho": 0.0121,
+        "delta_ci95_lo": -0.0267,
+        "delta_ci95_hi": 0.052,
+        "p_value_two_sided": 0.5412
+      },
+      "PR_CHO": {
+        "n": 197,
+        "rho_a": 0.5847,
+        "rho_b": 0.544,
+        "delta_rho": 0.0407,
+        "delta_ci95_lo": -0.0021,
+        "delta_ci95_hi": 0.0832,
+        "p_value_two_sided": 0.064
+      },
+      "AC-SINS_pH7.4": {
+        "n": 242,
+        "rho_a": 0.6496,
+        "rho_b": 0.6089,
+        "delta_rho": 0.0407,
+        "delta_ci95_lo": -0.0176,
+        "delta_ci95_hi": 0.0997,
+        "p_value_two_sided": 0.1696
+      },
+      "Mean5": {
+        "delta_mean5": 0.0556,
+        "ci95_lo": 0.0289,
+        "ci95_hi": 0.0836,
+        "p_value_two_sided": 0.0
+      }
+    },
+    "ThermoAb_3D_Ridge": {
+      "HIC": {
+        "n": 242,
+        "rho_a": 0.6765,
+        "rho_b": 0.6614,
+        "delta_rho": 0.0151,
+        "delta_ci95_lo": -0.0171,
+        "delta_ci95_hi": 0.0452,
+        "p_value_two_sided": 0.3476
+      },
+      "Tm2": {
+        "n": 193,
+        "rho_a": 0.023,
+        "rho_b": 0.031,
+        "delta_rho": -0.008,
+        "delta_ci95_lo": -0.1633,
+        "delta_ci95_hi": 0.1474,
+        "p_value_two_sided": 0.9032
+      },
+      "Titer": {
+        "n": 239,
+        "rho_a": 0.3466,
+        "rho_b": 0.2153,
+        "delta_rho": 0.1314,
+        "delta_ci95_lo": 0.0182,
+        "delta_ci95_hi": 0.2426,
+        "p_value_two_sided": 0.0212
+      },
+      "PR_CHO": {
+        "n": 197,
+        "rho_a": 0.5847,
+        "rho_b": 0.4132,
+        "delta_rho": 0.1715,
+        "delta_ci95_lo": 0.0824,
+        "delta_ci95_hi": 0.2617,
+        "p_value_two_sided": 0.0
+      },
+      "AC-SINS_pH7.4": {
+        "n": 242,
+        "rho_a": 0.6496,
+        "rho_b": 0.5512,
+        "delta_rho": 0.0984,
+        "delta_ci95_lo": 0.0508,
+        "delta_ci95_hi": 0.1504,
+        "p_value_two_sided": 0.0
+      },
+      "Mean5": {
+        "delta_mean5": 0.0817,
+        "ci95_lo": 0.0376,
+        "ci95_hi": 0.1252,
+        "p_value_two_sided": 0.0004
+      }
+    }
+  },
+  "paired_bootstrap_vs_baselines_trackB": {
+    "ESM2_650M_FullIgG": {
+      "HIC": {
+        "n": 242,
+        "rho_a": 0.6747,
+        "rho_b": 0.4421,
+        "delta_rho": 0.2326,
+        "delta_ci95_lo": 0.1476,
+        "delta_ci95_hi": 0.3256,
+        "p_value_two_sided": 0.0
+      },
+      "Tm2": {
+        "n": 193,
+        "rho_a": 0.3112,
+        "rho_b": 0.3224,
+        "delta_rho": -0.0112,
+        "delta_ci95_lo": -0.0848,
+        "delta_ci95_hi": 0.0656,
+        "p_value_two_sided": 0.7752
+      },
+      "Titer": {
+        "n": 239,
+        "rho_a": 0.2719,
+        "rho_b": 0.3186,
+        "delta_rho": -0.0466,
+        "delta_ci95_lo": -0.1085,
+        "delta_ci95_hi": 0.0134,
+        "p_value_two_sided": 0.122
+      },
+      "PR_CHO": {
+        "n": 197,
+        "rho_a": 0.5614,
+        "rho_b": 0.5398,
+        "delta_rho": 0.0215,
+        "delta_ci95_lo": -0.0526,
+        "delta_ci95_hi": 0.0971,
+        "p_value_two_sided": 0.5568
+      },
+      "AC-SINS_pH7.4": {
+        "n": 242,
+        "rho_a": 0.6498,
+        "rho_b": 0.456,
+        "delta_rho": 0.1938,
+        "delta_ci95_lo": 0.0957,
+        "delta_ci95_hi": 0.2968,
+        "p_value_two_sided": 0.0
+      },
+      "Mean5": {
+        "delta_mean5": 0.078,
+        "ci95_lo": 0.0408,
+        "ci95_hi": 0.1154,
+        "p_value_two_sided": 0.0
+      }
+    },
+    "AbLang2_FullIgG": {
+      "HIC": {
+        "n": 242,
+        "rho_a": 0.6747,
+        "rho_b": 0.47,
+        "delta_rho": 0.2048,
+        "delta_ci95_lo": 0.1185,
+        "delta_ci95_hi": 0.2966,
+        "p_value_two_sided": 0.0
+      },
+      "Tm2": {
+        "n": 193,
+        "rho_a": 0.3112,
+        "rho_b": 0.3248,
+        "delta_rho": -0.0137,
+        "delta_ci95_lo": -0.0601,
+        "delta_ci95_hi": 0.0324,
+        "p_value_two_sided": 0.582
+      },
+      "Titer": {
+        "n": 239,
+        "rho_a": 0.2719,
+        "rho_b": 0.2836,
+        "delta_rho": -0.0116,
+        "delta_ci95_lo": -0.0799,
+        "delta_ci95_hi": 0.0529,
+        "p_value_two_sided": 0.726
+      },
+      "PR_CHO": {
+        "n": 197,
+        "rho_a": 0.5614,
+        "rho_b": 0.5221,
+        "delta_rho": 0.0393,
+        "delta_ci95_lo": -0.0311,
+        "delta_ci95_hi": 0.1114,
+        "p_value_two_sided": 0.282
+      },
+      "AC-SINS_pH7.4": {
+        "n": 242,
+        "rho_a": 0.6498,
+        "rho_b": 0.5771,
+        "delta_rho": 0.0727,
+        "delta_ci95_lo": -0.0042,
+        "delta_ci95_hi": 0.1495,
+        "p_value_two_sided": 0.0664
+      },
+      "Mean5": {
+        "delta_mean5": 0.0583,
+        "ci95_lo": 0.0235,
+        "ci95_hi": 0.0922,
+        "p_value_two_sided": 0.0028
+      }
+    },
+    "MultiLM_FullIgG": {
+      "HIC": {
+        "n": 242,
+        "rho_a": 0.6747,
+        "rho_b": 0.5128,
+        "delta_rho": 0.1619,
+        "delta_ci95_lo": 0.0923,
+        "delta_ci95_hi": 0.2376,
+        "p_value_two_sided": 0.0
+      },
+      "Tm2": {
+        "n": 193,
+        "rho_a": 0.3112,
+        "rho_b": 0.3217,
+        "delta_rho": -0.0105,
+        "delta_ci95_lo": -0.0362,
+        "delta_ci95_hi": 0.0146,
+        "p_value_two_sided": 0.4208
+      },
+      "Titer": {
+        "n": 239,
+        "rho_a": 0.2719,
+        "rho_b": 0.2614,
+        "delta_rho": 0.0106,
+        "delta_ci95_lo": -0.0247,
+        "delta_ci95_hi": 0.0466,
+        "p_value_two_sided": 0.5712
+      },
+      "PR_CHO": {
+        "n": 197,
+        "rho_a": 0.5614,
+        "rho_b": 0.5394,
+        "delta_rho": 0.0219,
+        "delta_ci95_lo": -0.0243,
+        "delta_ci95_hi": 0.0685,
+        "p_value_two_sided": 0.3348
+      },
+      "AC-SINS_pH7.4": {
+        "n": 242,
+        "rho_a": 0.6498,
+        "rho_b": 0.5977,
+        "delta_rho": 0.0521,
+        "delta_ci95_lo": -0.0118,
+        "delta_ci95_hi": 0.1174,
+        "p_value_two_sided": 0.118
+      },
+      "Mean5": {
+        "delta_mean5": 0.0472,
+        "ci95_lo": 0.023,
+        "ci95_hi": 0.0714,
+        "p_value_two_sided": 0.0004
+      }
+    },
+    "ThermoAb_3D_FullIgG": {
+      "HIC": {
+        "n": 242,
+        "rho_a": 0.6747,
+        "rho_b": 0.6722,
+        "delta_rho": 0.0025,
+        "delta_ci95_lo": -0.022,
+        "delta_ci95_hi": 0.0265,
+        "p_value_two_sided": 0.8288
+      },
+      "Tm2": {
+        "n": 193,
+        "rho_a": 0.3112,
+        "rho_b": 0.3418,
+        "delta_rho": -0.0306,
+        "delta_ci95_lo": -0.1128,
+        "delta_ci95_hi": 0.0509,
+        "p_value_two_sided": 0.4652
+      },
+      "Titer": {
+        "n": 239,
+        "rho_a": 0.2719,
+        "rho_b": 0.2267,
+        "delta_rho": 0.0452,
+        "delta_ci95_lo": -0.0239,
+        "delta_ci95_hi": 0.116,
+        "p_value_two_sided": 0.1972
+      },
+      "PR_CHO": {
+        "n": 197,
+        "rho_a": 0.5614,
+        "rho_b": 0.4685,
+        "delta_rho": 0.0928,
+        "delta_ci95_lo": 0.0211,
+        "delta_ci95_hi": 0.1632,
+        "p_value_two_sided": 0.01
+      },
+      "AC-SINS_pH7.4": {
+        "n": 242,
+        "rho_a": 0.6498,
+        "rho_b": 0.6241,
+        "delta_rho": 0.0257,
+        "delta_ci95_lo": -0.0042,
+        "delta_ci95_hi": 0.0583,
+        "p_value_two_sided": 0.0952
+      },
+      "Mean5": {
+        "delta_mean5": 0.0271,
+        "ci95_lo": -0.0013,
+        "ci95_hi": 0.056,
+        "p_value_two_sided": 0.0612
+      }
+    }
+  },
+  "jain2017_9assay_5fold_cv": {
+    "HIC": {
+      "ESM2_650M": {
+        "n": 137,
+        "spearman": 0.2816,
+        "spearman_ci95_lo": 0.1094,
+        "spearman_ci95_hi": 0.438,
+        "pearson": 0.1996,
+        "roc_auc": 0.6995
+      },
+      "AbLang2": {
+        "n": 137,
+        "spearman": 0.3276,
+        "spearman_ci95_lo": 0.1588,
+        "spearman_ci95_hi": 0.4793,
+        "pearson": 0.2581,
+        "roc_auc": 0.6683
+      },
+      "MultiLM": {
+        "n": 137,
+        "spearman": 0.3542,
+        "spearman_ci95_lo": 0.1811,
+        "spearman_ci95_hi": 0.5052,
+        "pearson": 0.2852,
+        "roc_auc": 0.6891
+      },
+      "ThermoAb_ZS_3D": {
+        "n": 137,
+        "spearman": 0.6271,
+        "spearman_ci95_lo": 0.5021,
+        "spearman_ci95_hi": 0.7294,
+        "pearson": 0.3898,
+        "roc_auc": 0.8344
+      },
+      "ThermoAb_3D_Ridge": {
+        "n": 137,
+        "spearman": 0.5966,
+        "spearman_ci95_lo": 0.4595,
+        "spearman_ci95_hi": 0.7111,
+        "pearson": 0.3551,
+        "roc_auc": 0.8208
+      },
+      "ThermoAb_Gate_Seq": {
+        "n": 137,
+        "spearman": 0.47,
+        "spearman_ci95_lo": 0.3262,
+        "spearman_ci95_hi": 0.5909,
+        "pearson": 0.3437,
+        "roc_auc": 0.7623
+      },
+      "ThermoAb_Gate_3D": {
+        "n": 137,
+        "spearman": 0.6653,
+        "spearman_ci95_lo": 0.5485,
+        "spearman_ci95_hi": 0.7595,
+        "pearson": 0.4349,
+        "roc_auc": 0.8443
+      },
+      "mean_g_phys": 0.95
+    },
+    "SMAC": {
+      "ESM2_650M": {
+        "n": 137,
+        "spearman": 0.2918,
+        "spearman_ci95_lo": 0.134,
+        "spearman_ci95_hi": 0.4369,
+        "pearson": 0.2391,
+        "roc_auc": 0.716
+      },
+      "AbLang2": {
+        "n": 137,
+        "spearman": 0.3028,
+        "spearman_ci95_lo": 0.1335,
+        "spearman_ci95_hi": 0.4541,
+        "pearson": 0.3191,
+        "roc_auc": 0.7201
+      },
+      "MultiLM": {
+        "n": 137,
+        "spearman": 0.3293,
+        "spearman_ci95_lo": 0.1681,
+        "spearman_ci95_hi": 0.4754,
+        "pearson": 0.3089,
+        "roc_auc": 0.748
+      },
+      "ThermoAb_ZS_3D": {
+        "n": 137,
+        "spearman": 0.6058,
+        "spearman_ci95_lo": 0.4867,
+        "spearman_ci95_hi": 0.7032,
+        "pearson": 0.4466,
+        "roc_auc": 0.8519
+      },
+      "ThermoAb_3D_Ridge": {
+        "n": 137,
+        "spearman": 0.6692,
+        "spearman_ci95_lo": 0.5665,
+        "spearman_ci95_hi": 0.7548,
+        "pearson": 0.3921,
+        "roc_auc": 0.7816
+      },
+      "ThermoAb_Gate_Seq": {
+        "n": 137,
+        "spearman": 0.4861,
+        "spearman_ci95_lo": 0.3468,
+        "spearman_ci95_hi": 0.6083,
+        "pearson": 0.372,
+        "roc_auc": 0.7654
+      },
+      "ThermoAb_Gate_3D": {
+        "n": 137,
+        "spearman": 0.6868,
+        "spearman_ci95_lo": 0.5881,
+        "spearman_ci95_hi": 0.7687,
+        "pearson": 0.4621,
+        "roc_auc": 0.8339
+      },
+      "mean_g_phys": 0.9
+    },
+    "ACSINS": {
+      "ESM2_650M": {
+        "n": 137,
+        "spearman": 0.274,
+        "spearman_ci95_lo": 0.1093,
+        "spearman_ci95_hi": 0.4245,
+        "pearson": 0.1932,
+        "roc_auc": 0.5963
+      },
+      "AbLang2": {
+        "n": 137,
+        "spearman": 0.4077,
+        "spearman_ci95_lo": 0.2558,
+        "spearman_ci95_hi": 0.543,
+        "pearson": 0.2929,
+        "roc_auc": 0.6776
+      },
+      "MultiLM": {
+        "n": 137,
+        "spearman": 0.4615,
+        "spearman_ci95_lo": 0.3084,
+        "spearman_ci95_hi": 0.5934,
+        "pearson": 0.3715,
+        "roc_auc": 0.7205
+      },
+      "ThermoAb_ZS_3D": {
+        "n": 137,
+        "spearman": 0.5795,
+        "spearman_ci95_lo": 0.4458,
+        "spearman_ci95_hi": 0.6924,
+        "pearson": 0.423,
+        "roc_auc": 0.7982
+      },
+      "ThermoAb_3D_Ridge": {
+        "n": 137,
+        "spearman": 0.483,
+        "spearman_ci95_lo": 0.3341,
+        "spearman_ci95_hi": 0.6125,
+        "pearson": 0.3894,
+        "roc_auc": 0.7605
+      },
+      "ThermoAb_Gate_Seq": {
+        "n": 137,
+        "spearman": 0.4633,
+        "spearman_ci95_lo": 0.3075,
+        "spearman_ci95_hi": 0.5989,
+        "pearson": 0.3945,
+        "roc_auc": 0.7366
+      },
+      "ThermoAb_Gate_3D": {
+        "n": 137,
+        "spearman": 0.5944,
+        "spearman_ci95_lo": 0.4578,
+        "spearman_ci95_hi": 0.7089,
+        "pearson": 0.4532,
+        "roc_auc": 0.8018
+      },
+      "mean_g_phys": 0.88
+    },
+    "CSI_BLI": {
+      "ESM2_650M": {
+        "n": 137,
+        "spearman": 0.0133,
+        "spearman_ci95_lo": -0.168,
+        "spearman_ci95_hi": 0.1919,
+        "pearson": -0.0135,
+        "roc_auc": 0.4524
+      },
+      "AbLang2": {
+        "n": 137,
+        "spearman": 0.0888,
+        "spearman_ci95_lo": -0.0882,
+        "spearman_ci95_hi": 0.2614,
+        "pearson": -0.0377,
+        "roc_auc": 0.5094
+      },
+      "MultiLM": {
+        "n": 137,
+        "spearman": 0.1602,
+        "spearman_ci95_lo": -0.0117,
+        "spearman_ci95_hi": 0.3286,
+        "pearson": 0.0028,
+        "roc_auc": 0.5545
+      },
+      "ThermoAb_ZS_3D": {
+        "n": 137,
+        "spearman": 0.4567,
+        "spearman_ci95_lo": 0.2985,
+        "spearman_ci95_hi": 0.5941,
+        "pearson": 0.047,
+        "roc_auc": 0.7464
+      },
+      "ThermoAb_3D_Ridge": {
+        "n": 137,
+        "spearman": 0.2474,
+        "spearman_ci95_lo": 0.081,
+        "spearman_ci95_hi": 0.4024,
+        "pearson": -0.0823,
+        "roc_auc": 0.6405
+      },
+      "ThermoAb_Gate_Seq": {
+        "n": 137,
+        "spearman": 0.2901,
+        "spearman_ci95_lo": 0.1224,
+        "spearman_ci95_hi": 0.4513,
+        "pearson": 0.0369,
+        "roc_auc": 0.6521
+      },
+      "ThermoAb_Gate_3D": {
+        "n": 137,
+        "spearman": 0.4088,
+        "spearman_ci95_lo": 0.2422,
+        "spearman_ci95_hi": 0.5528,
+        "pearson": 0.018,
+        "roc_auc": 0.7093
+      },
+      "mean_g_phys": 0.88
+    },
+    "PSR": {
+      "ESM2_650M": {
+        "n": 137,
+        "spearman": 0.2354,
+        "spearman_ci95_lo": 0.0708,
+        "spearman_ci95_hi": 0.3912,
+        "pearson": 0.2408,
+        "roc_auc": 0.6408
+      },
+      "AbLang2": {
+        "n": 137,
+        "spearman": 0.2896,
+        "spearman_ci95_lo": 0.1296,
+        "spearman_ci95_hi": 0.4385,
+        "pearson": 0.2787,
+        "roc_auc": 0.6474
+      },
+      "MultiLM": {
+        "n": 137,
+        "spearman": 0.3953,
+        "spearman_ci95_lo": 0.2407,
+        "spearman_ci95_hi": 0.534,
+        "pearson": 0.3824,
+        "roc_auc": 0.7075
+      },
+      "ThermoAb_ZS_3D": {
+        "n": 137,
+        "spearman": 0.419,
+        "spearman_ci95_lo": 0.256,
+        "spearman_ci95_hi": 0.5634,
+        "pearson": 0.4236,
+        "roc_auc": 0.7997
+      },
+      "ThermoAb_3D_Ridge": {
+        "n": 137,
+        "spearman": 0.3196,
+        "spearman_ci95_lo": 0.1574,
+        "spearman_ci95_hi": 0.4703,
+        "pearson": 0.3827,
+        "roc_auc": 0.7508
+      },
+      "ThermoAb_Gate_Seq": {
+        "n": 137,
+        "spearman": 0.4063,
+        "spearman_ci95_lo": 0.2489,
+        "spearman_ci95_hi": 0.5477,
+        "pearson": 0.4308,
+        "roc_auc": 0.7464
+      },
+      "ThermoAb_Gate_3D": {
+        "n": 137,
+        "spearman": 0.38,
+        "spearman_ci95_lo": 0.2192,
+        "spearman_ci95_hi": 0.5273,
+        "pearson": 0.4143,
+        "roc_auc": 0.7826
+      },
+      "mean_g_phys": 0.76
+    },
+    "CIC": {
+      "ESM2_650M": {
+        "n": 137,
+        "spearman": 0.3777,
+        "spearman_ci95_lo": 0.2318,
+        "spearman_ci95_hi": 0.5091,
+        "pearson": 0.2885,
+        "roc_auc": 0.7124
+      },
+      "AbLang2": {
+        "n": 137,
+        "spearman": 0.4534,
+        "spearman_ci95_lo": 0.3099,
+        "spearman_ci95_hi": 0.5891,
+        "pearson": 0.37,
+        "roc_auc": 0.7368
+      },
+      "MultiLM": {
+        "n": 137,
+        "spearman": 0.5366,
+        "spearman_ci95_lo": 0.4064,
+        "spearman_ci95_hi": 0.6504,
+        "pearson": 0.4263,
+        "roc_auc": 0.794
+      },
+      "ThermoAb_ZS_3D": {
+        "n": 137,
+        "spearman": 0.3681,
+        "spearman_ci95_lo": 0.2002,
+        "spearman_ci95_hi": 0.5196,
+        "pearson": 0.2925,
+        "roc_auc": 0.6526
+      },
+      "ThermoAb_3D_Ridge": {
+        "n": 137,
+        "spearman": 0.6227,
+        "spearman_ci95_lo": 0.4951,
+        "spearman_ci95_hi": 0.7245,
+        "pearson": 0.514,
+        "roc_auc": 0.7808
+      },
+      "ThermoAb_Gate_Seq": {
+        "n": 137,
+        "spearman": 0.5779,
+        "spearman_ci95_lo": 0.4541,
+        "spearman_ci95_hi": 0.6849,
+        "pearson": 0.4657,
+        "roc_auc": 0.8137
+      },
+      "ThermoAb_Gate_3D": {
+        "n": 137,
+        "spearman": 0.6783,
+        "spearman_ci95_lo": 0.5764,
+        "spearman_ci95_hi": 0.7627,
+        "pearson": 0.5461,
+        "roc_auc": 0.8278
+      },
+      "mean_g_phys": 0.81
+    },
+    "BVP_ELISA": {
+      "ESM2_650M": {
+        "n": 137,
+        "spearman": 0.1873,
+        "spearman_ci95_lo": 0.0222,
+        "spearman_ci95_hi": 0.3501,
+        "pearson": 0.1746,
+        "roc_auc": 0.6031
+      },
+      "AbLang2": {
+        "n": 137,
+        "spearman": 0.3168,
+        "spearman_ci95_lo": 0.1523,
+        "spearman_ci95_hi": 0.4673,
+        "pearson": 0.3465,
+        "roc_auc": 0.7232
+      },
+      "MultiLM": {
+        "n": 137,
+        "spearman": 0.3197,
+        "spearman_ci95_lo": 0.1633,
+        "spearman_ci95_hi": 0.4657,
+        "pearson": 0.3306,
+        "roc_auc": 0.6992
+      },
+      "ThermoAb_ZS_3D": {
+        "n": 137,
+        "spearman": 0.2905,
+        "spearman_ci95_lo": 0.126,
+        "spearman_ci95_hi": 0.4423,
+        "pearson": 0.2788,
+        "roc_auc": 0.7028
+      },
+      "ThermoAb_3D_Ridge": {
+        "n": 137,
+        "spearman": 0.428,
+        "spearman_ci95_lo": 0.2783,
+        "spearman_ci95_hi": 0.5593,
+        "pearson": 0.4696,
+        "roc_auc": 0.7252
+      },
+      "ThermoAb_Gate_Seq": {
+        "n": 137,
+        "spearman": 0.3513,
+        "spearman_ci95_lo": 0.1922,
+        "spearman_ci95_hi": 0.4942,
+        "pearson": 0.4313,
+        "roc_auc": 0.7106
+      },
+      "ThermoAb_Gate_3D": {
+        "n": 137,
+        "spearman": 0.368,
+        "spearman_ci95_lo": 0.2098,
+        "spearman_ci95_hi": 0.5098,
+        "pearson": 0.4406,
+        "roc_auc": 0.7213
+      },
+      "mean_g_phys": 0.87
+    },
+    "Fab_Tm": {
+      "ESM2_650M": {
+        "n": 137,
+        "spearman": 0.2767,
+        "spearman_ci95_lo": 0.1064,
+        "spearman_ci95_hi": 0.4314,
+        "pearson": 0.28,
+        "roc_auc": 0.635
+      },
+      "AbLang2": {
+        "n": 137,
+        "spearman": 0.4133,
+        "spearman_ci95_lo": 0.2567,
+        "spearman_ci95_hi": 0.5542,
+        "pearson": 0.4267,
+        "roc_auc": 0.751
+      },
+      "MultiLM": {
+        "n": 137,
+        "spearman": 0.4169,
+        "spearman_ci95_lo": 0.2561,
+        "spearman_ci95_hi": 0.5629,
+        "pearson": 0.4381,
+        "roc_auc": 0.7193
+      },
+      "ThermoAb_ZS_3D": {
+        "n": 137,
+        "spearman": 0.1531,
+        "spearman_ci95_lo": -0.022,
+        "spearman_ci95_hi": 0.3087,
+        "pearson": 0.1551,
+        "roc_auc": 0.5637
+      },
+      "ThermoAb_3D_Ridge": {
+        "n": 137,
+        "spearman": 0.0454,
+        "spearman_ci95_lo": -0.1218,
+        "spearman_ci95_hi": 0.2104,
+        "pearson": 0.0921,
+        "roc_auc": 0.4805
+      },
+      "ThermoAb_Gate_Seq": {
+        "n": 137,
+        "spearman": 0.4176,
+        "spearman_ci95_lo": 0.258,
+        "spearman_ci95_hi": 0.5615,
+        "pearson": 0.4368,
+        "roc_auc": 0.7193
+      },
+      "ThermoAb_Gate_3D": {
+        "n": 137,
+        "spearman": 0.4106,
+        "spearman_ci95_lo": 0.2523,
+        "spearman_ci95_hi": 0.5557,
+        "pearson": 0.4359,
+        "roc_auc": 0.7159
+      },
+      "mean_g_phys": 0.07
+    },
+    "HEK_Titer": {
+      "ESM2_650M": {
+        "n": 137,
+        "spearman": 0.3755,
+        "spearman_ci95_lo": 0.2085,
+        "spearman_ci95_hi": 0.5245,
+        "pearson": 0.3485,
+        "roc_auc": 0.6545
+      },
+      "AbLang2": {
+        "n": 137,
+        "spearman": 0.4343,
+        "spearman_ci95_lo": 0.2773,
+        "spearman_ci95_hi": 0.5706,
+        "pearson": 0.4283,
+        "roc_auc": 0.8096
+      },
+      "MultiLM": {
+        "n": 137,
+        "spearman": 0.4717,
+        "spearman_ci95_lo": 0.3136,
+        "spearman_ci95_hi": 0.6011,
+        "pearson": 0.4673,
+        "roc_auc": 0.7413
+      },
+      "ThermoAb_ZS_3D": {
+        "n": 137,
+        "spearman": 0.037,
+        "spearman_ci95_lo": -0.1332,
+        "spearman_ci95_hi": 0.2065,
+        "pearson": 0.0488,
+        "roc_auc": 0.5639
+      },
+      "ThermoAb_3D_Ridge": {
+        "n": 137,
+        "spearman": 0.2893,
+        "spearman_ci95_lo": 0.1362,
+        "spearman_ci95_hi": 0.4305,
+        "pearson": 0.2809,
+        "roc_auc": 0.6284
+      },
+      "ThermoAb_Gate_Seq": {
+        "n": 137,
+        "spearman": 0.4604,
+        "spearman_ci95_lo": 0.3008,
+        "spearman_ci95_hi": 0.5952,
+        "pearson": 0.4622,
+        "roc_auc": 0.7351
+      },
+      "ThermoAb_Gate_3D": {
+        "n": 137,
+        "spearman": 0.4794,
+        "spearman_ci95_lo": 0.3252,
+        "spearman_ci95_hi": 0.6084,
+        "pearson": 0.4752,
+        "roc_auc": 0.7382
+      },
+      "mean_g_phys": 0.14
+    }
+  },
+  "mechanistic_ablations_gdpa1": {
+    "Full_ThermoAb_3D": {
+      "HIC": 0.6614,
+      "PR_CHO": 0.4132,
+      "AC-SINS_pH7.4": 0.5512,
+      "Mean3_Colloidal": 0.5419
+    },
+    "No_3D_Geometry (1D_Seq_Only)": {
+      "HIC": 0.5599,
+      "PR_CHO": 0.3935,
+      "AC-SINS_pH7.4": 0.3625,
+      "Mean3_Colloidal": 0.4386
+    },
+    "No_3D_Axial_Dipole_and_ESP3D": {
+      "HIC": 0.6593,
+      "PR_CHO": 0.3941,
+      "AC-SINS_pH7.4": 0.4024,
+      "Mean3_Colloidal": 0.4853
+    },
+    "No_3D_Hydro_ASP_and_SAP3D": {
+      "HIC": 0.6091,
+      "PR_CHO": 0.4448,
+      "AC-SINS_pH7.4": 0.5487,
+      "Mean3_Colloidal": 0.5342
+    },
+    "No_CALVADOS2_Stickiness": {
+      "HIC": 0.6596,
+      "PR_CHO": 0.4241,
+      "AC-SINS_pH7.4": 0.5554,
+      "Mean3_Colloidal": 0.5464
+    }
+  },
+  "cross_dataset_zero_overlap_transfer": {
+    "Jain2017_to_GDPa1_disjoint_lt90": {
+      "HIC_to_HIC": {
+        "ESM2_650M": {
+          "n": 103,
+          "spearman": 0.1418,
+          "spearman_ci95_lo": -0.0676,
+          "spearman_ci95_hi": 0.3405,
+          "pearson": 0.2542,
+          "roc_auc": null
+        },
+        "AbLang2": {
+          "n": 103,
+          "spearman": 0.2377,
+          "spearman_ci95_lo": 0.0503,
+          "spearman_ci95_hi": 0.4075,
+          "pearson": 0.2034,
+          "roc_auc": null
+        },
+        "MultiLM": {
+          "n": 103,
+          "spearman": 0.2327,
+          "spearman_ci95_lo": 0.0313,
+          "spearman_ci95_hi": 0.4118,
+          "pearson": 0.263,
+          "roc_auc": null
+        },
+        "ThermoAb_ZS_3D": {
+          "n": 103,
+          "spearman": 0.3377,
+          "spearman_ci95_lo": 0.1425,
+          "spearman_ci95_hi": 0.507,
+          "pearson": 0.4206,
+          "roc_auc": null
+        },
+        "ThermoAb_3D": {
+          "n": 103,
+          "spearman": 0.4801,
+          "spearman_ci95_lo": 0.3127,
+          "spearman_ci95_hi": 0.6211,
+          "pearson": 0.5165,
+          "roc_auc": null
+        },
+        "ThermoAb_Gate_Seq": {
+          "n": 103,
+          "spearman": 0.4104,
+          "spearman_ci95_lo": 0.2393,
+          "spearman_ci95_hi": 0.5623,
+          "pearson": 0.4394,
+          "roc_auc": null
+        },
+        "ThermoAb_Gate_3D": {
+          "n": 103,
+          "spearman": 0.4945,
+          "spearman_ci95_lo": 0.3232,
+          "spearman_ci95_hi": 0.6349,
+          "pearson": 0.5387,
+          "roc_auc": null
+        },
+        "gate_3d": 0.85
+      },
+      "ACSINS_to_AC-SINS_pH7.4": {
+        "ESM2_650M": {
+          "n": 103,
+          "spearman": 0.3337,
+          "spearman_ci95_lo": 0.1545,
+          "spearman_ci95_hi": 0.4939,
+          "pearson": 0.2917,
+          "roc_auc": null
+        },
+        "AbLang2": {
+          "n": 103,
+          "spearman": 0.5794,
+          "spearman_ci95_lo": 0.428,
+          "spearman_ci95_hi": 0.6937,
+          "pearson": 0.5518,
+          "roc_auc": null
+        },
+        "MultiLM": {
+          "n": 103,
+          "spearman": 0.5459,
+          "spearman_ci95_lo": 0.3988,
+          "spearman_ci95_hi": 0.6616,
+          "pearson": 0.4886,
+          "roc_auc": null
+        },
+        "ThermoAb_ZS_3D": {
+          "n": 103,
+          "spearman": 0.5037,
+          "spearman_ci95_lo": 0.3467,
+          "spearman_ci95_hi": 0.6345,
+          "pearson": 0.4703,
+          "roc_auc": null
+        },
+        "ThermoAb_3D": {
+          "n": 103,
+          "spearman": 0.5393,
+          "spearman_ci95_lo": 0.3867,
+          "spearman_ci95_hi": 0.6658,
+          "pearson": 0.4877,
+          "roc_auc": null
+        },
+        "ThermoAb_Gate_Seq": {
+          "n": 103,
+          "spearman": 0.616,
+          "spearman_ci95_lo": 0.4798,
+          "spearman_ci95_hi": 0.7203,
+          "pearson": 0.5248,
+          "roc_auc": null
+        },
+        "ThermoAb_Gate_3D": {
+          "n": 103,
+          "spearman": 0.5982,
+          "spearman_ci95_lo": 0.4606,
+          "spearman_ci95_hi": 0.7084,
+          "pearson": 0.5368,
+          "roc_auc": null
+        },
+        "gate_3d": 0.85
+      },
+      "PSR_to_PR_CHO": {
+        "ESM2_650M": {
+          "n": 83,
+          "spearman": 0.4224,
+          "spearman_ci95_lo": 0.2316,
+          "spearman_ci95_hi": 0.5911,
+          "pearson": 0.3927,
+          "roc_auc": null
+        },
+        "AbLang2": {
+          "n": 83,
+          "spearman": 0.3955,
+          "spearman_ci95_lo": 0.2008,
+          "spearman_ci95_hi": 0.5755,
+          "pearson": 0.396,
+          "roc_auc": null
+        },
+        "MultiLM": {
+          "n": 83,
+          "spearman": 0.4646,
+          "spearman_ci95_lo": 0.2979,
+          "spearman_ci95_hi": 0.6085,
+          "pearson": 0.436,
+          "roc_auc": null
+        },
+        "ThermoAb_ZS_3D": {
+          "n": 83,
+          "spearman": 0.416,
+          "spearman_ci95_lo": 0.2198,
+          "spearman_ci95_hi": 0.5903,
+          "pearson": 0.4216,
+          "roc_auc": null
+        },
+        "ThermoAb_3D": {
+          "n": 83,
+          "spearman": 0.4638,
+          "spearman_ci95_lo": 0.279,
+          "spearman_ci95_hi": 0.6207,
+          "pearson": 0.4754,
+          "roc_auc": null
+        },
+        "ThermoAb_Gate_Seq": {
+          "n": 83,
+          "spearman": 0.4675,
+          "spearman_ci95_lo": 0.2954,
+          "spearman_ci95_hi": 0.6126,
+          "pearson": 0.4751,
+          "roc_auc": null
+        },
+        "ThermoAb_Gate_3D": {
+          "n": 83,
+          "spearman": 0.5129,
+          "spearman_ci95_lo": 0.3435,
+          "spearman_ci95_hi": 0.6548,
+          "pearson": 0.5095,
+          "roc_auc": null
+        },
+        "gate_3d": 0.7
+      },
+      "HEK_Titer_to_Titer": {
+        "ESM2_650M": {
+          "n": 102,
+          "spearman": 0.4121,
+          "spearman_ci95_lo": 0.2422,
+          "spearman_ci95_hi": 0.5561,
+          "pearson": 0.2952,
+          "roc_auc": null
+        },
+        "AbLang2": {
+          "n": 102,
+          "spearman": 0.2801,
+          "spearman_ci95_lo": 0.0963,
+          "spearman_ci95_hi": 0.439,
+          "pearson": 0.1971,
+          "roc_auc": null
+        },
+        "MultiLM": {
+          "n": 102,
+          "spearman": 0.3789,
+          "spearman_ci95_lo": 0.2085,
+          "spearman_ci95_hi": 0.5293,
+          "pearson": 0.2569,
+          "roc_auc": null
+        },
+        "ThermoAb_ZS_3D": {
+          "n": 102,
+          "spearman": -0.1941,
+          "spearman_ci95_lo": -0.3815,
+          "spearman_ci95_hi": 0.0122,
+          "pearson": -0.3159,
+          "roc_auc": null
+        },
+        "ThermoAb_3D": {
+          "n": 102,
+          "spearman": 0.1736,
+          "spearman_ci95_lo": -0.027,
+          "spearman_ci95_hi": 0.359,
+          "pearson": 0.1467,
+          "roc_auc": null
+        },
+        "ThermoAb_Gate_Seq": {
+          "n": 102,
+          "spearman": 0.4013,
+          "spearman_ci95_lo": 0.2278,
+          "spearman_ci95_hi": 0.5497,
+          "pearson": 0.2788,
+          "roc_auc": null
+        },
+        "ThermoAb_Gate_3D": {
+          "n": 102,
+          "spearman": 0.3791,
+          "spearman_ci95_lo": 0.2005,
+          "spearman_ci95_hi": 0.54,
+          "pearson": 0.2704,
+          "roc_auc": null
+        },
+        "gate_3d": 0.35
+      }
+    },
+    "GDPa1_disjoint_lt90_to_Jain2017": {
+      "HIC_to_HIC": {
+        "ESM2_650M": {
+          "n": 137,
+          "spearman": 0.4647,
+          "spearman_ci95_lo": 0.3248,
+          "spearman_ci95_hi": 0.5864,
+          "pearson": 0.3053,
+          "roc_auc": null
+        },
+        "AbLang2": {
+          "n": 137,
+          "spearman": 0.3067,
+          "spearman_ci95_lo": 0.1517,
+          "spearman_ci95_hi": 0.4517,
+          "pearson": 0.1996,
+          "roc_auc": null
+        },
+        "MultiLM": {
+          "n": 137,
+          "spearman": 0.3852,
+          "spearman_ci95_lo": 0.2375,
+          "spearman_ci95_hi": 0.5147,
+          "pearson": 0.2395,
+          "roc_auc": null
+        },
+        "ThermoAb_ZS_3D": {
+          "n": 137,
+          "spearman": 0.6271,
+          "spearman_ci95_lo": 0.5021,
+          "spearman_ci95_hi": 0.7294,
+          "pearson": 0.3898,
+          "roc_auc": null
+        },
+        "ThermoAb_3D": {
+          "n": 137,
+          "spearman": 0.6892,
+          "spearman_ci95_lo": 0.5795,
+          "spearman_ci95_hi": 0.7754,
+          "pearson": 0.4535,
+          "roc_auc": null
+        },
+        "ThermoAb_Gate_Seq": {
+          "n": 137,
+          "spearman": 0.5214,
+          "spearman_ci95_lo": 0.3916,
+          "spearman_ci95_hi": 0.6322,
+          "pearson": 0.3314,
+          "roc_auc": null
+        },
+        "ThermoAb_Gate_3D": {
+          "n": 137,
+          "spearman": 0.611,
+          "spearman_ci95_lo": 0.4904,
+          "spearman_ci95_hi": 0.7109,
+          "pearson": 0.4074,
+          "roc_auc": null
+        },
+        "gate_3d": 0.5
+      },
+      "HIC_to_SMAC": {
+        "ESM2_650M": {
+          "n": 137,
+          "spearman": 0.4636,
+          "spearman_ci95_lo": 0.3192,
+          "spearman_ci95_hi": 0.589,
+          "pearson": 0.2845,
+          "roc_auc": null
+        },
+        "AbLang2": {
+          "n": 137,
+          "spearman": 0.3261,
+          "spearman_ci95_lo": 0.1689,
+          "spearman_ci95_hi": 0.4732,
+          "pearson": 0.2265,
+          "roc_auc": null
+        },
+        "MultiLM": {
+          "n": 137,
+          "spearman": 0.3969,
+          "spearman_ci95_lo": 0.2433,
+          "spearman_ci95_hi": 0.5325,
+          "pearson": 0.2715,
+          "roc_auc": null
+        },
+        "ThermoAb_ZS_3D": {
+          "n": 137,
+          "spearman": 0.6058,
+          "spearman_ci95_lo": 0.4867,
+          "spearman_ci95_hi": 0.7032,
+          "pearson": 0.4466,
+          "roc_auc": null
+        },
+        "ThermoAb_3D": {
+          "n": 137,
+          "spearman": 0.7013,
+          "spearman_ci95_lo": 0.6043,
+          "spearman_ci95_hi": 0.7747,
+          "pearson": 0.5424,
+          "roc_auc": null
+        },
+        "ThermoAb_Gate_Seq": {
+          "n": 137,
+          "spearman": 0.5215,
+          "spearman_ci95_lo": 0.3894,
+          "spearman_ci95_hi": 0.6384,
+          "pearson": 0.3899,
+          "roc_auc": null
+        },
+        "ThermoAb_Gate_3D": {
+          "n": 137,
+          "spearman": 0.6224,
+          "spearman_ci95_lo": 0.5059,
+          "spearman_ci95_hi": 0.7171,
+          "pearson": 0.479,
+          "roc_auc": null
+        },
+        "gate_3d": 0.5
+      },
+      "AC-SINS_pH7.4_to_ACSINS": {
+        "ESM2_650M": {
+          "n": 137,
+          "spearman": 0.1875,
+          "spearman_ci95_lo": 0.0237,
+          "spearman_ci95_hi": 0.3499,
+          "pearson": 0.1259,
+          "roc_auc": null
+        },
+        "AbLang2": {
+          "n": 137,
+          "spearman": 0.5145,
+          "spearman_ci95_lo": 0.3666,
+          "spearman_ci95_hi": 0.6404,
+          "pearson": 0.4024,
+          "roc_auc": null
+        },
+        "MultiLM": {
+          "n": 137,
+          "spearman": 0.4318,
+          "spearman_ci95_lo": 0.281,
+          "spearman_ci95_hi": 0.5708,
+          "pearson": 0.3512,
+          "roc_auc": null
+        },
+        "ThermoAb_ZS_3D": {
+          "n": 137,
+          "spearman": 0.5795,
+          "spearman_ci95_lo": 0.4458,
+          "spearman_ci95_hi": 0.6924,
+          "pearson": 0.423,
+          "roc_auc": null
+        },
+        "ThermoAb_3D": {
+          "n": 137,
+          "spearman": 0.6207,
+          "spearman_ci95_lo": 0.4878,
+          "spearman_ci95_hi": 0.7321,
+          "pearson": 0.4503,
+          "roc_auc": null
+        },
+        "ThermoAb_Gate_Seq": {
+          "n": 137,
+          "spearman": 0.4743,
+          "spearman_ci95_lo": 0.3229,
+          "spearman_ci95_hi": 0.6079,
+          "pearson": 0.3887,
+          "roc_auc": null
+        },
+        "ThermoAb_Gate_3D": {
+          "n": 137,
+          "spearman": 0.6161,
+          "spearman_ci95_lo": 0.4851,
+          "spearman_ci95_hi": 0.7289,
+          "pearson": 0.4532,
+          "roc_auc": null
+        },
+        "gate_3d": 0.55
+      },
+      "AC-SINS_pH7.4_to_CSI_BLI": {
+        "ESM2_650M": {
+          "n": 137,
+          "spearman": 0.2049,
+          "spearman_ci95_lo": 0.0339,
+          "spearman_ci95_hi": 0.3737,
+          "pearson": -0.0154,
+          "roc_auc": null
+        },
+        "AbLang2": {
+          "n": 137,
+          "spearman": 0.4326,
+          "spearman_ci95_lo": 0.2691,
+          "spearman_ci95_hi": 0.5782,
+          "pearson": 0.1446,
+          "roc_auc": null
+        },
+        "MultiLM": {
+          "n": 137,
+          "spearman": 0.3889,
+          "spearman_ci95_lo": 0.2238,
+          "spearman_ci95_hi": 0.5399,
+          "pearson": 0.0966,
+          "roc_auc": null
+        },
+        "ThermoAb_ZS_3D": {
+          "n": 137,
+          "spearman": 0.4567,
+          "spearman_ci95_lo": 0.2985,
+          "spearman_ci95_hi": 0.5941,
+          "pearson": 0.047,
+          "roc_auc": null
+        },
+        "ThermoAb_3D": {
+          "n": 137,
+          "spearman": 0.5095,
+          "spearman_ci95_lo": 0.3493,
+          "spearman_ci95_hi": 0.6505,
+          "pearson": 0.0712,
+          "roc_auc": null
+        },
+        "ThermoAb_Gate_Seq": {
+          "n": 137,
+          "spearman": 0.4095,
+          "spearman_ci95_lo": 0.239,
+          "spearman_ci95_hi": 0.5674,
+          "pearson": 0.1025,
+          "roc_auc": null
+        },
+        "ThermoAb_Gate_3D": {
+          "n": 137,
+          "spearman": 0.5062,
+          "spearman_ci95_lo": 0.346,
+          "spearman_ci95_hi": 0.653,
+          "pearson": 0.0917,
+          "roc_auc": null
+        },
+        "gate_3d": 0.55
+      },
+      "PR_CHO_to_PSR": {
+        "ESM2_650M": {
+          "n": 137,
+          "spearman": 0.146,
+          "spearman_ci95_lo": -0.0303,
+          "spearman_ci95_hi": 0.3169,
+          "pearson": 0.1931,
+          "roc_auc": null
+        },
+        "AbLang2": {
+          "n": 137,
+          "spearman": 0.3022,
+          "spearman_ci95_lo": 0.1401,
+          "spearman_ci95_hi": 0.455,
+          "pearson": 0.3523,
+          "roc_auc": null
+        },
+        "MultiLM": {
+          "n": 137,
+          "spearman": 0.1859,
+          "spearman_ci95_lo": 0.0188,
+          "spearman_ci95_hi": 0.3426,
+          "pearson": 0.208,
+          "roc_auc": null
+        },
+        "ThermoAb_ZS_3D": {
+          "n": 137,
+          "spearman": 0.419,
+          "spearman_ci95_lo": 0.256,
+          "spearman_ci95_hi": 0.5634,
+          "pearson": 0.4236,
+          "roc_auc": null
+        },
+        "ThermoAb_3D": {
+          "n": 137,
+          "spearman": 0.4464,
+          "spearman_ci95_lo": 0.2921,
+          "spearman_ci95_hi": 0.5836,
+          "pearson": 0.5322,
+          "roc_auc": null
+        },
+        "ThermoAb_Gate_Seq": {
+          "n": 137,
+          "spearman": 0.3066,
+          "spearman_ci95_lo": 0.1398,
+          "spearman_ci95_hi": 0.4599,
+          "pearson": 0.3709,
+          "roc_auc": null
+        },
+        "ThermoAb_Gate_3D": {
+          "n": 137,
+          "spearman": 0.3337,
+          "spearman_ci95_lo": 0.169,
+          "spearman_ci95_hi": 0.4837,
+          "pearson": 0.3853,
+          "roc_auc": null
+        },
+        "gate_3d": 0.4
+      },
+      "PR_CHO_to_CIC": {
+        "ESM2_650M": {
+          "n": 137,
+          "spearman": 0.0997,
+          "spearman_ci95_lo": -0.0732,
+          "spearman_ci95_hi": 0.2694,
+          "pearson": 0.1363,
+          "roc_auc": null
+        },
+        "AbLang2": {
+          "n": 137,
+          "spearman": 0.2597,
+          "spearman_ci95_lo": 0.0954,
+          "spearman_ci95_hi": 0.4139,
+          "pearson": 0.2303,
+          "roc_auc": null
+        },
+        "MultiLM": {
+          "n": 137,
+          "spearman": 0.1381,
+          "spearman_ci95_lo": -0.0274,
+          "spearman_ci95_hi": 0.3043,
+          "pearson": 0.1715,
+          "roc_auc": null
+        },
+        "ThermoAb_ZS_3D": {
+          "n": 137,
+          "spearman": 0.3681,
+          "spearman_ci95_lo": 0.2002,
+          "spearman_ci95_hi": 0.5196,
+          "pearson": 0.2925,
+          "roc_auc": null
+        },
+        "ThermoAb_3D": {
+          "n": 137,
+          "spearman": 0.2905,
+          "spearman_ci95_lo": 0.132,
+          "spearman_ci95_hi": 0.4481,
+          "pearson": 0.3233,
+          "roc_auc": null
+        },
+        "ThermoAb_Gate_Seq": {
+          "n": 137,
+          "spearman": 0.2328,
+          "spearman_ci95_lo": 0.0718,
+          "spearman_ci95_hi": 0.3914,
+          "pearson": 0.2632,
+          "roc_auc": null
+        },
+        "ThermoAb_Gate_3D": {
+          "n": 137,
+          "spearman": 0.2209,
+          "spearman_ci95_lo": 0.0493,
+          "spearman_ci95_hi": 0.3834,
+          "pearson": 0.2661,
+          "roc_auc": null
+        },
+        "gate_3d": 0.4
+      },
+      "PR_CHO_to_BVP_ELISA": {
+        "ESM2_650M": {
+          "n": 137,
+          "spearman": 0.1462,
+          "spearman_ci95_lo": -0.0253,
+          "spearman_ci95_hi": 0.31,
+          "pearson": 0.05,
+          "roc_auc": null
+        },
+        "AbLang2": {
+          "n": 137,
+          "spearman": 0.2029,
+          "spearman_ci95_lo": 0.0374,
+          "spearman_ci95_hi": 0.3626,
+          "pearson": 0.1546,
+          "roc_auc": null
+        },
+        "MultiLM": {
+          "n": 137,
+          "spearman": 0.2015,
+          "spearman_ci95_lo": 0.0433,
+          "spearman_ci95_hi": 0.3601,
+          "pearson": 0.0813,
+          "roc_auc": null
+        },
+        "ThermoAb_ZS_3D": {
+          "n": 137,
+          "spearman": 0.2905,
+          "spearman_ci95_lo": 0.126,
+          "spearman_ci95_hi": 0.4423,
+          "pearson": 0.2788,
+          "roc_auc": null
+        },
+        "ThermoAb_3D": {
+          "n": 137,
+          "spearman": 0.3681,
+          "spearman_ci95_lo": 0.2048,
+          "spearman_ci95_hi": 0.517,
+          "pearson": 0.348,
+          "roc_auc": null
+        },
+        "ThermoAb_Gate_Seq": {
+          "n": 137,
+          "spearman": 0.2943,
+          "spearman_ci95_lo": 0.1308,
+          "spearman_ci95_hi": 0.4451,
+          "pearson": 0.22,
+          "roc_auc": null
+        },
+        "ThermoAb_Gate_3D": {
+          "n": 137,
+          "spearman": 0.3062,
+          "spearman_ci95_lo": 0.1427,
+          "spearman_ci95_hi": 0.4581,
+          "pearson": 0.2132,
+          "roc_auc": null
+        },
+        "gate_3d": 0.4
+      },
+      "PR_CHO_to_ELISA": {
+        "ESM2_650M": {
+          "n": 137,
+          "spearman": 0.0333,
+          "spearman_ci95_lo": -0.1407,
+          "spearman_ci95_hi": 0.2081,
+          "pearson": 0.0008,
+          "roc_auc": null
+        },
+        "AbLang2": {
+          "n": 137,
+          "spearman": 0.1883,
+          "spearman_ci95_lo": 0.0178,
+          "spearman_ci95_hi": 0.3469,
+          "pearson": 0.1685,
+          "roc_auc": null
+        },
+        "MultiLM": {
+          "n": 137,
+          "spearman": 0.0929,
+          "spearman_ci95_lo": -0.0747,
+          "spearman_ci95_hi": 0.2649,
+          "pearson": 0.0394,
+          "roc_auc": null
+        },
+        "ThermoAb_ZS_3D": {
+          "n": 137,
+          "spearman": 0.3009,
+          "spearman_ci95_lo": 0.1262,
+          "spearman_ci95_hi": 0.4581,
+          "pearson": 0.2333,
+          "roc_auc": null
+        },
+        "ThermoAb_3D": {
+          "n": 137,
+          "spearman": 0.3425,
+          "spearman_ci95_lo": 0.1727,
+          "spearman_ci95_hi": 0.4914,
+          "pearson": 0.3585,
+          "roc_auc": null
+        },
+        "ThermoAb_Gate_Seq": {
+          "n": 137,
+          "spearman": 0.2118,
+          "spearman_ci95_lo": 0.0381,
+          "spearman_ci95_hi": 0.3733,
+          "pearson": 0.1862,
+          "roc_auc": null
+        },
+        "ThermoAb_Gate_3D": {
+          "n": 137,
+          "spearman": 0.2179,
+          "spearman_ci95_lo": 0.0463,
+          "spearman_ci95_hi": 0.3779,
+          "pearson": 0.1882,
+          "roc_auc": null
+        },
+        "gate_3d": 0.4
+      },
+      "Titer_to_HEK_Titer": {
+        "ESM2_650M": {
+          "n": 137,
+          "spearman": 0.0658,
+          "spearman_ci95_lo": -0.1111,
+          "spearman_ci95_hi": 0.2344,
+          "pearson": 0.0675,
+          "roc_auc": null
+        },
+        "AbLang2": {
+          "n": 137,
+          "spearman": 0.2134,
+          "spearman_ci95_lo": 0.0358,
+          "spearman_ci95_hi": 0.3767,
+          "pearson": 0.1926,
+          "roc_auc": null
+        },
+        "MultiLM": {
+          "n": 137,
+          "spearman": 0.1626,
+          "spearman_ci95_lo": -0.0204,
+          "spearman_ci95_hi": 0.3364,
+          "pearson": 0.1132,
+          "roc_auc": null
+        },
+        "ThermoAb_ZS_3D": {
+          "n": 137,
+          "spearman": 0.037,
+          "spearman_ci95_lo": -0.1332,
+          "spearman_ci95_hi": 0.2065,
+          "pearson": 0.0488,
+          "roc_auc": null
+        },
+        "ThermoAb_3D": {
+          "n": 137,
+          "spearman": 0.1244,
+          "spearman_ci95_lo": -0.0414,
+          "spearman_ci95_hi": 0.2835,
+          "pearson": 0.0872,
+          "roc_auc": null
+        },
+        "ThermoAb_Gate_Seq": {
+          "n": 137,
+          "spearman": 0.2004,
+          "spearman_ci95_lo": 0.0236,
+          "spearman_ci95_hi": 0.3609,
+          "pearson": 0.1256,
+          "roc_auc": null
+        },
+        "ThermoAb_Gate_3D": {
+          "n": 137,
+          "spearman": 0.2024,
+          "spearman_ci95_lo": 0.0254,
+          "spearman_ci95_hi": 0.3681,
+          "pearson": 0.1148,
+          "roc_auc": null
+        },
+        "gate_3d": 0.35
+      }
+    },
+    "GDPa1_to_Jain2024_seq_only": {
+      "HIC_to_HIC": {
+        "ESM2_650M": {
+          "n": 43,
+          "spearman": 0.4484,
+          "spearman_ci95_lo": 0.1479,
+          "spearman_ci95_hi": 0.6904,
+          "pearson": 0.5161,
+          "roc_auc": null
+        },
+        "AbLang2": {
+          "n": 43,
+          "spearman": 0.0331,
+          "spearman_ci95_lo": -0.2949,
+          "spearman_ci95_hi": 0.3404,
+          "pearson": 0.1713,
+          "roc_auc": null
+        },
+        "MultiLM": {
+          "n": 43,
+          "spearman": 0.2013,
+          "spearman_ci95_lo": -0.1314,
+          "spearman_ci95_hi": 0.4868,
+          "pearson": 0.3574,
+          "roc_auc": null
+        },
+        "ThermoAb_ZS_Seq": {
+          "n": 43,
+          "spearman": 0.5791,
+          "spearman_ci95_lo": 0.3445,
+          "spearman_ci95_hi": 0.753,
+          "pearson": 0.6086,
+          "roc_auc": null
+        },
+        "ThermoAb_Seq": {
+          "n": 43,
+          "spearman": 0.6445,
+          "spearman_ci95_lo": 0.4373,
+          "spearman_ci95_hi": 0.789,
+          "pearson": 0.587,
+          "roc_auc": null
+        },
+        "ThermoAb_Gate_Seq": {
+          "n": 43,
+          "spearman": 0.4911,
+          "spearman_ci95_lo": 0.2137,
+          "spearman_ci95_hi": 0.7003,
+          "pearson": 0.5313,
+          "roc_auc": null
+        },
+        "gate_seq": 0.65
+      },
+      "AC-SINS_pH7.4_to_ACSINS": {
+        "ESM2_650M": {
+          "n": 43,
+          "spearman": 0.1343,
+          "spearman_ci95_lo": -0.1669,
+          "spearman_ci95_hi": 0.4092,
+          "pearson": 0.2399,
+          "roc_auc": null
+        },
+        "AbLang2": {
+          "n": 43,
+          "spearman": 0.314,
+          "spearman_ci95_lo": 0.0092,
+          "spearman_ci95_hi": 0.5959,
+          "pearson": 0.341,
+          "roc_auc": null
+        },
+        "MultiLM": {
+          "n": 43,
+          "spearman": 0.207,
+          "spearman_ci95_lo": -0.0903,
+          "spearman_ci95_hi": 0.4784,
+          "pearson": 0.2608,
+          "roc_auc": null
+        },
+        "ThermoAb_ZS_Seq": {
+          "n": 43,
+          "spearman": 0.2959,
+          "spearman_ci95_lo": -0.0332,
+          "spearman_ci95_hi": 0.588,
+          "pearson": 0.3656,
+          "roc_auc": null
+        },
+        "ThermoAb_Seq": {
+          "n": 43,
+          "spearman": 0.3544,
+          "spearman_ci95_lo": 0.0451,
+          "spearman_ci95_hi": 0.622,
+          "pearson": 0.3656,
+          "roc_auc": null
+        },
+        "ThermoAb_Gate_Seq": {
+          "n": 43,
+          "spearman": 0.2216,
+          "spearman_ci95_lo": -0.0802,
+          "spearman_ci95_hi": 0.4916,
+          "pearson": 0.2941,
+          "roc_auc": null
+        },
+        "gate_seq": 0.2
+      },
+      "PR_CHO_to_PSR": {
+        "ESM2_650M": {
+          "n": 43,
+          "spearman": 0.0467,
+          "spearman_ci95_lo": -0.2558,
+          "spearman_ci95_hi": 0.3434,
+          "pearson": 0.0377,
+          "roc_auc": null
+        },
+        "AbLang2": {
+          "n": 43,
+          "spearman": 0.2345,
+          "spearman_ci95_lo": -0.0587,
+          "spearman_ci95_hi": 0.4971,
+          "pearson": 0.1829,
+          "roc_auc": null
+        },
+        "MultiLM": {
+          "n": 43,
+          "spearman": 0.0916,
+          "spearman_ci95_lo": -0.2207,
+          "spearman_ci95_hi": 0.3812,
+          "pearson": 0.0986,
+          "roc_auc": null
+        },
+        "ThermoAb_ZS_Seq": {
+          "n": 43,
+          "spearman": 0.1788,
+          "spearman_ci95_lo": -0.1426,
+          "spearman_ci95_hi": 0.464,
+          "pearson": 0.1595,
+          "roc_auc": null
+        },
+        "ThermoAb_Seq": {
+          "n": 43,
+          "spearman": 0.242,
+          "spearman_ci95_lo": -0.0636,
+          "spearman_ci95_hi": 0.5094,
+          "pearson": 0.1809,
+          "roc_auc": null
+        },
+        "ThermoAb_Gate_Seq": {
+          "n": 43,
+          "spearman": 0.1324,
+          "spearman_ci95_lo": -0.177,
+          "spearman_ci95_hi": 0.4195,
+          "pearson": 0.1202,
+          "roc_auc": null
+        },
+        "gate_seq": 0.3
+      },
+      "PR_CHO_to_Heparin_RT": {
+        "ESM2_650M": {
+          "n": 43,
+          "spearman": 0.1417,
+          "spearman_ci95_lo": -0.1984,
+          "spearman_ci95_hi": 0.4537,
+          "pearson": 0.2171,
+          "roc_auc": null
+        },
+        "AbLang2": {
+          "n": 43,
+          "spearman": 0.274,
+          "spearman_ci95_lo": -0.041,
+          "spearman_ci95_hi": 0.5762,
+          "pearson": 0.3306,
+          "roc_auc": null
+        },
+        "MultiLM": {
+          "n": 43,
+          "spearman": 0.1791,
+          "spearman_ci95_lo": -0.157,
+          "spearman_ci95_hi": 0.4903,
+          "pearson": 0.2487,
+          "roc_auc": null
+        },
+        "ThermoAb_ZS_Seq": {
+          "n": 43,
+          "spearman": 0.3466,
+          "spearman_ci95_lo": 0.0302,
+          "spearman_ci95_hi": 0.6211,
+          "pearson": 0.3832,
+          "roc_auc": null
+        },
+        "ThermoAb_Seq": {
+          "n": 43,
+          "spearman": 0.412,
+          "spearman_ci95_lo": 0.0842,
+          "spearman_ci95_hi": 0.6942,
+          "pearson": 0.4889,
+          "roc_auc": null
+        },
+        "ThermoAb_Gate_Seq": {
+          "n": 43,
+          "spearman": 0.2386,
+          "spearman_ci95_lo": -0.1014,
+          "spearman_ci95_hi": 0.5438,
+          "pearson": 0.3102,
+          "roc_auc": null
+        },
+        "gate_seq": 0.3
+      },
+      "PR_CHO_to_CIC": {
+        "ESM2_650M": {
+          "n": 43,
+          "spearman": 0.0079,
+          "spearman_ci95_lo": -0.2906,
+          "spearman_ci95_hi": 0.3167,
+          "pearson": 0.0819,
+          "roc_auc": null
+        },
+        "AbLang2": {
+          "n": 43,
+          "spearman": 0.1135,
+          "spearman_ci95_lo": -0.186,
+          "spearman_ci95_hi": 0.3848,
+          "pearson": 0.0613,
+          "roc_auc": null
+        },
+        "MultiLM": {
+          "n": 43,
+          "spearman": 0.0413,
+          "spearman_ci95_lo": -0.2539,
+          "spearman_ci95_hi": 0.3332,
+          "pearson": 0.0732,
+          "roc_auc": null
+        },
+        "ThermoAb_ZS_Seq": {
+          "n": 43,
+          "spearman": 0.2931,
+          "spearman_ci95_lo": 0.0027,
+          "spearman_ci95_hi": 0.5563,
+          "pearson": 0.1135,
+          "roc_auc": null
+        },
+        "ThermoAb_Seq": {
+          "n": 43,
+          "spearman": 0.2897,
+          "spearman_ci95_lo": -0.0078,
+          "spearman_ci95_hi": 0.5452,
+          "pearson": 0.1458,
+          "roc_auc": null
+        },
+        "ThermoAb_Gate_Seq": {
+          "n": 43,
+          "spearman": 0.0837,
+          "spearman_ci95_lo": -0.2205,
+          "spearman_ci95_hi": 0.3721,
+          "pearson": 0.0917,
+          "roc_auc": null
+        },
+        "gate_seq": 0.3
+      },
+      "PR_CHO_to_tg32_clearance": {
+        "ESM2_650M": {
+          "n": 43,
+          "spearman": 0.1265,
+          "spearman_ci95_lo": -0.1491,
+          "spearman_ci95_hi": 0.3963,
+          "pearson": 0.1506,
+          "roc_auc": null
+        },
+        "AbLang2": {
+          "n": 43,
+          "spearman": 0.3944,
+          "spearman_ci95_lo": 0.121,
+          "spearman_ci95_hi": 0.6143,
+          "pearson": 0.2497,
+          "roc_auc": null
+        },
+        "MultiLM": {
+          "n": 43,
+          "spearman": 0.2304,
+          "spearman_ci95_lo": -0.0572,
+          "spearman_ci95_hi": 0.4877,
+          "pearson": 0.1906,
+          "roc_auc": null
+        },
+        "ThermoAb_ZS_Seq": {
+          "n": 43,
+          "spearman": 0.1982,
+          "spearman_ci95_lo": -0.1074,
+          "spearman_ci95_hi": 0.4687,
+          "pearson": 0.0556,
+          "roc_auc": null
+        },
+        "ThermoAb_Seq": {
+          "n": 43,
+          "spearman": 0.3026,
+          "spearman_ci95_lo": 0.0089,
+          "spearman_ci95_hi": 0.565,
+          "pearson": 0.1503,
+          "roc_auc": null
+        },
+        "ThermoAb_Gate_Seq": {
+          "n": 43,
+          "spearman": 0.2718,
+          "spearman_ci95_lo": -0.011,
+          "spearman_ci95_hi": 0.52,
+          "pearson": 0.19,
+          "roc_auc": null
+        },
+        "gate_seq": 0.3
+      }
+    },
+    "GDPa1_to_Jain2024_strict_lt90_seq_only": {
+      "HIC_to_HIC": {
+        "ESM2_650M": {
+          "n": 33,
+          "spearman": 0.48,
+          "spearman_ci95_lo": 0.1502,
+          "spearman_ci95_hi": 0.7317,
+          "pearson": 0.5343,
+          "roc_auc": null
+        },
+        "AbLang2": {
+          "n": 33,
+          "spearman": -0.0129,
+          "spearman_ci95_lo": -0.3705,
+          "spearman_ci95_hi": 0.3482,
+          "pearson": 0.1647,
+          "roc_auc": null
+        },
+        "MultiLM": {
+          "n": 33,
+          "spearman": 0.1854,
+          "spearman_ci95_lo": -0.1752,
+          "spearman_ci95_hi": 0.5008,
+          "pearson": 0.3656,
+          "roc_auc": null
+        },
+        "ThermoAb_ZS_Seq": {
+          "n": 33,
+          "spearman": 0.5141,
+          "spearman_ci95_lo": 0.1935,
+          "spearman_ci95_hi": 0.7413,
+          "pearson": 0.641,
+          "roc_auc": null
+        },
+        "ThermoAb_Seq": {
+          "n": 33,
+          "spearman": 0.565,
+          "spearman_ci95_lo": 0.2836,
+          "spearman_ci95_hi": 0.7672,
+          "pearson": 0.5634,
+          "roc_auc": null
+        },
+        "ThermoAb_Gate_Seq": {
+          "n": 33,
+          "spearman": 0.4597,
+          "spearman_ci95_lo": 0.1611,
+          "spearman_ci95_hi": 0.6849,
+          "pearson": 0.512,
+          "roc_auc": null
+        },
+        "gate_seq": 0.65
+      },
+      "AC-SINS_pH7.4_to_ACSINS": {
+        "ESM2_650M": {
+          "n": 33,
+          "spearman": -0.0163,
+          "spearman_ci95_lo": -0.347,
+          "spearman_ci95_hi": 0.3102,
+          "pearson": 0.0622,
+          "roc_auc": null
+        },
+        "AbLang2": {
+          "n": 33,
+          "spearman": 0.2198,
+          "spearman_ci95_lo": -0.1429,
+          "spearman_ci95_hi": 0.5523,
+          "pearson": 0.2577,
+          "roc_auc": null
+        },
+        "MultiLM": {
+          "n": 33,
+          "spearman": 0.1139,
+          "spearman_ci95_lo": -0.2342,
+          "spearman_ci95_hi": 0.4516,
+          "pearson": 0.1538,
+          "roc_auc": null
+        },
+        "ThermoAb_ZS_Seq": {
+          "n": 33,
+          "spearman": 0.1455,
+          "spearman_ci95_lo": -0.2443,
+          "spearman_ci95_hi": 0.5252,
+          "pearson": 0.2286,
+          "roc_auc": null
+        },
+        "ThermoAb_Seq": {
+          "n": 33,
+          "spearman": 0.2104,
+          "spearman_ci95_lo": -0.182,
+          "spearman_ci95_hi": 0.5713,
+          "pearson": 0.2429,
+          "roc_auc": null
+        },
+        "ThermoAb_Gate_Seq": {
+          "n": 33,
+          "spearman": 0.1489,
+          "spearman_ci95_lo": -0.2018,
+          "spearman_ci95_hi": 0.4769,
+          "pearson": 0.1812,
+          "roc_auc": null
+        },
+        "gate_seq": 0.2
+      },
+      "PR_CHO_to_PSR": {
+        "ESM2_650M": {
+          "n": 33,
+          "spearman": -0.0163,
+          "spearman_ci95_lo": -0.384,
+          "spearman_ci95_hi": 0.3471,
+          "pearson": 0.0203,
+          "roc_auc": null
+        },
+        "AbLang2": {
+          "n": 33,
+          "spearman": 0.1361,
+          "spearman_ci95_lo": -0.2099,
+          "spearman_ci95_hi": 0.4622,
+          "pearson": 0.0727,
+          "roc_auc": null
+        },
+        "MultiLM": {
+          "n": 33,
+          "spearman": 0.0132,
+          "spearman_ci95_lo": -0.3555,
+          "spearman_ci95_hi": 0.37,
+          "pearson": 0.0337,
+          "roc_auc": null
+        },
+        "ThermoAb_ZS_Seq": {
+          "n": 33,
+          "spearman": 0.0597,
+          "spearman_ci95_lo": -0.3078,
+          "spearman_ci95_hi": 0.4118,
+          "pearson": 0.1072,
+          "roc_auc": null
+        },
+        "ThermoAb_Seq": {
+          "n": 33,
+          "spearman": 0.1202,
+          "spearman_ci95_lo": -0.2664,
+          "spearman_ci95_hi": 0.4601,
+          "pearson": 0.1082,
+          "roc_auc": null
+        },
+        "ThermoAb_Gate_Seq": {
+          "n": 33,
+          "spearman": 0.0411,
+          "spearman_ci95_lo": -0.3272,
+          "spearman_ci95_hi": 0.3989,
+          "pearson": 0.0514,
+          "roc_auc": null
+        },
+        "gate_seq": 0.3
+      },
+      "PR_CHO_to_Heparin_RT": {
+        "ESM2_650M": {
+          "n": 33,
+          "spearman": 0.199,
+          "spearman_ci95_lo": -0.2087,
+          "spearman_ci95_hi": 0.5576,
+          "pearson": 0.3205,
+          "roc_auc": null
+        },
+        "AbLang2": {
+          "n": 33,
+          "spearman": 0.309,
+          "spearman_ci95_lo": -0.0902,
+          "spearman_ci95_hi": 0.6309,
+          "pearson": 0.3722,
+          "roc_auc": null
+        },
+        "MultiLM": {
+          "n": 33,
+          "spearman": 0.2319,
+          "spearman_ci95_lo": -0.1881,
+          "spearman_ci95_hi": 0.5826,
+          "pearson": 0.3162,
+          "roc_auc": null
+        },
+        "ThermoAb_ZS_Seq": {
+          "n": 33,
+          "spearman": 0.2491,
+          "spearman_ci95_lo": -0.141,
+          "spearman_ci95_hi": 0.5809,
+          "pearson": 0.3065,
+          "roc_auc": null
+        },
+        "ThermoAb_Seq": {
+          "n": 33,
+          "spearman": 0.3925,
+          "spearman_ci95_lo": -0.0174,
+          "spearman_ci95_hi": 0.7182,
+          "pearson": 0.4745,
+          "roc_auc": null
+        },
+        "ThermoAb_Gate_Seq": {
+          "n": 33,
+          "spearman": 0.2787,
+          "spearman_ci95_lo": -0.1483,
+          "spearman_ci95_hi": 0.6263,
+          "pearson": 0.3607,
+          "roc_auc": null
+        },
+        "gate_seq": 0.3
+      },
+      "PR_CHO_to_CIC": {
+        "ESM2_650M": {
+          "n": 33,
+          "spearman": -0.0062,
+          "spearman_ci95_lo": -0.3583,
+          "spearman_ci95_hi": 0.3551,
+          "pearson": 0.1259,
+          "roc_auc": null
+        },
+        "AbLang2": {
+          "n": 33,
+          "spearman": 0.1701,
+          "spearman_ci95_lo": -0.1645,
+          "spearman_ci95_hi": 0.4667,
+          "pearson": 0.0862,
+          "roc_auc": null
+        },
+        "MultiLM": {
+          "n": 33,
+          "spearman": 0.0569,
+          "spearman_ci95_lo": -0.3043,
+          "spearman_ci95_hi": 0.3996,
+          "pearson": 0.114,
+          "roc_auc": null
+        },
+        "ThermoAb_ZS_Seq": {
+          "n": 33,
+          "spearman": 0.1753,
+          "spearman_ci95_lo": -0.1868,
+          "spearman_ci95_hi": 0.5118,
+          "pearson": 0.0557,
+          "roc_auc": null
+        },
+        "ThermoAb_Seq": {
+          "n": 33,
+          "spearman": 0.1911,
+          "spearman_ci95_lo": -0.1817,
+          "spearman_ci95_hi": 0.5235,
+          "pearson": 0.1095,
+          "roc_auc": null
+        },
+        "ThermoAb_Gate_Seq": {
+          "n": 33,
+          "spearman": 0.0856,
+          "spearman_ci95_lo": -0.2741,
+          "spearman_ci95_hi": 0.4297,
+          "pearson": 0.1162,
+          "roc_auc": null
+        },
+        "gate_seq": 0.3
+      },
+      "PR_CHO_to_tg32_clearance": {
+        "ESM2_650M": {
+          "n": 33,
+          "spearman": 0.0554,
+          "spearman_ci95_lo": -0.2858,
+          "spearman_ci95_hi": 0.3699,
+          "pearson": 0.1208,
+          "roc_auc": null
+        },
+        "AbLang2": {
+          "n": 33,
+          "spearman": 0.315,
+          "spearman_ci95_lo": -0.0363,
+          "spearman_ci95_hi": 0.5957,
+          "pearson": 0.1771,
+          "roc_auc": null
+        },
+        "MultiLM": {
+          "n": 33,
+          "spearman": 0.1787,
+          "spearman_ci95_lo": -0.1821,
+          "spearman_ci95_hi": 0.5091,
+          "pearson": 0.1397,
+          "roc_auc": null
+        },
+        "ThermoAb_ZS_Seq": {
+          "n": 33,
+          "spearman": 0.1561,
+          "spearman_ci95_lo": -0.1952,
+          "spearman_ci95_hi": 0.4794,
+          "pearson": 0.074,
+          "roc_auc": null
+        },
+        "ThermoAb_Seq": {
+          "n": 33,
+          "spearman": 0.2569,
+          "spearman_ci95_lo": -0.0824,
+          "spearman_ci95_hi": 0.5608,
+          "pearson": 0.1368,
+          "roc_auc": null
+        },
+        "ThermoAb_Gate_Seq": {
+          "n": 33,
+          "spearman": 0.219,
+          "spearman_ci95_lo": -0.1386,
+          "spearman_ci95_hi": 0.5317,
+          "pearson": 0.143,
+          "roc_auc": null
+        },
+        "gate_seq": 0.3
+      }
+    },
+    "GDPa1_to_Jetha2019_HIC": {
+      "ESM2_650M": {
+        "n": 97,
+        "spearman": 0.3691,
+        "spearman_ci95_lo": 0.1699,
+        "spearman_ci95_hi": 0.542,
+        "pearson": 0.4033,
+        "roc_auc": null
+      },
+      "AbLang2": {
+        "n": 97,
+        "spearman": 0.0204,
+        "spearman_ci95_lo": -0.186,
+        "spearman_ci95_hi": 0.2272,
+        "pearson": -0.0296,
+        "roc_auc": null
+      },
+      "MultiLM": {
+        "n": 97,
+        "spearman": 0.26,
+        "spearman_ci95_lo": 0.0659,
+        "spearman_ci95_hi": 0.4423,
+        "pearson": 0.2571,
+        "roc_auc": null
+      },
+      "ThermoAb_ZS_Seq": {
+        "n": 97,
+        "spearman": 0.4475,
+        "spearman_ci95_lo": 0.2579,
+        "spearman_ci95_hi": 0.6125,
+        "pearson": 0.468,
+        "roc_auc": null
+      },
+      "ThermoAb_Seq": {
+        "n": 97,
+        "spearman": 0.5862,
+        "spearman_ci95_lo": 0.443,
+        "spearman_ci95_hi": 0.7023,
+        "pearson": 0.5625,
+        "roc_auc": null
+      },
+      "ThermoAb_Gate_Seq": {
+        "n": 97,
+        "spearman": 0.5065,
+        "spearman_ci95_lo": 0.3496,
+        "spearman_ci95_hi": 0.6371,
+        "pearson": 0.5047,
+        "roc_auc": null
+      }
+    }
+  }
+}
