@@ -1,5 +1,10 @@
 # ThermoAb: First-Principles Biophysical + Physics-Gated Antibody Developability Engine
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24727881.svg)](https://doi.org/10.5281/zenodo.24727881)
+[![CI](https://github.com/ChimdinduDenalexOrakwue/thermoab/actions/workflows/ci.yml/badge.svg)](https://github.com/ChimdinduDenalexOrakwue/thermoab/actions/workflows/ci.yml)
+[![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-2457C5)](#installation)
+[![License: MIT](https://img.shields.io/badge/license-MIT-47505E)](LICENSE)
+
 **ThermoAb** generalizes the physics-gated paradigm of [**ThermoIDP**](https://github.com/ChimdinduDenalexOrakwue/thermoidp) ([DOI: 10.5281/zenodo.24708775](https://doi.org/10.5281/zenodo.24708775); see also sibling RNA engine [**ThermoRNA**](https://github.com/ChimdinduDenalexOrakwue/thermorna)) to clinical therapeutic antibodies. It combines exact first-principles biophysical chemistry (1D sequence + CDR-topology physics with zero runtime dependencies, plus exact 3D Shrake-Rupley atomic surface solvation, Spatial Aggregation Propensity, Debye-Hückel electrostatic surface potentials, and **signed 3D Framework-to-Paratope Axial Fv Dipole Moments**) with frozen antibody/protein language models (`AbLang2-paired`, `ESM-2 650M`, `AntiBERTa2`) through a strictly nested-CV **Physics Gate** ($g_{\text{phys}} \in [0, 1]$).
 
 ---
@@ -226,11 +231,34 @@ python verify_thermoab.py
 
 ---
 
-## Sibling Projects & Citation
+## Citation & Sibling Projects
 
+If you use ThermoAb, the signed 3D axial Fv dipole engine, or the benchmark artifacts, please cite the Zenodo preprint:
+
+> Chimdindu Denalex Orakwue (2026). *Signed 3D Axial Electrostatics and Physics-Gated Language Model Fusion for Therapeutic Antibody Developability*. Zenodo. https://doi.org/10.5281/zenodo.24727881
+
+- **Preprint (17 pp, PDF + LaTeX source & ancillary verification bundle):** [`https://doi.org/10.5281/zenodo.24727881`](https://doi.org/10.5281/zenodo.24727881) ([Zenodo Record 24727881](https://zenodo.org/records/24727881))
+- **GitHub:** https://github.com/ChimdinduDenalexOrakwue/thermoab
+
+```bibtex
+@misc{orakwue_2026_24727881,
+  author       = {Orakwue, Chimdindu Denalex},
+  title        = {Signed 3D Axial Electrostatics and Physics-Gated
+                  Language Model Fusion for Therapeutic Antibody
+                  Developability},
+  month        = dec,
+  year         = 2026,
+  publisher    = {Zenodo},
+  version      = {1.0},
+  doi          = {10.5281/zenodo.24727881},
+  url          = {https://doi.org/10.5281/zenodo.24727881}
+}
+```
+
+### Sibling Projects
 - **ThermoIDP** (Intrinsically Disordered Proteins & Amyloid Nucleation): [github.com/ChimdinduDenalexOrakwue/thermoidp](https://github.com/ChimdinduDenalexOrakwue/thermoidp) | [DOI: 10.5281/zenodo.24708775](https://doi.org/10.5281/zenodo.24708775)
 - **ThermoRNA** (Pure-Rust Turner-2004 RNA Partition-Function & mRNA Codon Designer): [github.com/ChimdinduDenalexOrakwue/thermorna](https://github.com/ChimdinduDenalexOrakwue/thermorna)
-- **License:** MIT (`LICENSE`).
+- **License:** [MIT](LICENSE)
 
 ---
 
