@@ -53,3 +53,26 @@ jobs:
           assert segment_vh(vh).cdr3 == 'AKVSYLSTASSLDY'
           print('wheel ok:', round(p['pi_fv'], 4), round(p['zs_acsins_74_seq'], 4))
           "
+
+  web:
+    name: Web (Node 22 + Python 3.11 parity & build)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install web dependencies
+        working-directory: web
+        run: npm ci
+      - name: Cross-language TS vs Python parity test
+        working-directory: web
+        run: npm run test:parity
+      - name: TypeScript check & production Vite build
+        working-directory: web
+        run: npm run build

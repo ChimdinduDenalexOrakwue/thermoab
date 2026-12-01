@@ -11,3 +11,6 @@ data/processed/
 data/structures/
 *.npz
 *.pdb
+web/node_modules/
+web/dist/
+*.tsbuildinfo

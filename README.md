@@ -2,8 +2,11 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24727881.svg)](https://doi.org/10.5281/zenodo.24727881)
 [![CI](https://github.com/ChimdinduDenalexOrakwue/thermoab/actions/workflows/ci.yml/badge.svg)](https://github.com/ChimdinduDenalexOrakwue/thermoab/actions/workflows/ci.yml)
+[![Web](https://img.shields.io/badge/web-thermoab.dev-C84B31)](https://thermoab.dev)
 [![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-2457C5)](#installation)
 [![License: MIT](https://img.shields.io/badge/license-MIT-47505E)](LICENSE)
+
+Interactive browser scorer and benchmark explorer: **[thermoab.dev](https://thermoab.dev)** (source in [`web/`](web/)).
 
 **ThermoAb** generalizes the physics-gated paradigm of [**ThermoIDP**](https://github.com/ChimdinduDenalexOrakwue/thermoidp) ([DOI: 10.5281/zenodo.24708775](https://doi.org/10.5281/zenodo.24708775); see also sibling RNA engine [**ThermoRNA**](https://github.com/ChimdinduDenalexOrakwue/thermorna)) to clinical therapeutic antibodies. It combines exact first-principles biophysical chemistry (1D sequence + CDR-topology physics with zero runtime dependencies, plus exact 3D Shrake-Rupley atomic surface solvation, Spatial Aggregation Propensity, Debye-Hückel electrostatic surface potentials, and **signed 3D Framework-to-Paratope Axial Fv Dipole Moments**) with frozen antibody/protein language models (`AbLang2-paired`, `ESM-2 650M`, `AntiBERTa2`) through a strictly nested-CV **Physics Gate** ($g_{\text{phys}} \in [0, 1]$).
 
