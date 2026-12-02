@@ -20,7 +20,7 @@ Modern antibody medicines treat everything from cancer to autoimmune disease—b
 
 Protein and antibody language models—such as **AbLang2**, **ESM-2 650M**, and **AntiBERTa2**—learn what makes an antibody look "evolutionarily natural." That works well for checking whether a sequence folds properly, yet **almost every clinical antibody candidate is already evolutionarily natural**. Tested directly across all 480 unique clinical antibodies, unsupervised `AbLang2-paired` pseudo-log-likelihood scores only `|ρ| ≤ 0.112` across all five core GDPa1 developability assays (`HIC −0.030`, `PR_CHO +0.010`, `AC-SINS +0.112`, `Tm2 +0.022`, `Titer −0.031`).
 
-Supervised machine learning on top of AI embeddings runs into a second wall: clinical antibody datasets are small (a few hundred molecules), and antibodies share recurring germline families. Pure language models easily memorize family quirks inside a single dataset, then collapse when tested on genuinely unfamiliar antibodies (`< 90%` global Fv sequence identity) from an independent lab—for example, `AbLang2` drops to **`ρ = −0.0129`** on strict `< 90%` **Jain 2024 HIC** and **`+0.0204`** on **Jetha 2019 HIC**.
+Supervised machine learning on top of AI embeddings runs into a second wall: clinical antibody datasets are small (a few hundred molecules), and antibodies share recurring germline families. Pure language models easily memorize family quirks inside a single dataset, then collapse when tested on genuinely unfamiliar antibodies (`< 90%` global Fv sequence identity) from an independent lab—for example, `AbLang2` drops to **`ρ = −0.0129`** on strict `< 90%` **Jain 2024 HIC** and **`+0.0204`** on **Jetha 2018 HIC**.
 
 ---
 
@@ -61,7 +61,7 @@ All benchmarks below use strict zero-leakage nested cluster-grouped 5-fold CV, e
 | External Transfer Benchmark (Zero Same-Family Overlap) | Test `n` | ESM2-650M | AbLang2 | MultiLM | **ThermoAb-ZS** | **ThermoAb-Seq / Gate** |
 |---|---:|---:|---:|---:|---:|---:|
 | GDPa1 $\to$ **Jain 2024 HIC** (`< 90%`, Seq-Only) | 33 | 0.4800 | **−0.0129** | 0.1854 | 0.5141 | **0.5650** *(Seq)* |
-| GDPa1 $\to$ **Jetha 2019 HIC** (`< 90%`, Seq-Only) | 97 | 0.3691 | **0.0204** | 0.2600 | 0.4475 | **0.5065** *(Gate-Seq)* |
+| GDPa1 $\to$ **Jetha 2018 HIC** (`< 90%`, Seq-Only) | 97 | 0.3691 | **0.0204** | 0.2600 | 0.4475 | **0.5065** *(Gate-Seq)* |
 | Jain 2017 $\to$ **GDPa1-disjoint HIC** (`< 90%`) | 103 | 0.1418 | 0.2377 | 0.2327 | 0.3377 | **0.4945** *(Gate-3D)* |
 | GDPa1-disjoint (`< 90%`) $\to$ **Jain 2017 HIC / AC-SINS** | 137 | 0.4647 / 0.1875 | 0.3067 / 0.5145 | 0.3852 / 0.4318 | **0.6271** / 0.5795 | 0.6110 / **0.6161** *(Gate-3D)* |
 
@@ -114,7 +114,7 @@ uv run --isolated --no-project --with-editable . --with pytest pytest -v tests/t
 
 ## Technical Artifacts, Benchmarks & Sister Projects
 
-- **Full machine-readable benchmark artifacts:** [`results/benchmark_summary.json`](results/benchmark_summary.json), [`results/dataset_audit.json`](results/dataset_audit.json), and [`results/gdpa1_cv_oof_predictions.csv`](results/gdpa1_cv_oof_predictions.csv) (including all 9 Jain 2017 assays, all 6 Jain 2024 assays on both `n = 43` and `< 90%` `n = 33`, Kraft 2019 / Jain 2023 Heparin `ρ = +0.784`, and `verify_thermoab.py`).
+- **Full machine-readable benchmark artifacts:** [`results/benchmark_summary.json`](results/benchmark_summary.json), [`results/dataset_audit.json`](results/dataset_audit.json), and [`results/gdpa1_cv_oof_predictions.csv`](results/gdpa1_cv_oof_predictions.csv) (including all 9 Jain 2017 assays, all 6 Jain 2024 assays on both `n = 43` and `< 90%` `n = 33`, Kraft 2020 / Jain 2023 Heparin `ρ = +0.784`, and `verify_thermoab.py --ci`).
 - **Source modules:** [`src/thermoab/`](src/thermoab/) (`scales.py`, `numbering.py`, `physics_seq.py`, `physics_3d.py`, `fusion.py`), reproducible pipeline [`scripts/`](scripts/), and interactive web app [`web/`](web/) powering **[thermoab.dev](https://thermoab.dev)**.
 - **Preprint (17 pp, PDF + LaTeX & verification bundle):** [DOI: 10.5281/zenodo.24727881](https://doi.org/10.5281/zenodo.24727881).
 

@@ -41,6 +41,9 @@ jobs:
       - name: Full ML fusion & 3D import test suite (Python 3.12)
         if: matrix.python-version == '3.12'
         run: uv run --isolated --no-project --python 3.12 --with-editable . --with pytest --with numpy --with scipy --with scikit-learn pytest -v tests/test_thermoab.py
+      - name: Zero-trust CI verification suite (Python 3.12)
+        if: matrix.python-version == '3.12'
+        run: uv run --isolated --no-project --python 3.12 --with-editable . --with numpy --with scipy --with pandas --with scikit-learn python verify_thermoab.py --ci
       - name: Build sdist/wheel and smoke-test wheel install
         if: matrix.python-version == '3.12'
         run: |

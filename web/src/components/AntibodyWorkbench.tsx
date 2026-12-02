@@ -88,7 +88,7 @@ function PhysicsGateSpectrumSvg({
       assay: 'HIC',
       phys: autoBalance ? 77 : 50,
       ai: autoBalance ? 23 : 50,
-      rho: autoBalance ? 'ρ = 0.67' : 'ρ = 0.66',
+      rho: autoBalance ? 'ρ = 0.68' : 'ρ = 0.66',
       y: 24,
       physLabel: autoBalance ? '77% physics' : '50% physics',
       aiLabel: autoBalance ? '23% AI' : '50% AI',
@@ -98,7 +98,7 @@ function PhysicsGateSpectrumSvg({
       assay: 'AC-SINS',
       phys: autoBalance ? 67 : 50,
       ai: autoBalance ? 33 : 50,
-      rho: autoBalance ? 'ρ = 0.65' : 'ρ = 0.62',
+      rho: autoBalance ? 'ρ = 0.65' : 'ρ = 0.66',
       y: 66,
       physLabel: autoBalance ? '67% physics' : '50% physics',
       aiLabel: autoBalance ? '33% AI' : '50% AI',
@@ -108,7 +108,7 @@ function PhysicsGateSpectrumSvg({
       assay: 'PR-CHO',
       phys: autoBalance ? 39 : 50,
       ai: autoBalance ? 61 : 50,
-      rho: autoBalance ? 'ρ = 0.58' : 'ρ = 0.54',
+      rho: autoBalance ? 'ρ = 0.58' : 'ρ = 0.58',
       y: 108,
       physLabel: autoBalance ? '39% physics' : '50% physics',
       aiLabel: autoBalance ? '61% AI' : '50% AI',
@@ -118,7 +118,7 @@ function PhysicsGateSpectrumSvg({
       assay: 'Titer',
       phys: autoBalance ? 27 : 50,
       ai: autoBalance ? 73 : 50,
-      rho: autoBalance ? 'ρ = 0.35' : 'ρ = 0.33',
+      rho: autoBalance ? 'ρ = 0.35' : 'ρ = 0.34',
       y: 150,
       physLabel: autoBalance ? '27% phys' : '50% phys',
       aiLabel: autoBalance ? '73% AI' : '50% AI',
@@ -274,7 +274,7 @@ function PhysicsGateSpectrumSvg({
           fontSize="11.5"
           fontFamily="IBM Plex Mono, monospace"
         >
-          ρ = 0.02
+          {autoBalance ? 'ρ = 0.02' : 'ρ = 0.03'}
         </text>
 
         {/* Lower Isotype bar (Track B) */}
@@ -827,7 +827,7 @@ export function AntibodyWorkbench() {
                     </label>
                     <InfoTooltip
                       ariaLabel="About auto-balancing physics vs AI"
-                      content="Uses nested-CV Physics Gate weights (g_phys) learned without test leakage instead of a fixed 50/50 blend."
+                      content="Uses nested-CV Physics Gate weights learned without test leakage. On Track A (Fv-only), learned gating and static 50/50 tie closely (Mean5 ρ = 0.4561 vs. 0.4562), while learned gating is decisive on Track B Tm2 (ρ = 0.3112 vs. 0.1724 for static 25/25/50)."
                     />
                   </div>
 
@@ -855,7 +855,7 @@ export function AntibodyWorkbench() {
                     <h3 className="plate-title">2. How the Physics Gate splits weight across all 5 clinical tests</h3>
                     <InfoTooltip
                       ariaLabel="About the 5-assay Physics Gate weights"
-                      content="Mean nested 5-fold cluster-CV gate weights on GDPa1: surface assays lean on 3D physics, cell yield leans on antibody AI, and heat stability depends on IgG constant isotype."
+                      content="Mean nested 5-fold cluster-CV weights on GDPa1 (Track A Fv-only for HIC–Titer and upper Tm2; Track B Full-IgG for lower Tm2): surface assays lean on 3D physics, cell yield leans on AI, and Tm2 gating (ρ = 0.31 vs. 0.17) relies on IgG isotype."
                     />
                   </div>
 

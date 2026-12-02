@@ -332,6 +332,7 @@ export interface TransferRow {
   test: string;
   mobileTest: string;
   cohort: string;
+  thermoabVariant: string;
   ai: string;
   aiCollapsed?: boolean;
   thermoab: string;
@@ -344,6 +345,7 @@ export const BENCHMARK_CARD_C_ROWS: ReadonlyArray<TransferRow> = [
     test: 'Jain 2024 stickiness (0% exact)',
     mobileTest: 'Jain 2024 (0% exact)',
     cohort: 'n = 43',
+    thermoabVariant: 'Seq',
     ai: '+0.03',
     aiCollapsed: true,
     thermoab: '+0.64',
@@ -353,6 +355,7 @@ export const BENCHMARK_CARD_C_ROWS: ReadonlyArray<TransferRow> = [
     test: 'Jain 2024 stickiness (strict <90%)',
     mobileTest: 'Jain 2024 stickiness',
     cohort: 'n = 33',
+    thermoabVariant: 'Seq',
     ai: '−0.01',
     aiCollapsed: true,
     thermoab: '+0.57',
@@ -360,9 +363,10 @@ export const BENCHMARK_CARD_C_ROWS: ReadonlyArray<TransferRow> = [
     showOnCompactMobile: true,
   },
   {
-    test: 'Jetha 2019 stickiness (<90%)',
-    mobileTest: 'Jetha 2019 stickiness',
+    test: 'Jetha 2018 stickiness (<90%)',
+    mobileTest: 'Jetha 2018 stickiness',
     cohort: 'n = 97',
+    thermoabVariant: 'Gate-Seq',
     ai: '+0.02',
     aiCollapsed: true,
     thermoab: '+0.51',
@@ -373,17 +377,19 @@ export const BENCHMARK_CARD_C_ROWS: ReadonlyArray<TransferRow> = [
     test: 'Jain 2017 → GDPa1 stickiness (<90%)',
     mobileTest: 'Jain 2017 → GDPa1',
     cohort: 'n = 103',
+    thermoabVariant: 'Gate-3D',
     ai: '+0.24',
     thermoab: '+0.49',
-    gain: '+0.25',
+    gain: '+0.26',
   },
   {
     test: 'GDPa1 → Jain 2017 clumping (<90%)',
     mobileTest: 'Jain 2017 clumping',
     cohort: 'n = 137',
+    thermoabVariant: 'Gate-3D',
     ai: '+0.51',
     thermoab: '+0.62',
-    gain: '+0.11',
+    gain: '+0.10',
     showOnCompactMobile: true,
   },
 ];

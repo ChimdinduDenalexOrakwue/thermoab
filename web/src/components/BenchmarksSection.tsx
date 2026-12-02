@@ -89,10 +89,13 @@ export function BenchmarksSection() {
                 <span>All 5 clinical tests</span>
                 <InfoTooltip
                   ariaLabel="About 5-fold cross-validation benchmark"
-                  content="Strict 5-fold hierarchical-cluster IgG-isotype-stratified CV across all 5 GDPa1 tests and 9 Jain 2017 assays with nested inner CV (zero test leakage)."
+                  content="Strict 5-fold hierarchical-cluster CV on GDPa1 Track B (Full-IgG, matching official ESM2+TAP isotype inputs; Fv-only Track A Gate-3D scores 0.46 Mean5 / 0.68 HIC) and uniform-IgG1 Jain 2017 (9-assay Mean9, nested inner CV, zero leakage)."
                 />
               </h3>
-              <span className="plate-meta mono">GDPa1 5-test &amp; Jain 2017</span>
+              <span className="plate-meta mono">
+                <span className="desktop-only-inline">GDPa1 Track B (Full-IgG) · Jain 2017</span>
+                <span className="mobile-only-inline">Track B · Jain 2017</span>
+              </span>
             </div>
 
             <div className="bench-table-scroll">
@@ -102,7 +105,7 @@ export function BenchmarksSection() {
                     <th>Model</th>
                     <th className="num">Clumping</th>
                     <th className="num">Stickiness</th>
-                    <th className="num">5-Test Avg</th>
+                    <th className="num">Track B Avg</th>
                     <th className="num">Jain 2017</th>
                   </tr>
                 </thead>
@@ -138,12 +141,12 @@ export function BenchmarksSection() {
               <span className="mobile-only-inline">Unseen transfer (&lt;90%)</span>
               <InfoTooltip
                 ariaLabel="About cross-lab unseen antibody transfer"
-                content="Models trained in one lab and evaluated on unseen clinical antibodies in independent labs after strict <90% global Fv sequence-identity deduplication. Pure antibody AI collapses near zero while ThermoAb holds +0.46 to +0.64."
+                content="Models trained in one lab and evaluated on unseen clinical antibodies in independent labs after strict <90% global Fv sequence-identity deduplication. Compares AbLang2 against ThermoAb (Seq, Gate-Seq, or Gate-3D per row); MultiLM scores +0.19 to +0.26 on the first three HIC transfers while ThermoAb holds +0.49 to +0.64 on HIC and clumping."
               />
             </h3>
             <span className="plate-meta mono">
               <span className="desktop-only-inline">Cross-lab transfer</span>
-              <span className="mobile-only-inline">AI vs. ThermoAb</span>
+              <span className="mobile-only-inline">AbLang2 vs. ThermoAb</span>
             </span>
           </div>
 
@@ -156,10 +159,8 @@ export function BenchmarksSection() {
                     <span className="mobile-only-inline">Lab Test</span>
                   </th>
                   <th className="num hide-mobile-col">Cohort</th>
-                  <th className="num">
-                    <span className="desktop-only-inline">Antibody AI</span>
-                    <span className="mobile-only-inline">AI</span>
-                  </th>
+                  <th className="num hide-mobile-col">Variant</th>
+                  <th className="num">AbLang2</th>
                   <th className="num">ThermoAb</th>
                   <th className="num hide-mobile-col">Gain</th>
                 </tr>
@@ -175,6 +176,7 @@ export function BenchmarksSection() {
                       <span className="mobile-only-inline">{row.mobileTest}</span>
                     </td>
                     <td className="num mono muted-num hide-mobile-col">{row.cohort}</td>
+                    <td className="num mono muted-num hide-mobile-col">{row.thermoabVariant}</td>
                     <td className={`num mono${row.aiCollapsed ? ' gain-copper' : ' muted-num'}`}>{row.ai}</td>
                     <td className="num mono gain-pine bold">{row.thermoab}</td>
                     <td className="num mono gain-pine bold hide-mobile-col">{row.gain}</td>
