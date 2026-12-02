@@ -137,7 +137,7 @@ function PhysicsGateSpectrumSvg({
       width="100%"
       style={{ display: 'block' }}
       role="img"
-      aria-label="Physics Gate weight spectrum across all 5 clinical developability assays showing 3D physics, Antibody AI, and IgG isotype weights"
+      aria-label="Physics-guided blending weight spectrum across all 5 clinical developability assays showing 3D physics, Antibody AI, and IgG isotype weights"
     >
       {/* Subtle vertical gridlines at 0, 25, 50, 75, 100% */}
       {[0, 0.25, 0.5, 0.75, 1].map((t) => {
@@ -233,7 +233,7 @@ function PhysicsGateSpectrumSvg({
         );
       })}
 
-      {/* Row 5: Heat stability (Tm2) — Track A Fv-only vs Track B Isotype */}
+      {/* Row 5: Heat stability (Tm2) — Fv-only vs Full-IgG Isotype */}
       <g>
         <text x="0" y={208} fill="#14181F" fontSize="12.5" fontWeight="600" fontFamily="Instrument Sans, sans-serif">
           Heat stability
@@ -277,7 +277,7 @@ function PhysicsGateSpectrumSvg({
           {autoBalance ? 'ρ = 0.02' : 'ρ = 0.03'}
         </text>
 
-        {/* Lower Isotype bar (Track B) */}
+        {/* Lower Isotype bar (Full-IgG) */}
         <g opacity={includeIsotype ? 1 : 0.25}>
           <rect x={barX} y={211} width={(tmIsoFv / 100) * barW} height={18} fill="#C84B31" />
           <rect
@@ -389,7 +389,7 @@ export function AntibodyWorkbench() {
     const cleanVh = cleanFastaSequence(vhInput);
     const cleanVl = cleanFastaSequence(vlInput);
     if (cleanVh.length < 70 || cleanVl.length < 65) {
-      setInputError('Enter valid VH (≥70 aa) and VL (≥65 aa) variable-region sequences.');
+      setInputError('Enter valid VH (≥70 amino acids) and VL (≥65 amino acids) variable-region sequences.');
       return;
     }
     setInputError(null);
@@ -485,8 +485,8 @@ export function AntibodyWorkbench() {
               />
             ) : (
               <InfoTooltip
-                ariaLabel="How the Physics Gate balances physics and AI"
-                content="Surface assays (stickiness and self-clumping) rely mostly on 3D surface physics; internal folding stability and cell yield lean on antibody language models and IgG isotype."
+                ariaLabel="How physics-guided blending balances physics and AI"
+                content="A continuous learned blend weight shifts automatically by assay: surface tests (stickiness and self-clumping) rely mostly on 3D surface physics, while internal folding stability and cell yield lean on antibody language models and IgG isotype."
               />
             )}
           </div>
@@ -631,7 +631,7 @@ export function AntibodyWorkbench() {
                   <div className="scorecard-value-row">
                     <span className={`scorecard-verdict ${analysis.clumpRisk.tone}`}>{analysis.clumpRisk.label}</span>
                     <span className={`scorecard-pct mono ${analysis.clumpRisk.tone}`}>
-                      <span className="desktop-only-inline">{ordinalSuffix(analysis.clumpPct)} pct</span>
+                      <span className="desktop-only-inline">{ordinalSuffix(analysis.clumpPct)} percentile</span>
                       <span className="mobile-only-inline">{ordinalSuffix(analysis.clumpPct)}</span>
                     </span>
                   </div>
@@ -655,7 +655,7 @@ export function AntibodyWorkbench() {
                   <div className="scorecard-value-row">
                     <span className={`scorecard-verdict ${analysis.stickRisk.tone}`}>{analysis.stickRisk.label}</span>
                     <span className={`scorecard-pct mono ${analysis.stickRisk.tone}`}>
-                      <span className="desktop-only-inline">{ordinalSuffix(analysis.stickPct)} pct</span>
+                      <span className="desktop-only-inline">{ordinalSuffix(analysis.stickPct)} percentile</span>
                       <span className="mobile-only-inline">{ordinalSuffix(analysis.stickPct)}</span>
                     </span>
                   </div>
@@ -682,7 +682,7 @@ export function AntibodyWorkbench() {
                       {analysis.offTargetRisk.label}
                     </span>
                     <span className={`scorecard-pct mono ${analysis.offTargetRisk.tone}`}>
-                      <span className="desktop-only-inline">{ordinalSuffix(analysis.offTargetPct)} pct</span>
+                      <span className="desktop-only-inline">{ordinalSuffix(analysis.offTargetPct)} percentile</span>
                       <span className="mobile-only-inline">{ordinalSuffix(analysis.offTargetPct)}</span>
                     </span>
                   </div>
@@ -702,7 +702,7 @@ export function AntibodyWorkbench() {
                     <InfoTooltip
                       align="right"
                       ariaLabel="About Tip charge balance"
-                      content="Heavily positive binding tip vs. neutral framework base: net CDR charge at pH 7.4 (q_cdr_74) and whole-Fv isoelectric point (pI)."
+                      content="Heavily positive binding tip vs. neutral framework base: net binding-loop (CDR) charge at pH 7.4 and variable-region isoelectric point (pI)."
                     />
                   </div>
                   <div className="scorecard-value-row">
@@ -765,7 +765,7 @@ export function AntibodyWorkbench() {
           </>
         )}
 
-        {/* MODE 2: COMBINE WITH AI (Physics Gate Spectrum) */}
+        {/* MODE 2: COMBINE WITH AI (Physics-Guided Blending Spectrum) */}
         {mode === 'ai' && (
           <div className="ai-fusion-wrap">
             <div className="fusion-grid">
@@ -827,7 +827,7 @@ export function AntibodyWorkbench() {
                     </label>
                     <InfoTooltip
                       ariaLabel="About auto-balancing physics vs AI"
-                      content="Uses nested-CV Physics Gate weights learned without test leakage. On Track A (Fv-only), learned gating and static 50/50 tie closely (Mean5 ρ = 0.4561 vs. 0.4562), while learned gating is decisive on Track B Tm2 (ρ = 0.3112 vs. 0.1724 for static 25/25/50)."
+                      content="Uses continuous physics-guided blend weights fitted via nested cross-validation (not a hard pass/fail filter). On Fv-only inputs, learned blending and an equal 50/50 split perform similarly (5-assay mean ρ = 0.4561 vs. 0.4562), while learned blending is decisive for Full-IgG heat stability Tm2 (ρ = 0.3112 vs. 0.1724 for equal weights)."
                     />
                   </div>
 
@@ -842,20 +842,20 @@ export function AntibodyWorkbench() {
                     </label>
                     <InfoTooltip
                       ariaLabel="About IgG isotype constant-domain physics"
-                      content="Adds constant-domain CH3 isotype physics (Track B), lifting Heat stability (Tm2) Spearman ρ from 0.02 to 0.31."
+                      content="Adds constant-domain (CH3) isotype physics for Full-IgG antibodies, lifting heat stability (Tm2) Spearman ρ from 0.02 to 0.31."
                     />
                   </div>
                 </div>
               </div>
 
-              {/* Right Card: 2. How the Physics Gate splits weight across all 5 clinical tests */}
+              {/* Right Card: 2. How physics-guided blending splits weight across all 5 clinical tests */}
               <div className="plate fusion-right-card">
                 <div className="fusion-card-top">
                   <div className="plate-title-with-tip">
-                    <h3 className="plate-title">2. How the Physics Gate splits weight across all 5 clinical tests</h3>
+                    <h3 className="plate-title">2. How physics-guided blending splits weight across all 5 clinical tests</h3>
                     <InfoTooltip
-                      ariaLabel="About the 5-assay Physics Gate weights"
-                      content="Mean nested 5-fold cluster-CV weights on GDPa1 (Track A Fv-only for HIC–Titer and upper Tm2; Track B Full-IgG for lower Tm2): surface assays lean on 3D physics, cell yield leans on AI, and Tm2 gating (ρ = 0.31 vs. 0.17) relies on IgG isotype."
+                      ariaLabel="About the 5-assay physics-guided blending weights"
+                      content="Mean nested 5-fold cluster-CV blend weights on GDPa1 (Fv-only for HIC–Titer and upper Tm2; Full-IgG for lower Tm2): surface assays lean on 3D physics, cell yield leans on AI, and Tm2 blending (ρ = 0.31 vs. 0.17) relies on IgG isotype."
                     />
                   </div>
 
@@ -885,7 +885,7 @@ export function AntibodyWorkbench() {
             {csvEdited && parsedCsvRows.length > 0 && (
               <div className="plate fusion-preview-plate">
                 <div className="fusion-card-top">
-                  <h3 className="plate-title">Gated score preview</h3>
+                  <h3 className="plate-title">Blended score preview</h3>
                   <span className="plate-meta mono">{parsedCsvRows.length} antibodies</span>
                 </div>
                 <div className="bench-table-scroll">
@@ -896,8 +896,8 @@ export function AntibodyWorkbench() {
                         <th>Isotype</th>
                         <th className="num">AbLang2</th>
                         <th className="num">ESM-2</th>
-                        <th className="num">Gated clumping</th>
-                        <th className="num">Gated stickiness</th>
+                        <th className="num">Blended clumping</th>
+                        <th className="num">Blended stickiness</th>
                       </tr>
                     </thead>
                     <tbody>

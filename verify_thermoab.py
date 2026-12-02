@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Standalone zero-trust verification script for ThermoAb.
+"""Standalone verification script for ThermoAb.
 
 Independently verifies:
   1. Pure-stdlib import & execution of 1D biophysical engine (scales, numbering, physics_seq).

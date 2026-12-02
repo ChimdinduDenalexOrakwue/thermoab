@@ -41,7 +41,7 @@ export function BenchmarksSection() {
                 <span className="mobile-only-inline">Clumping without training</span>
                 <InfoTooltip
                   ariaLabel="About zero-shot self-clumping benchmark"
-                  content="Zero-shot physics (+0.5518, 95% CI [+0.458, +0.636]) and the zero-parameter 3D axial Fv dipole (+0.5095) use 0 developability training labels and surpass all 17 trained official baselines."
+                  content="Zero-shot physics (+0.5518, 95% CI [+0.458, +0.636]) and the zero-parameter 3D axial variable-region (Fv) dipole (+0.5095) use 0 developability training labels and surpass all 17 trained official GDPa1 baselines (including AbLang2 and commercial MOE 3D)."
                 />
               </h3>
               <span className="plate-meta mono">
@@ -89,12 +89,12 @@ export function BenchmarksSection() {
                 <span>All 5 clinical tests</span>
                 <InfoTooltip
                   ariaLabel="About 5-fold cross-validation benchmark"
-                  content="Strict 5-fold hierarchical-cluster CV on GDPa1 Track B (Full-IgG, matching official ESM2+TAP isotype inputs; Fv-only Track A Gate-3D scores 0.46 Mean5 / 0.68 HIC) and uniform-IgG1 Jain 2017 (9-assay Mean9, nested inner CV, zero leakage)."
+                  content="Strict 5-fold hierarchical-cluster CV on GDPa1 Full-IgG (variable region + constant isotype, matching official ESM2+TAP inputs; Fv-only Blended 3D scores 0.46 5-assay mean / 0.68 HIC) and uniform-IgG1 Jain 2017 (9-assay mean, nested inner cross-validation)."
                 />
               </h3>
               <span className="plate-meta mono">
-                <span className="desktop-only-inline">GDPa1 Track B (Full-IgG) · Jain 2017</span>
-                <span className="mobile-only-inline">Track B · Jain 2017</span>
+                <span className="desktop-only-inline">GDPa1 Full-IgG · Jain 2017</span>
+                <span className="mobile-only-inline">Full-IgG · Jain 2017</span>
               </span>
             </div>
 
@@ -105,8 +105,11 @@ export function BenchmarksSection() {
                     <th>Model</th>
                     <th className="num">Clumping</th>
                     <th className="num">Stickiness</th>
-                    <th className="num">Track B Avg</th>
-                    <th className="num">Jain 2017</th>
+                    <th className="num">Full-IgG Avg</th>
+                    <th className="num">
+                      <span className="desktop-only-inline">Jain 2017 (9-assay)</span>
+                      <span className="mobile-only-inline">Jain 2017</span>
+                    </th>
                   </tr>
                 </thead>
                 <tbody>
@@ -141,7 +144,7 @@ export function BenchmarksSection() {
               <span className="mobile-only-inline">Unseen transfer (&lt;90%)</span>
               <InfoTooltip
                 ariaLabel="About cross-lab unseen antibody transfer"
-                content="Models trained in one lab and evaluated on unseen clinical antibodies in independent labs after strict <90% global Fv sequence-identity deduplication. Compares AbLang2 against ThermoAb (Seq, Gate-Seq, or Gate-3D per row); MultiLM scores +0.19 to +0.26 on the first three HIC transfers while ThermoAb holds +0.49 to +0.64 on HIC and clumping."
+                content="Models trained in one lab and evaluated on unseen clinical antibodies in independent labs after strict <90% global Fv sequence-identity filtering. Compares AbLang2 against ThermoAb (Sequence physics on cohorts without 3D models, Blended 1D for sequence+AI, or Blended 3D when Fv structures exist); the 3-AI ensemble (MultiLM) scores +0.19 to +0.26 on the first three HIC transfers while ThermoAb holds +0.49 to +0.64 on HIC and clumping."
               />
             </h3>
             <span className="plate-meta mono">

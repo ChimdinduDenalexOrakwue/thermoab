@@ -289,7 +289,7 @@ export interface ClinicalTestRow {
 
 export const BENCHMARK_CARD_B_ROWS: ReadonlyArray<ClinicalTestRow> = [
   {
-    model: 'ThermoAb + AI (Physics Gate)',
+    model: 'ThermoAb + AI (Physics-guided)',
     clumping: '0.65',
     stickiness: '0.67',
     avg5: '0.49',
@@ -312,7 +312,7 @@ export const BENCHMARK_CARD_B_ROWS: ReadonlyArray<ClinicalTestRow> = [
     jain2017: '0.34',
   },
   {
-    model: 'Official #1 (ESM2 + TAP)',
+    model: 'GDPa1 official #1 (ESM2 + TAP)',
     clumping: '0.44',
     stickiness: '0.41',
     avg5: '0.37',
@@ -342,20 +342,20 @@ export interface TransferRow {
 
 export const BENCHMARK_CARD_C_ROWS: ReadonlyArray<TransferRow> = [
   {
-    test: 'Jain 2024 stickiness (0% exact)',
-    mobileTest: 'Jain 2024 (0% exact)',
+    test: 'Jain 2024 stickiness (no exact duplicates)',
+    mobileTest: 'Jain 2024 (no exact dup.)',
     cohort: 'n = 43',
-    thermoabVariant: 'Seq',
+    thermoabVariant: 'Sequence',
     ai: '+0.03',
     aiCollapsed: true,
     thermoab: '+0.64',
     gain: '+0.61',
   },
   {
-    test: 'Jain 2024 stickiness (strict <90%)',
+    test: 'Jain 2024 stickiness (<90% seq. identity)',
     mobileTest: 'Jain 2024 stickiness',
     cohort: 'n = 33',
-    thermoabVariant: 'Seq',
+    thermoabVariant: 'Sequence',
     ai: '−0.01',
     aiCollapsed: true,
     thermoab: '+0.57',
@@ -363,10 +363,10 @@ export const BENCHMARK_CARD_C_ROWS: ReadonlyArray<TransferRow> = [
     showOnCompactMobile: true,
   },
   {
-    test: 'Jetha 2018 stickiness (<90%)',
+    test: 'Jetha 2018 stickiness (<90% seq. identity)',
     mobileTest: 'Jetha 2018 stickiness',
     cohort: 'n = 97',
-    thermoabVariant: 'Gate-Seq',
+    thermoabVariant: 'Blended 1D',
     ai: '+0.02',
     aiCollapsed: true,
     thermoab: '+0.51',
@@ -374,19 +374,19 @@ export const BENCHMARK_CARD_C_ROWS: ReadonlyArray<TransferRow> = [
     showOnCompactMobile: true,
   },
   {
-    test: 'Jain 2017 → GDPa1 stickiness (<90%)',
+    test: 'Jain 2017 → GDPa1 stickiness (<90% seq. identity)',
     mobileTest: 'Jain 2017 → GDPa1',
     cohort: 'n = 103',
-    thermoabVariant: 'Gate-3D',
+    thermoabVariant: 'Blended 3D',
     ai: '+0.24',
     thermoab: '+0.49',
     gain: '+0.26',
   },
   {
-    test: 'GDPa1 → Jain 2017 clumping (<90%)',
+    test: 'GDPa1 → Jain 2017 clumping (<90% seq. identity)',
     mobileTest: 'Jain 2017 clumping',
     cohort: 'n = 137',
-    thermoabVariant: 'Gate-3D',
+    thermoabVariant: 'Blended 3D',
     ai: '+0.51',
     thermoab: '+0.62',
     gain: '+0.10',
@@ -431,8 +431,13 @@ export const GLOSSARY_ITEMS: ReadonlyArray<{ term: string; definition: string }>
       'The pH at which the antibody variable region carries zero net electrical charge, computed via exact Henderson-Hasselbalch bisection.',
   },
   {
-    term: 'Physics Gate',
+    term: 'Heat stability (Tm2) & Cell yield (Titer)',
     definition:
-      'A nested cross-validated blend weight that automatically leans on 3D surface physics for clumping and stickiness, antibody AI for cell yield, and IgG constant isotype for heat stability.',
+      'Tm2 is the thermal unfolding temperature (°C), strongly shaped by the IgG1/IgG2/IgG4 constant domain. Titer measures how much antibody mammalian cells secrete during production.',
+  },
+  {
+    term: 'Physics-guided blending',
+    definition:
+      'A continuous learned blend weight (fitted via nested cross-validation, not a hard pass/fail filter) that leans on 3D surface physics for clumping and stickiness, antibody AI for cell yield, and IgG constant isotype for heat stability.',
   },
 ];

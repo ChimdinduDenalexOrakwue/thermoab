@@ -27,17 +27,17 @@ interface SelectedSite {
 
 function formatChargeShort(q: number): string {
   const rounded = Math.round(q * 10) / 10;
-  if (Math.abs(rounded) < 0.05) return 'q 0';
-  return `q ${rounded > 0 ? '+' : ''}${rounded.toFixed(1)}`;
+  if (Math.abs(rounded) < 0.05) return 'charge 0';
+  return `charge ${rounded > 0 ? '+' : ''}${rounded.toFixed(1)}`;
 }
 
 function classifyLoopTag(loopId: LoopInfo['id'], seq: string, q: number): { tag: string; tone: 'hot' | 'muted' } {
   const aromCount = Array.from(seq).filter((c) => c === 'W' || c === 'Y' || c === 'F').length;
   const hasWr = seq.includes('WR') || seq.includes('RW') || seq.includes('YR') || seq.includes('RY');
   if (q >= 2.4) return { tag: `positive hotspot · ${formatChargeShort(q)}`, tone: 'hot' };
-  if (loopId === 'L2' && seq.includes('YRY')) return { tag: `Y-R-Y · ${formatChargeShort(q)}`, tone: 'hot' };
+  if (loopId === 'L2' && seq.includes('YRY')) return { tag: `aromatic+charged · ${formatChargeShort(q)}`, tone: 'hot' };
   if (aromCount >= 3 && Math.abs(q) < 0.6) return { tag: `aromatic · ${formatChargeShort(q)}`, tone: 'hot' };
-  if (hasWr && q >= 0.8) return { tag: `aromatic+ · ${formatChargeShort(q)}`, tone: 'hot' };
+  if (hasWr && q >= 0.8) return { tag: `aromatic+charged · ${formatChargeShort(q)}`, tone: 'hot' };
   if (q >= 0.8) return { tag: `mild · ${formatChargeShort(q)}`, tone: 'muted' };
   if (q <= -1.2) return { tag: `anionic · ${formatChargeShort(q)}`, tone: 'muted' };
   return { tag: `balanced · ${formatChargeShort(q)}`, tone: 'muted' };
@@ -267,7 +267,7 @@ export function CdrLiabilityMap({
           <h3 className="section-title cdr-map-title">Sticky hotspots across all 6 binding loops</h3>
           <InfoTooltip
             ariaLabel="About the CDR Loop Liability Map"
-            content="Each tile shows one AHo-numbered CDR residue. Terracotta shades indicate hydrophobic stickiness (CALVADOS-2 λ); bottom ticks mark positive (+) and negative (−) pH 7.4 charge."
+            content="Each tile shows one antibody-numbered (AHo) binding-loop residue. Terracotta shades indicate hydrophobic stickiness (CALVADOS-2 scale); bottom ticks mark positive (+) and negative (−) pH 7.4 charge."
           />
         </div>
         <span className="cdr-map-meta mono">
@@ -280,7 +280,7 @@ export function CdrLiabilityMap({
         <div className="cdr-chain-row">
           <div className="cdr-chain-label">
             <span className="cdr-chain-name">Heavy (VH)</span>
-            <span className="cdr-chain-count mono">{vhRegions.cdrs.length} tip aa</span>
+            <span className="cdr-chain-count mono">{vhRegions.cdrs.length} loop residues</span>
           </div>
           <div className="cdr-loops-wrap">{heavyLoops.map(renderLoopGroup)}</div>
         </div>
@@ -289,7 +289,7 @@ export function CdrLiabilityMap({
         <div className="cdr-chain-row cdr-chain-row-light">
           <div className="cdr-chain-label">
             <span className="cdr-chain-name">Light (VL)</span>
-            <span className="cdr-chain-count mono">{vlRegions.cdrs.length} tip aa</span>
+            <span className="cdr-chain-count mono">{vlRegions.cdrs.length} loop residues</span>
           </div>
           <div className="cdr-loops-light-grid">
             <div className="cdr-loops-wrap">{lightLoops.map(renderLoopGroup)}</div>
