@@ -408,7 +408,7 @@ export const GLOSSARY_ITEMS: ReadonlyArray<{ term: string; definition: string }>
   {
     term: 'Self-clumping (AC-SINS)',
     definition:
-      'Affinity-capture self-interaction nanoparticle spectroscopy at pH 7.4. Measures whether concentrated antibody molecules attract one another and clump in a syringe.',
+      'Affinity-capture self-interaction nanoparticle spectroscopy at pH 7.4. Measures the gold-nanoparticle plasmon spectral shift (Δλ_max) reporting colloidal self-interaction associated with high-concentration aggregation risk.',
   },
   {
     term: 'Surface stickiness (HIC)',

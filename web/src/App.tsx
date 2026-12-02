@@ -145,7 +145,7 @@ export function App() {
                     align="right"
                     ariaLabel="Why does antibody developability matter?"
                     triggerText="Why does antibody developability matter?"
-                    content="Antibody medicines must stay dissolved at high concentration inside a syringe. Strong self-association or surface stickiness complicates formulation and purification, though biophysical assay scores measure lab developability rather than predicting clinical trial discontinuation."
+                    content="Antibody therapeutics must remain monodisperse at high formulation concentrations. Elevated colloidal self-interaction (AC-SINS plasmon shift Δλ_max) or surface hydrophobicity (HIC) complicates formulation and purification, though biophysical assay scores measure lab developability rather than predicting clinical trial discontinuation."
                   />
                 </div>
 
