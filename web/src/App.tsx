@@ -50,7 +50,7 @@ export function App() {
                 Python
               </a>
               <a
-                href="https://doi.org/10.5281/zenodo.24727881"
+                href="https://doi.org/10.5281/zenodo.24727880"
                 target="_blank"
                 rel="noreferrer"
                 className="nav-link"
@@ -77,7 +77,7 @@ export function App() {
               Try it
             </a>
             <a
-              href="https://doi.org/10.5281/zenodo.24727881"
+              href="https://doi.org/10.5281/zenodo.24727880"
               target="_blank"
               rel="noreferrer"
               className="mobile-nav-link"
@@ -107,8 +107,8 @@ export function App() {
                 <h1 className="hero-title">See which antibodies stay smooth — and which clump</h1>
                 <p className="hero-subtitle">
                   <span className="desktop-only-inline">
-                    Uneven charge and greasy patches at an antibody&apos;s tip pull molecules into clumps. ThermoAb
-                    scores both from sequence and 3D shape.
+                    Uneven charge and exposed hydrophobic patches at an antibody&apos;s tip are biophysical features
+                    associated with colloidal self-interaction. ThermoAb scores both from sequence and 3D shape.
                   </span>
                   <span className="mobile-only-inline">
                     Measures tip charge imbalance and greasy patches from sequence and 3D shape.
@@ -120,7 +120,7 @@ export function App() {
                     Check an antibody ↓
                   </a>
                   <a
-                    href="https://doi.org/10.5281/zenodo.24727881"
+                    href="https://doi.org/10.5281/zenodo.24727880"
                     target="_blank"
                     rel="noreferrer"
                     className="paper-link"

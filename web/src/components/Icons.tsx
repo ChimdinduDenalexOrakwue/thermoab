@@ -116,7 +116,7 @@ export function HeroAntibodySvgDesktop() {
       width="100%"
       style={{ display: 'block' }}
       role="img"
-      aria-label="Biophysical comparison between balanced Trastuzumab antibodies repelling smoothly via even surface charge and polarized sticky Bococizumab antibodies pulling neighbors head-to-tail into clumps via a 3D axial tip dipole and hydrophobic CDR patch"
+      aria-label="Proposed biophysical mechanism schematic comparing even surface charge associated with low colloidal self-interaction (Trastuzumab) against a hypothesized 3D axial tip dipole and hydrophobic CDR patch associated with elevated colloidal self-interaction (Bococizumab)"
     >
       {/* Panel 01: Balanced Antibody */}
       <rect x="0.5" y="0.5" width="308" height="243" rx="3" fill="#F2F6FC" stroke="#DCE5F4" />
@@ -187,13 +187,13 @@ export function HeroAntibodySvgDesktop() {
         Even surface charge · Trastuzumab
       </text>
 
-      {/* Panel 02: Polarized Sticky Antibody */}
+      {/* Panel 02: Polarized Antibody (Proposed Mechanism) */}
       <rect x="319.5" y="0.5" width="308" height="243" rx="3" fill="#FCF4F1" stroke="#ECD3CB" />
       <text x="336" y="23" fill="#C84B31" fontSize="9.5" fontWeight="600" letterSpacing="0.06em" fontFamily="IBM Plex Mono, monospace">
-        02 · POLARIZED STICKY ANTIBODY
+        02 · POLARIZED TIP (PROPOSED MECHANISM)
       </text>
-      <text x="336" y="40" fill="#14181F" fontSize="13" fontWeight="600" fontFamily="Instrument Sans, sans-serif">
-        Pulls neighbors into clumps
+      <text x="336" y="40" fill="#14181F" fontSize="12.5" fontWeight="600" fontFamily="Instrument Sans, sans-serif">
+        Hypothesized colloidal self-interaction
       </text>
 
       {/* Callout: 3D dipole */}
@@ -272,8 +272,8 @@ export function HeroAntibodySvgDesktop() {
       />
       <polygon points="507,126.5 500.5,122.5 501.5,129.5" fill="#C84B31" />
 
-      <text x="492" y="162" textAnchor="middle" fill="#A63923" fontSize="9.2" fontWeight="500" fontFamily="IBM Plex Mono, monospace">
-        head-to-tail pull
+      <text x="492" y="162" textAnchor="middle" fill="#A63923" fontSize="8.8" fontWeight="500" fontFamily="IBM Plex Mono, monospace">
+        proposed dipole bias
       </text>
 
       {/* Tilted Neighbor Antibody pulled head-to-tail (base at x=516, y=130) */}
@@ -291,8 +291,8 @@ export function HeroAntibodySvgDesktop() {
         <circle cx="26" cy="-30" r="4.3" fill="#C84B31" />
       </g>
 
-      <text x="336" y="226" fill="#A63923" fillOpacity="0.82" fontSize="10" fontFamily="IBM Plex Mono, monospace">
-        Tip dipole &amp; greasy patch · Bococizumab
+      <text x="336" y="226" fill="#A63923" fillOpacity="0.82" fontSize="9.5" fontFamily="IBM Plex Mono, monospace">
+        Proposed dipole/patch model · Bococizumab
       </text>
     </svg>
   );
@@ -308,7 +308,7 @@ export function HeroAntibodySvgMobile() {
       width="100%"
       style={{ display: 'block' }}
       role="img"
-      aria-label="Balanced Trastuzumab antibodies repelling smoothly versus polarized Bococizumab antibodies clumping head-to-tail"
+      aria-label="Proposed biophysical schematic comparing even surface charge associated with low colloidal self-interaction (Trastuzumab) versus hypothesized tip-dipole attraction associated with elevated colloidal self-interaction (Bococizumab)"
     >
       {/* Left: 01 · BALANCED */}
       <rect x="0.5" y="0.5" width="171" height="145" rx="3" fill="#F2F6FC" stroke="#DCE5F4" />
@@ -374,8 +374,8 @@ export function HeroAntibodySvgMobile() {
         <circle cx="-16" cy="-20" r="3.3" fill="#C84B31" />
         <circle cx="16" cy="-20" r="3.3" fill="#C84B31" />
       </g>
-      <text x="188" y="133" fill="#A63923" fillOpacity="0.82" fontSize="8.3" fontFamily="IBM Plex Mono, monospace">
-        Tip dipole · Bococizumab
+      <text x="188" y="133" fill="#A63923" fillOpacity="0.82" fontSize="8.0" fontFamily="IBM Plex Mono, monospace">
+        Proposed dipole · Bococizumab
       </text>
     </svg>
   );

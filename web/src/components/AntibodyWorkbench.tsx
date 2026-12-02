@@ -625,7 +625,7 @@ export function AntibodyWorkbench() {
                     <span>Clumping risk</span>
                     <InfoTooltip
                       ariaLabel="About Clumping risk"
-                      content="Strong head-to-tail pull at physiological pH 7.4 (AC-SINS), estimated from tip dipole polarity and charge asymmetry."
+                      content="Colloidal self-interaction risk at physiological pH 7.4 (AC-SINS), estimated from tip dipole polarity and charge asymmetry (proposed biophysical mechanism)."
                     />
                   </div>
                   <div className="scorecard-value-row">

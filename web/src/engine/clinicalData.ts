@@ -423,7 +423,7 @@ export const GLOSSARY_ITEMS: ReadonlyArray<{ term: string; definition: string }>
   {
     term: '3D axial tip dipole',
     definition:
-      'The electrostatic charge imbalance pointing from the antibody framework base toward its binding loops. Strong positive tips pull neighboring molecules head-to-tail into clumps.',
+      'The electrostatic charge imbalance pointing from the antibody framework base toward its binding loops — a proposed biophysical mechanism associated with head-to-tail colloidal self-interaction (AC-SINS).',
   },
   {
     term: 'Isoelectric point (pI)',

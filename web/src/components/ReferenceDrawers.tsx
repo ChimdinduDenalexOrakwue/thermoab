@@ -45,7 +45,7 @@ export function ReferenceDrawersAndFooter() {
         <div className="container">
           <div className="footer-ants-row">
             <a
-              href="https://doi.org/10.5281/zenodo.24727881"
+              href="https://doi.org/10.5281/zenodo.24727880"
               target="_blank"
               rel="noreferrer"
               className="footer-icon-link"
