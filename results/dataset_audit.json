@@ -1,4 +1,5 @@
 {
+  "alignment_method": "Needleman-Wunsch global alignment (match=+1, mismatch=-1, gap=-2; identity=matches/alignment_columns on VH+VL)",
   "datasets": {
     "GDPa1": {
       "source": "ginkgobioworks/abdev-benchmark (GDPa1_v1.2_20250814.csv)",
@@ -161,13 +162,13 @@
       "rows": 43,
       "unique_fv": 43,
       "exact_overlap_with_GDPa1": 0,
-      "max_fv_id_to_GDPa1_max": 0.9478,
-      "count_lt_90pct_id_to_GDPa1": 33
+      "max_fv_id_to_GDPa1_max": 0.9307,
+      "count_lt_90pct_id_to_GDPa1": 37
     },
     "Jetha2019_HIC": {
       "source": "Graylab/FLAb (jetha2019homology_RT.csv)",
       "rows": 97,
-      "max_fv_id_to_GDPa1_max": 0.8943,
+      "max_fv_id_to_GDPa1_max": 0.8745,
       "count_lt_90pct_id_to_GDPa1": 97
     },
     "Kraft2019_Heparin": {
@@ -185,10 +186,10 @@
   },
   "cross_dataset_disjoint_counts": {
     "GDPa1_not_exact_in_Jain2017": 111,
-    "GDPa1_lt_90pct_id_to_Jain2017": 103,
-    "GDPa1_lt_85pct_id_to_Jain2017": 79,
+    "GDPa1_lt_90pct_id_to_Jain2017": 105,
+    "GDPa1_lt_85pct_id_to_Jain2017": 91,
     "Jain2024_lt_95pct_id_to_GDPa1": 43,
-    "Jain2024_lt_90pct_id_to_GDPa1": 33
+    "Jain2024_lt_90pct_id_to_GDPa1": 37
   },
   "interlab_experimental_ceilings": {
     "HIC_vs_Jain2017_HIC": {

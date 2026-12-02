@@ -11,11 +11,11 @@ Evaluates:
        - Track B: Full-IgG (adds official heldout-schema hc_subtype / lc_subtype)
      compared against OneHot, TAP-5, ESM-2 650M, AntiBERTa2, AbLang2-paired,
      MultiLM-Ensemble, and all 17 published abdev-benchmark official baselines.
-  3. Strict zero-overlap cross-dataset transfer (<90% Fv sequence identity):
-       - Jain 2017 (137) -> GDPa1-disjoint (103)
-       - GDPa1-disjoint (103) -> Jain 2017 (137, 10 assays)
-       - GDPa1 (246) -> Jain 2024 (43, 0% exact; & <90% id subset n=33)
-       - GDPa1 (246) -> Jetha 2019 HIC (97, all <90% id)
+  3. Strict zero-overlap cross-dataset transfer (<90% Needleman-Wunsch Fv identity):
+       - Jain 2017 (137) -> GDPa1-disjoint (105)
+       - GDPa1-disjoint (105) -> Jain 2017 (137, 9 assays)
+       - GDPa1 (246) -> Jain 2024 (43, 0% exact; & <90% id subset n=37)
+       - GDPa1 (246) -> Jetha 2019 HIC (97 variants of one parental scaffold, all <90% id)
   4. 5,000-bootstrap 95% CIs, paired bootstrap two-sided p-values, clinical
      red-flag ROC-AUC, learned physics gate diagnostics, and 3D ablations.
 """
@@ -517,8 +517,8 @@ def main() -> None:
         print(hdr)
         print("-" * len(hdr))
         for m in models:
-            rhos = [cv_metrics[m][a]["spearman"] for a in CORE5]
-            favgs = [cv_metrics[m][a]["fold_avg_spearman"] for a in CORE5]
+            rhos = [safe_spearman(gdpa[a].to_numpy(dtype=np.float64), cv_preds[m][a]) for a in CORE5]
+            favgs = [fold_avg_spearman(gdpa[a].to_numpy(dtype=np.float64), cv_preds[m][a], folds) for a in CORE5]
             mean5 = float(np.mean(rhos))
             fmean5 = float(np.mean(favgs))
             cv_metrics[m]["Mean5_spearman"] = round(mean5, 4)
@@ -603,9 +603,9 @@ def main() -> None:
     disjoint_g = gdpa["max_fv_id_to_jain2017"].to_numpy(dtype=np.float64) < 0.90
     print(f"Strict disjoint GDPa1 (<90% Fv id to Jain 2017): n={disjoint_g.sum()} / {len(gdpa)}")
 
-    # Transfer A: Jain 2017 (n=137) -> GDPa1-disjoint (<90% Fv id, n=103)
+    # Transfer A: Jain 2017 (n=137) -> GDPa1-disjoint (<90% NW Fv id)
     transfer_results["Jain2017_to_GDPa1_disjoint_lt90"] = {}
-    print("\n--- Transfer A: Train Jain 2017 (137) -> Test GDPa1-disjoint (<90% id, n=103) ---")
+    print(f"\n--- Transfer A: Train Jain 2017 (137) -> Test GDPa1-disjoint (<90% id, n={disjoint_g.sum()}) ---")
     for j_col, g_col, zs_col_s, zs_col_3 in [
         ("HIC", "HIC", "zs_hic_seq", "zs_hic_3d"),
         ("ACSINS", "AC-SINS_pH7.4", "zs_acsins_74_seq", "zs_acsins_74_3d"),
@@ -652,9 +652,9 @@ def main() -> None:
             f"Gate-Seq={entry['ThermoAb_Gate_Seq']['spearman']:+.4f} | Gate-3D={entry['ThermoAb_Gate_3D']['spearman']:+.4f} (g={entry['gate_3d']:.2f})"
         )
 
-    # Transfer B: GDPa1-disjoint (<90% id, n=103) -> Jain 2017 (ALL n=137!)
+    # Transfer B: GDPa1-disjoint (<90% NW Fv id) -> Jain 2017 (ALL n=137!)
     transfer_results["GDPa1_disjoint_lt90_to_Jain2017"] = {}
-    print("\n--- Transfer B: Train GDPa1-disjoint (<90% id, n=103) -> Test ALL Jain 2017 (n=137) ---")
+    print(f"\n--- Transfer B: Train GDPa1-disjoint (<90% id, n={disjoint_g.sum()}) -> Test ALL Jain 2017 (n=137) ---")
     for g_col, j_col in [
         ("HIC", "HIC"),
         ("HIC", "SMAC"),
@@ -704,7 +704,7 @@ def main() -> None:
             f"Gate-Seq={entry['ThermoAb_Gate_Seq']['spearman']:+.4f} | Gate-3D={entry['ThermoAb_Gate_3D']['spearman']:+.4f} (g={entry['gate_3d']:.2f})"
         )
 
-    # Transfer C: GDPa1 (246) -> Jain 2024 (all n=43 [0% exact, <95% id] AND strict <90% id subset n=33!) & Jetha 2019 (n=97)
+    # Transfer C: GDPa1 (246) -> Jain 2024 (all n=43 [0% exact, <95% id] AND strict <90% NW id subset) & Jetha 2019 (n=97)
     transfer_results["GDPa1_to_Jain2024_seq_only"] = {}
     transfer_results["GDPa1_to_Jain2024_strict_lt90_seq_only"] = {}
     j24_lt90 = j24["max_fv_id_to_gdpa1"].to_numpy(dtype=np.float64) < 0.90
@@ -739,7 +739,7 @@ def main() -> None:
         }
         transfer_results["GDPa1_to_Jain2024_seq_only"][f"{g_col}_to_{j24_col}"] = entry
 
-        # Strict < 90% Fv identity subset (n=33)
+        # Strict < 90% Needleman-Wunsch Fv identity subset
         entry_lt90 = {
             "ESM2_650M": bootstrap_metrics(y_te[j24_lt90], res_esm["pred_lm"][j24_lt90]),
             "AbLang2": bootstrap_metrics(y_te[j24_lt90], res_ab2["pred_lm"][j24_lt90]),

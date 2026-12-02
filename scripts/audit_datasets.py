@@ -9,10 +9,8 @@ for strict zero-leakage evaluation.
 from __future__ import annotations
 
 import json
-import os
-from difflib import SequenceMatcher
 from pathlib import Path
-from typing import Dict, List, Tuple
+from typing import List, Sequence
 
 import numpy as np
 import pandas as pd
@@ -25,8 +23,96 @@ STRUCT_DIR = ROOT / "data" / "structures" / "abb3_gdpa1"
 OUT_PATH = ROOT / "results" / "dataset_audit.json"
 
 
-def global_seq_id(a: str, b: str) -> float:
-    return SequenceMatcher(None, a, b, autojunk=False).ratio()
+def nw_identity_batch(
+    query: str,
+    targets: Sequence[str],
+    match: int = 1,
+    mismatch: int = -1,
+    gap: int = -2,
+) -> np.ndarray:
+    """Exact Needleman-Wunsch global alignment sequence identity (matches / alignment_columns).
+
+    Scoring: match = +1, mismatch = -1, linear gap = -2 on concatenated VH+VL strings.
+    Vectorized across all targets along anti-diagonals with exact deterministic traceback
+    (tie-breaking priority: diagonal > up > left).
+    """
+    m = len(query)
+    k_cnt = len(targets)
+    if k_cnt == 0:
+        return np.empty(0, dtype=np.float64)
+    lens = np.array([len(t) for t in targets], dtype=np.int32)
+    max_n = int(lens.max())
+    q_arr = np.frombuffer(query.encode("ascii"), dtype=np.uint8)
+    t_mat = np.zeros((k_cnt, max_n), dtype=np.uint8)
+    for idx, t in enumerate(targets):
+        if t:
+            t_mat[idx, : len(t)] = np.frombuffer(t.encode("ascii"), dtype=np.uint8)
+
+    score = np.empty((k_cnt, m + 1, max_n + 1), dtype=np.int16)
+    score[:, 0, :] = np.arange(max_n + 1, dtype=np.int16) * gap
+    score[:, :, 0] = np.arange(m + 1, dtype=np.int16) * gap
+
+    for s in range(2, m + max_n + 1):
+        i_lo = max(1, s - max_n)
+        i_hi = min(m, s - 1)
+        i_idx = np.arange(i_lo, i_hi + 1)
+        j_idx = s - i_idx
+        eq = q_arr[i_idx - 1][None, :] == t_mat[:, j_idx - 1]
+        sub = np.where(eq, match, mismatch).astype(np.int16)
+        diag = score[:, i_idx - 1, j_idx - 1] + sub
+        up = score[:, i_idx - 1, j_idx] + gap
+        left = score[:, i_idx, j_idx - 1] + gap
+        score[:, i_idx, j_idx] = np.maximum(diag, np.maximum(up, left))
+
+    identities = np.empty(k_cnt, dtype=np.float64)
+    for k in range(k_cnt):
+        t = targets[k]
+        if query == t:
+            identities[k] = 1.0
+            continue
+        i = m
+        j = int(lens[k])
+        sk = score[k]
+        matches = 0
+        cols = 0
+        while i > 0 or j > 0:
+            if i > 0 and j > 0:
+                is_eq = query[i - 1] == t[j - 1]
+                sc = match if is_eq else mismatch
+                if sk[i, j] == sk[i - 1, j - 1] + sc:
+                    if is_eq:
+                        matches += 1
+                    i -= 1
+                    j -= 1
+                    cols += 1
+                    continue
+            if i > 0 and sk[i, j] == sk[i - 1, j] + gap:
+                i -= 1
+                cols += 1
+            else:
+                j -= 1
+                cols += 1
+        identities[k] = matches / cols if cols > 0 else 0.0
+    return identities
+
+
+def global_seq_id(a: str, b: str, match: int = 1, mismatch: int = -1, gap: int = -2) -> float:
+    """Exact Needleman-Wunsch global alignment identity (matches / alignment_columns)."""
+    if a == b:
+        return 1.0
+    return float(nw_identity_batch(a, [b], match=match, mismatch=mismatch, gap=gap)[0])
+
+
+def max_global_seq_ids(queries: Sequence[str], targets: Sequence[str]) -> np.ndarray:
+    """Compute exact max Needleman-Wunsch global identity of each query against all targets."""
+    target_set = set(targets)
+    out = np.empty(len(queries), dtype=np.float64)
+    for idx, q in enumerate(queries):
+        if q in target_set:
+            out[idx] = 1.0
+        else:
+            out[idx] = float(nw_identity_batch(q, targets).max())
+    return out
 
 
 def load_gdpa1() -> pd.DataFrame:
@@ -129,9 +215,9 @@ def main() -> None:
     j17_pairs = set(zip(j17["vh"], j17["vl"]))
     j24_pairs = set(zip(j24["vh"], j24["vl"]))
 
-    max_id_gdpa_vs_j17 = np.array([max(global_seq_id(g, s) for s in j17_fvs) for g in gdpa_fvs])
-    max_id_j24_vs_gdpa = np.array([max(global_seq_id(s, g) for g in gdpa_fvs) for s in j24_fvs])
-    max_id_jetha_vs_gdpa = np.array([max(global_seq_id(s, g) for g in gdpa_fvs) for s in jetha_fvs])
+    max_id_gdpa_vs_j17 = max_global_seq_ids(gdpa_fvs, j17_fvs)
+    max_id_j24_vs_gdpa = max_global_seq_ids(j24_fvs, gdpa_fvs)
+    max_id_jetha_vs_gdpa = max_global_seq_ids(jetha_fvs, gdpa_fvs)
 
     # Inter-lab experimental correlation on shared GDPa1 <-> Jain2017 antibodies
     shared = gdpa.merge(j17, on=["vh", "vl"], how="inner")
@@ -187,6 +273,7 @@ def main() -> None:
     j24_out.to_csv(proc_dir / "jain2024_clean.csv", index=False)
 
     audit = {
+        "alignment_method": "Needleman-Wunsch global alignment (match=+1, mismatch=-1, gap=-2; identity=matches/alignment_columns on VH+VL)",
         "datasets": {
             "GDPa1": {
                 "source": "ginkgobioworks/abdev-benchmark (GDPa1_v1.2_20250814.csv)",

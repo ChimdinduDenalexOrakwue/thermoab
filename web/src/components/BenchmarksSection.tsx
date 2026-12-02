@@ -17,7 +17,7 @@ export function BenchmarksSection() {
             </h2>
             <InfoTooltip
               ariaLabel="About benchmark datasets"
-              content="Evaluated across 246 clinical antibodies in GDPa1, 137 approved-stage antibodies in Jain 2017, and strictly disjoint external labs."
+              content="Evaluated across 246 clinical antibodies in GDPa1, cross-lab reassay on 137 uniform-IgG1 Jain 2017 antibodies (135/137 shared sequences, 133 ABB3 structures joined from GDPa1), and strict <90% Needleman-Wunsch external transfers (Jetha 2018 comprises 97 variants of one parental scaffold)."
             />
           </div>
 
@@ -41,7 +41,7 @@ export function BenchmarksSection() {
                 <span className="mobile-only-inline">Clumping without training</span>
                 <InfoTooltip
                   ariaLabel="About zero-shot self-clumping benchmark"
-                  content="Zero-shot physics (+0.5518, 95% CI [+0.458, +0.636]) and the zero-parameter 3D axial variable-region (Fv) dipole (+0.5095) use 0 developability training labels and surpass all 17 trained official GDPa1 baselines (including AbLang2 and commercial MOE 3D)."
+                  content="Zero-shot composite physics ThermoAb-ZS (3D) (+0.5518, 95% CI [+0.458, +0.636]) uses 0 developability training labels and surpasses all 13 official GDPa1 comparators reporting AC-SINS (out of 17 total, including 1 random predictor; best official AbLang2 +0.5344, commercial MOE 3D +0.4656). The unfitted raw 3D axial Fv dipole alone (+0.5095) surpasses 12 of 13 and does not beat AbLang2."
                 />
               </h3>
               <span className="plate-meta mono">
@@ -144,7 +144,7 @@ export function BenchmarksSection() {
               <span className="mobile-only-inline">Unseen transfer (&lt;90%)</span>
               <InfoTooltip
                 ariaLabel="About cross-lab unseen antibody transfer"
-                content="Models trained in one lab and evaluated on unseen clinical antibodies in independent labs after strict <90% global Fv sequence-identity filtering. Compares AbLang2 against ThermoAb (Sequence physics on cohorts without 3D models, Blended 1D for sequence+AI, or Blended 3D when Fv structures exist); the 3-AI ensemble (MultiLM) scores +0.19 to +0.26 on the first three HIC transfers while ThermoAb holds +0.49 to +0.64 on HIC and clumping."
+                content="Models trained in one lab and evaluated on sequence-disjoint antibodies in external labs after strict <90% Needleman-Wunsch global Fv sequence-identity filtering (match +1, mismatch -1, gap -2). Compares AbLang2 against ThermoAb (Sequence physics without 3D models, Blended 1D, or Blended 3D when Fv structures exist); Jetha 2018 tests 97 variants of one parental scaffold. MultiLM scores +0.20 to +0.26 on the first three HIC transfers while ThermoAb holds +0.51 to +0.64 on HIC and clumping."
               />
             </h3>
             <span className="plate-meta mono">

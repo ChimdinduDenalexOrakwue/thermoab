@@ -4,7 +4,7 @@ Pure Python standard library implementation (zero external runtime dependencies)
 Computes exact Henderson-Hasselbalch pH titration & isoelectric points, colloidal
 electrostatic dipole & charge patterning (SCD, kappa, charge patches), CALVADOS-2
 and Wimley-White interfacial stickiness patches, aromatic/cation-pi clusters,
-folding/liability descriptors, and zero-parameter physical developability potentials.
+folding/liability descriptors, and unfitted physical developability potentials.
 """
 
 from __future__ import annotations

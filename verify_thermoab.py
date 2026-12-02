@@ -1,22 +1,26 @@
 #!/usr/bin/env python3
 """Standalone verification script for ThermoAb.
 
-Independently verifies:
-  1. Pure-stdlib import & execution of 1D biophysical engine (scales, numbering, physics_seq).
-  2. Exact 246/246 anchor & Kappa/Lambda accuracy against GDPa1 official AHo alignments
-     (full mode; skipped gracefully in --ci mode on fresh clones without gitignored data/).
-  3. Exact dataset integrity, fold isolation, and <90% Fv sequence-identity disjointness
-     (live raw CSVs in full mode; results/dataset_audit.json integrity in --ci mode).
-  4. Independent re-computation of 1D & 3D zero-shot physical potentials directly from raw
-     GDPa1 / Jain 2017 / Jain 2024 CSVs and raw AntiBodyBuilder3 PDB files (full mode).
-  5. Exact numerical parity of all 5-fold hierarchical-cluster CV Spearman scores, ROC-AUCs,
-     and paired bootstrap significance tests recomputed from saved out-of-fold predictions
-     vs results/benchmark_summary.json (always run in both full and --ci modes).
-  6. Clean-repo hygiene audit: zero PII, zero absolute user home paths, zero affiliation strings.
+Exact coverage:
+  Public --ci mode (fresh clone, no gitignored raw data/ required):
+    1. Pure-stdlib 1D engine (scales, numbering, physics_seq) on 4 clinical sentinels.
+    2. Committed results/dataset_audit.json schema and <90% Needleman-Wunsch disjoint counts.
+    3. Exact Spearman, ROC-AUC, and paired bootstrap parity recomputed from saved
+       out-of-fold predictions (results/gdpa1_cv_oof_predictions.csv) vs results/benchmark_summary.json.
+    4. Presence of exact single-site masked AbLang2 PLL source in scripts/extract_lm_embeddings.py.
+    5. Clean-repo hygiene audit (zero PII, zero local paths, zero forbidden affiliation strings).
+  Full local mode (with downloaded raw GDPa1/FLAb CSVs & ABB3 PDBs):
+    - Additionally verifies 246/246 exact AHo/IMGT anchor & Kappa/Lambda parity,
+      live 1D zero-shot recomputation across GDPa1, and live 3D Shrake-Rupley/ASP/Dipole
+      spot-check parity across 5 clinical PDB structures against cached 3D tables.
+  (Separately from verify_thermoab.py, full 244-PDB 3D feature replication, masked PLL
+   extraction, Needleman-Wunsch alignment auditing, and end-to-end nested-CV retraining
+   are run via scripts/audit_datasets.py, scripts/compute_physics_features.py,
+   scripts/extract_lm_embeddings.py, and scripts/run_benchmarks.py.)
 
 Usage:
-    python verify_thermoab.py          # Full verification (requires local raw data/ & PDBs)
-    python verify_thermoab.py --ci     # CI / fresh public clone verification (no local data/ required)
+    python verify_thermoab.py          # Full local mode (with local raw data/ & 5-PDB spot-check)
+    python verify_thermoab.py --ci     # CI / fresh public clone mode (no local data/ required)
 """
 
 from __future__ import annotations
@@ -115,8 +119,8 @@ def verify_dataset_audit_artifact() -> None:
     check(ds["Jain2017"]["rows"] == 137, "Audit JSON: Jain 2017 137 rows")
     check(ds["Jain2024"]["rows"] == 43 and ds["Jain2024"]["exact_overlap_with_GDPa1"] == 0,
           "Audit JSON: Jain 2024 43 rows with 0 exact overlap to GDPa1")
-    check(disj["GDPa1_lt_90pct_id_to_Jain2017"] == 103 and disj["Jain2024_lt_90pct_id_to_GDPa1"] == 33,
-          "Audit JSON: strict <90% disjoint counts (GDPa1->Jain17 n=103, Jain2024 n=33)")
+    check(disj["GDPa1_lt_90pct_id_to_Jain2017"] == 105 and disj["Jain2024_lt_90pct_id_to_GDPa1"] == 37,
+          "Audit JSON: strict <90% Needleman-Wunsch disjoint counts (GDPa1->Jain17 n=105, Jain2024 n=37)")
 
 
 def main() -> None:
@@ -167,13 +171,13 @@ def main() -> None:
         j24_pairs = set(zip(clean_j24["vh"], clean_j24["vl"]))
         check(len(g_pairs & j24_pairs) == 0, "Jain 2024 has 0/43 exact (VH, VL) overlap with GDPa1")
 
-        # Verify strict disjoint GDPa1 (<90% id to Jain 2017) has 0 exact overlap with Jain 2017
+        # Verify strict disjoint GDPa1 (<90% NW id to Jain 2017) has 0 exact overlap with Jain 2017
         j17_pairs = set(zip(clean_j17["vh"], clean_j17["vl"]))
         disj = clean_gdpa[clean_gdpa["max_fv_id_to_jain2017"] < 0.90]
         disj_pairs = set(zip(disj["vh"], disj["vl"]))
         check(
-            len(disj) == 103 and len(disj_pairs & j17_pairs) == 0,
-            f"GDPa1-disjoint (<90% Fv id to Jain 2017) has n={len(disj)} and 0 overlap with Jain 2017",
+            len(disj) == 105 and len(disj_pairs & j17_pairs) == 0,
+            f"GDPa1-disjoint (<90% NW Fv id to Jain 2017) has n={len(disj)} and 0 overlap with Jain 2017",
         )
 
         # 2. Pure-Python CDR numbering exactness vs official GDPa1 AHo alignment
@@ -278,8 +282,8 @@ def main() -> None:
     )
     j24_lt90 = summary["cross_dataset_zero_overlap_transfer"]["GDPa1_to_Jain2024_strict_lt90_seq_only"]
     check(
-        len(j24_lt90) == 6 and j24_lt90["HIC_to_HIC"]["ThermoAb_Gate_Seq"]["n"] == 33,
-        "Strict <90% Fv-id Jain 2024 transfer logged for all 6 assays with n=33",
+        len(j24_lt90) == 6 and j24_lt90["HIC_to_HIC"]["ThermoAb_Gate_Seq"]["n"] == 37,
+        "Strict <90% NW Fv-id Jain 2024 transfer logged for all 6 assays with n=37",
     )
     check(
         "extract_ablang2_masked_pll" in (ROOT / "scripts" / "extract_lm_embeddings.py").read_text(),
@@ -296,11 +300,11 @@ def main() -> None:
 
     check(
         gate3d_m5 > multilm_m5 > ablang2_m5 > esm2_m5,
-        f"Track A hierarchy verified: ThermoAb-Gate-3D ({gate3d_m5:.4f}) > MultiLM ({multilm_m5:.4f}) > AbLang2 ({ablang2_m5:.4f}) > ESM2-650M ({esm2_m5:.4f})",
+        f"Fv-only hierarchy verified: ThermoAb-Gate-3D ({gate3d_m5:.4f}) > MultiLM ({multilm_m5:.4f}) > AbLang2 ({ablang2_m5:.4f}) > ESM2-650M ({esm2_m5:.4f})",
     )
     check(
         gate3d_igg_m5 > multilm_igg_m5,
-        f"Track B hierarchy verified: ThermoAb-Gate-3D-FullIgG ({gate3d_igg_m5:.4f}) > MultiLM-FullIgG ({multilm_igg_m5:.4f})",
+        f"Full-IgG hierarchy verified: ThermoAb-Gate-3D-FullIgG ({gate3d_igg_m5:.4f}) > MultiLM-FullIgG ({multilm_igg_m5:.4f})",
     )
 
     # Independent paired bootstrap re-check on HIC

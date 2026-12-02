@@ -949,7 +949,7 @@ export function scoreAntibodySeq(
 
   f.zs_tm_seq = 0.1 * f.aliphatic_fr + 5.0 * f.ww_oct_mean_fr - 0.15 * f.len_cdr_h3 - 0.25 * f.ww_if_pos_sum_cdr;
 
-  // Optional Track B: Full-IgG constant-domain physics
+  // Optional Full-IgG constant-domain physics
   if (hcSubtype !== null && hcSubtype !== undefined) {
     const hcKey = String(hcSubtype).trim();
     const lcKey = lcSubtype !== null && lcSubtype !== undefined ? String(lcSubtype).trim() : vlR.isLambda ? 'Lambda' : 'Kappa';

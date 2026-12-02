@@ -145,7 +145,7 @@ export function App() {
                     align="right"
                     ariaLabel="Why does antibody developability matter?"
                     triggerText="Why does antibody developability matter?"
-                    content="Antibody medicines must stay dissolved at high concentration inside a syringe. If molecules clump together or stick to filters and cell membranes, promising drugs fail before reaching patients."
+                    content="Antibody medicines must stay dissolved at high concentration inside a syringe. Strong self-association or surface stickiness complicates formulation and purification, though biophysical assay scores measure lab developability rather than predicting clinical trial discontinuation."
                   />
                 </div>
 
