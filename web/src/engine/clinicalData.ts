@@ -444,7 +444,7 @@ export const TECHNICAL_NOTES: ReadonlyArray<{ heading: string; body: string }> =
   },
   {
     heading: '5-fold cluster cross-validation',
-    body: 'All blended models use nested 5-fold cluster CV with zero test leaks. On GDPa1 Full-IgG (tip + constant IgG type), ThermoAb-Gate-3D reaches 5-test mean ρ = 0.4938 (per-fold avg 0.4703, AUC 0.7913 vs. official #1 ESM2+TAP 0.3693). On strict Fv-only inputs it scores 0.4561 (vs. MultiLM 0.4004). On uniform-IgG1 Jain 2017 (n = 137), it reaches 9-test mean ρ = 0.5191.',
+    body: 'All blended models use nested 5-fold cluster CV with zero test leaks. On GDPa1 Full-IgG (tip + constant IgG type), ThermoAb-Gate-3D reaches 0.4938 mean Spearman ρ across 5 tests (per-fold avg 0.4703), vs. 0.3693 mean Spearman ρ for the top official ESM-2 + TAP Ridge baseline. Separately, ThermoAb-Gate-3D scores 0.7913 red-flag AUC across the 5 tests. On strict Fv-only inputs it reaches 0.4561 mean ρ (vs. 0.4004 for MultiLM). On uniform-IgG1 Jain 2017 (n = 137), it reaches 0.5191 mean ρ across 9 tests.',
   },
   {
     heading: 'Cross-lab unseen antibody transfer (<90% NW)',

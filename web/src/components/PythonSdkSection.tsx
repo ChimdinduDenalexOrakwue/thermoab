@@ -1,5 +1,5 @@
-import { useState, type ReactNode } from 'react';
-import { CheckIcon, ClipboardIcon } from './Icons.tsx';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { CheckIcon, ClipboardIcon, CopyErrorIcon } from './Icons.tsx';
 import { InfoTooltip } from './InfoTooltip.tsx';
 
 type PkgManager = 'uv' | 'pip';
@@ -68,18 +68,109 @@ const RAW_CODE: Record<ConsoleTab, string> = {
   ].join('\n'),
 };
 
+type CopyStatus = 'idle' | 'copied' | 'failed';
+
+function fallbackExecCommandCopy(text: string): boolean {
+  if (typeof document === 'undefined' || typeof document.execCommand !== 'function') {
+    return false;
+  }
+  const textarea = document.createElement('textarea');
+  textarea.value = text;
+  textarea.setAttribute('readonly', '');
+  textarea.style.position = 'fixed';
+  textarea.style.top = '-9999px';
+  textarea.style.left = '-9999px';
+  textarea.style.opacity = '0';
+  document.body.appendChild(textarea);
+  textarea.focus();
+  textarea.select();
+  let ok = false;
+  try {
+    ok = document.execCommand('copy') === true;
+  } catch {
+    ok = false;
+  } finally {
+    document.body.removeChild(textarea);
+  }
+  return ok;
+}
+
 export function PythonSdkSection() {
   const [pkgManager, setPkgManager] = useState<PkgManager>('uv');
   const [activeTab, setActiveTab] = useState<ConsoleTab>('sequence');
-  const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [copyFeedback, setCopyFeedback] = useState<{ id: string; status: 'copied' | 'failed' } | null>(null);
+  const copyTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+    };
+  }, []);
 
   const activeTerminal = TERMINAL_COMMANDS.find((c) => c.id === pkgManager) ?? TERMINAL_COMMANDS[0];
 
-  const copyText = (text: string, id: string) => {
-    navigator.clipboard?.writeText(text).catch(() => {});
-    setCopiedId(id);
-    window.setTimeout(() => setCopiedId((cur) => (cur === id ? null : cur)), 1500);
+  const getCopyStatus = (id: string): CopyStatus => (copyFeedback?.id === id ? copyFeedback.status : 'idle');
+
+  const getCopyTitle = (status: CopyStatus): string =>
+    status === 'copied' ? 'Copied' : status === 'failed' ? 'Copy failed' : 'Copy';
+
+  const copyText = async (text: string, id: string) => {
+    let ok = false;
+    if (
+      typeof navigator !== 'undefined' &&
+      navigator.clipboard &&
+      typeof navigator.clipboard.writeText === 'function'
+    ) {
+      try {
+        await navigator.clipboard.writeText(text);
+        ok = true;
+      } catch {
+        ok = false;
+      }
+    } else {
+      ok = fallbackExecCommandCopy(text);
+    }
+
+    if (copyTimerRef.current !== null) {
+      window.clearTimeout(copyTimerRef.current);
+    }
+    setCopyFeedback({ id, status: ok ? 'copied' : 'failed' });
+    copyTimerRef.current = window.setTimeout(() => {
+      setCopyFeedback((cur) => (cur?.id === id ? null : cur));
+      copyTimerRef.current = null;
+    }, 1800);
   };
+
+  const renderCopyContent = (status: CopyStatus) => {
+    if (status === 'copied') {
+      return (
+        <>
+          <CheckIcon />
+          <span className="copy-btn-label">Copied</span>
+        </>
+      );
+    }
+    if (status === 'failed') {
+      return (
+        <>
+          <CopyErrorIcon />
+          <span className="copy-btn-label">Copy failed</span>
+        </>
+      );
+    }
+    return <ClipboardIcon />;
+  };
+
+  const getCopyClass = (base: string, status: CopyStatus) =>
+    `${base}${status === 'copied' ? ' is-copied' : status === 'failed' ? ' is-failed' : ''}`;
+
+  const coreCopyId = activeTerminal.id;
+  const threeDCopyId = `${activeTerminal.id}-3d`;
+  const coreStatus = getCopyStatus(coreCopyId);
+  const threeDStatus = getCopyStatus(threeDCopyId);
+  const consoleStatus = getCopyStatus('console');
 
   return (
     <section id="python" className="band-section sdk-section">
@@ -146,12 +237,13 @@ export function PythonSdkSection() {
                   </code>
                   <button
                     type="button"
-                    className="term-copy-btn"
+                    className={getCopyClass('term-copy-btn', coreStatus)}
                     aria-label="Copy core install command"
-                    title={copiedId === activeTerminal.id ? 'Copied' : 'Copy'}
-                    onClick={() => copyText(activeTerminal.cmd, activeTerminal.id)}
+                    title={getCopyTitle(coreStatus)}
+                    data-copy-status={coreStatus}
+                    onClick={() => void copyText(activeTerminal.cmd, coreCopyId)}
                   >
-                    {copiedId === activeTerminal.id ? <CheckIcon /> : <ClipboardIcon />}
+                    {renderCopyContent(coreStatus)}
                   </button>
                 </div>
               </div>
@@ -165,12 +257,13 @@ export function PythonSdkSection() {
                   </code>
                   <button
                     type="button"
-                    className="term-copy-btn"
+                    className={getCopyClass('term-copy-btn', threeDStatus)}
                     aria-label="Copy 3D install command"
-                    title={copiedId === `${activeTerminal.id}-3d` ? 'Copied' : 'Copy'}
-                    onClick={() => copyText(activeTerminal.cmd3d, `${activeTerminal.id}-3d`)}
+                    title={getCopyTitle(threeDStatus)}
+                    data-copy-status={threeDStatus}
+                    onClick={() => void copyText(activeTerminal.cmd3d, threeDCopyId)}
                   >
-                    {copiedId === `${activeTerminal.id}-3d` ? <CheckIcon /> : <ClipboardIcon />}
+                    {renderCopyContent(threeDStatus)}
                   </button>
                 </div>
               </div>
@@ -203,12 +296,13 @@ export function PythonSdkSection() {
               </div>
               <button
                 type="button"
-                className="console-copy-icon-btn"
+                className={getCopyClass('console-copy-icon-btn', consoleStatus)}
                 aria-label="Copy Python code"
-                title={copiedId === 'console' ? 'Copied' : 'Copy'}
-                onClick={() => copyText(RAW_CODE[activeTab], 'console')}
+                title={getCopyTitle(consoleStatus)}
+                data-copy-status={consoleStatus}
+                onClick={() => void copyText(RAW_CODE[activeTab], 'console')}
               >
-                {copiedId === 'console' ? <CheckIcon /> : <ClipboardIcon />}
+                {renderCopyContent(consoleStatus)}
               </button>
             </div>
 
@@ -277,6 +371,9 @@ export function PythonSdkSection() {
             </pre>
           </div>
         </div>
+        <span className="sr-only" role="status" aria-live="polite">
+          {copyFeedback ? (copyFeedback.status === 'copied' ? 'Copied' : 'Copy failed') : ''}
+        </span>
       </div>
     </section>
   );

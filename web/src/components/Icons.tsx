@@ -81,6 +81,14 @@ export function CheckIcon() {
   );
 }
 
+export function CopyErrorIcon() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path d="M4.2 4.2L11.8 11.8M11.8 4.2L4.2 11.8" stroke="#E87158" strokeWidth="1.6" strokeLinecap="square" />
+    </svg>
+  );
+}
+
 export function DocIcon({ color = 'currentColor' }: { color?: string }) {
   return (
     <svg width="14.5" height="14.5" viewBox="0 0 16 16" fill="none" aria-hidden="true">

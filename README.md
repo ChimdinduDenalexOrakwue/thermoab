@@ -41,7 +41,7 @@ Building on [**ThermoIDP**](https://github.com/ChimdinduDenalexOrakwue/thermoidp
 All results below use strict 5-fold cluster CV (zero test leaks) and strict `< 90%` global Needleman–Wunsch splits across seven public cohorts ([`results/benchmark_summary.json`](results/benchmark_summary.json)). Scores measure lab prep assays, not clinical trial outcomes.
 
 - **Zero-Shot 3D Physics Beats All 13 Official Baselines on Clumping:** With **0 training labels**, `ThermoAb-ZS (3D)` hits **`ρ = +0.5518`** (`95% CI [+0.458, +0.636]`, `p = 1.1 × 10⁻²⁰`, AUC `0.7868`) on GDPa1 `AC-SINS_pH7.4` (`n = 242`). That beats all **13** official baselines reporting `AC-SINS` (best AI `ablang2_elastic_net` `+0.5344`; commercial 3D `moe_baseline` `+0.4656`). The raw 3D axial dipole alone scores **`+0.5095`** (`12/13`).
-- **Top Scores Across 5 Core Lab Tests & Cross-Lab Reassay:** Blended `ThermoAb-Gate-3D` hits **`0.4938`** 5-test mean `ρ` on **Full-IgG** GDPa1 (vs. official `#1` `esm2_tap_ridge` `0.3693`, AUC `0.7913`). On strict **Fv-only** GDPa1 it hits **`0.4561`** (vs. `MultiLM` `0.4004`). On uniform-IgG1 **Jain 2017** (`n = 137`), it reaches **`0.5191`** across 9 lab tests.
+- **Top Scores Across 5 Core Lab Tests & Cross-Lab Reassay:** Blended `ThermoAb-Gate-3D` hits **`0.4938`** 5-test mean `ρ` on **Full-IgG** GDPa1 vs. **`0.3693`** mean `ρ` for the top official baseline (`esm2_tap_ridge`). Separately, its 5-test red-flag AUC is **`0.7913`**. On strict **Fv-only** GDPa1 it hits **`0.4561`** mean `ρ` (vs. `0.4004` for `MultiLM`). On uniform-IgG1 **Jain 2017** (`n = 137`), it reaches **`0.5191`** across 9 lab tests.
 - **Holds Up on Unseen `<90%` Match Drugs Across Labs:** On strict `< 90%` NW transfer tests, `AbLang2` drops to **`+0.02–0.03`** on stickiness. `ThermoAb` holds **`+0.51–0.69`** across stickiness and clumping transfers.
 
 ### GDPa1 Official 5-Fold Cluster CV (Fv-Only & Full-IgG)
@@ -157,7 +157,7 @@ python verify_thermoab.py --ci
 - **Preprint (19 pp, PDF + LaTeX & verification bundle):** [DOI: 10.5281/zenodo.24727880](https://doi.org/10.5281/zenodo.24727880).
 
 ### Sister Projects
-- **[ThermoIDP](https://github.com/ChimdinduDenalexOrakwue/thermoidp)** ([thermoidp.com](https://thermoidp.com) · [DOI: 10.5281/zenodo.24708775](https://doi.org/10.5281/zenodo.24708775)) — Physics-guided scoring for disordered proteins paired with AlphaFold and protein AI.
+- **[ThermoIDP](https://github.com/ChimdinduDenalexOrakwue/thermoidp)** ([thermoidp.com](https://thermoidp.com) · [DOI: 10.5281/zenodo.24708774](https://doi.org/10.5281/zenodo.24708774)) — Physics-guided scoring for disordered proteins paired with AlphaFold and protein AI.
 - **[ThermoRNA](https://github.com/ChimdinduDenalexOrakwue/thermorna)** ([thermorna.com](https://thermorna.com)) — Fast Rust RNA folding and codon design for stable mRNA strands.
 - **[OpenADMET-PhysNet](https://github.com/ChimdinduDenalexOrakwue/openadmet-physics)** — Physics-grounded safety and metabolism scoring for small-molecule drugs.
 
