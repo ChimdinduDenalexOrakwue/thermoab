@@ -73,15 +73,13 @@ function parseAiCsv(raw: string, autoBalance: boolean): ParsedAiRow[] {
   return rows;
 }
 
-function PhysicsGateSpectrumSvg({
+function PhysicsGateSpectrum({
   autoBalance,
   includeIsotype,
 }: {
   autoBalance: boolean;
   includeIsotype: boolean;
 }) {
-  const barX = 152;
-  const barW = 540;
   const rows = [
     {
       name: 'Stickiness',
@@ -89,8 +87,8 @@ function PhysicsGateSpectrumSvg({
       phys: autoBalance ? 77 : 50,
       ai: autoBalance ? 23 : 50,
       rho: autoBalance ? 'ρ = 0.68' : 'ρ = 0.66',
-      y: 24,
       physLabel: autoBalance ? '77% physics' : '50% physics',
+      physShort: autoBalance ? '77% phys' : '50% phys',
       aiLabel: autoBalance ? '23% AI' : '50% AI',
     },
     {
@@ -99,8 +97,8 @@ function PhysicsGateSpectrumSvg({
       phys: autoBalance ? 67 : 50,
       ai: autoBalance ? 33 : 50,
       rho: autoBalance ? 'ρ = 0.65' : 'ρ = 0.66',
-      y: 66,
       physLabel: autoBalance ? '67% physics' : '50% physics',
+      physShort: autoBalance ? '67% phys' : '50% phys',
       aiLabel: autoBalance ? '33% AI' : '50% AI',
     },
     {
@@ -109,8 +107,8 @@ function PhysicsGateSpectrumSvg({
       phys: autoBalance ? 39 : 50,
       ai: autoBalance ? 61 : 50,
       rho: autoBalance ? 'ρ = 0.58' : 'ρ = 0.58',
-      y: 108,
       physLabel: autoBalance ? '39% physics' : '50% physics',
+      physShort: autoBalance ? '39% phys' : '50% phys',
       aiLabel: autoBalance ? '61% AI' : '50% AI',
     },
     {
@@ -119,8 +117,8 @@ function PhysicsGateSpectrumSvg({
       phys: autoBalance ? 27 : 50,
       ai: autoBalance ? 73 : 50,
       rho: autoBalance ? 'ρ = 0.35' : 'ρ = 0.34',
-      y: 150,
       physLabel: autoBalance ? '27% phys' : '50% phys',
+      physShort: autoBalance ? '27% phys' : '50% phys',
       aiLabel: autoBalance ? '73% AI' : '50% AI',
     },
   ];
@@ -132,215 +130,82 @@ function PhysicsGateSpectrumSvg({
   const tmIsoAi = 100 - tmIsoFv - tmIsoConst;
 
   return (
-    <svg
-      viewBox="0 0 788 258"
-      width="100%"
-      style={{ display: 'block' }}
+    <div
+      className="gate-spectrum"
       role="img"
-      aria-label="Physics-guided blending weight spectrum across all 5 clinical developability assays showing 3D physics, Antibody AI, and IgG isotype weights"
+      aria-label="Physics-guided blending weights across all 5 lab tests showing 3D physics, Antibody AI, and IgG isotype shares"
     >
-      {/* Subtle vertical gridlines at 0, 25, 50, 75, 100% */}
-      {[0, 0.25, 0.5, 0.75, 1].map((t) => {
-        const gx = barX + barW * t;
-        return (
-          <g key={t}>
-            <line
-              x1={gx}
-              y1={14}
-              x2={gx}
-              y2={232}
-              stroke="#E6E3DA"
-              strokeWidth="1"
-              strokeDasharray={t === 0 || t === 1 ? undefined : '2.5 3'}
-            />
-            <text
-              x={gx}
-              y={248}
-              textAnchor={t === 0 ? 'start' : t === 1 ? 'end' : 'middle'}
-              fill="#646E7D"
-              fontSize="10"
-              fontFamily="IBM Plex Mono, monospace"
-            >
-              {`${Math.round(t * 100)}%`}
-            </text>
-          </g>
-        );
-      })}
-
-      {/* First 4 clinical assays */}
-      {rows.map((row) => {
-        const wPhys = (row.phys / 100) * barW;
-        const wAi = barW - wPhys;
-        return (
-          <g key={row.assay}>
-            <text
-              x="0"
-              y={row.y + 15}
-              fill="#14181F"
-              fontSize="12.5"
-              fontWeight="600"
-              fontFamily="Instrument Sans, sans-serif"
-            >
-              {row.name}
-            </text>
-            <text
-              x={row.name === 'Stickiness' ? 74 : row.name === 'Clumping' ? 70 : row.name === 'Off-target' ? 74 : 68}
-              y={row.y + 15}
-              fill="#646E7D"
-              fontSize="10.5"
-              fontFamily="IBM Plex Mono, monospace"
-            >
-              {row.assay}
-            </text>
-
-            <rect x={barX} y={row.y} width={wPhys} height={22} fill="#C84B31" />
-            <rect x={barX + wPhys} y={row.y} width={wAi} height={22} fill="#2457C5" />
-
-            <text
-              x={barX + 9}
-              y={row.y + 14.5}
-              fill="#FFFFFF"
-              fontSize="10.5"
-              fontWeight="600"
-              fontFamily="IBM Plex Mono, monospace"
-            >
-              {row.physLabel}
-            </text>
-            <text
-              x={barX + barW - 9}
-              y={row.y + 14.5}
-              textAnchor="end"
-              fill="#FFFFFF"
-              fontSize="10.5"
-              fontWeight="600"
-              fontFamily="IBM Plex Mono, monospace"
-            >
-              {row.aiLabel}
-            </text>
-
-            <text
-              x={784}
-              y={row.y + 15}
-              textAnchor="end"
-              fill="#16735B"
-              fontSize="12"
-              fontWeight="600"
-              fontFamily="IBM Plex Mono, monospace"
-            >
-              {row.rho}
-            </text>
-          </g>
-        );
-      })}
+      {rows.map((row) => (
+        <div key={row.assay} className="gate-row">
+          <div className="gate-row-label">
+            <span className="gate-assay-name">{row.name}</span>
+            <span className="gate-assay-code mono">{row.assay}</span>
+            <span className="gate-row-rho mono mobile-only-inline">{row.rho}</span>
+          </div>
+          <div className="gate-bar-track">
+            <div className="gate-seg phys" style={{ width: `${row.phys}%` }}>
+              <span className="desktop-only-inline">{row.physLabel}</span>
+              <span className="mobile-only-inline">{row.physShort}</span>
+            </div>
+            <div className="gate-seg ai" style={{ width: `${row.ai}%` }}>
+              <span>{row.aiLabel}</span>
+            </div>
+          </div>
+          <span className="gate-row-rho mono desktop-only-inline">{row.rho}</span>
+        </div>
+      ))}
 
       {/* Row 5: Heat stability (Tm2) — Fv-only vs Full-IgG Isotype */}
-      <g>
-        <text x="0" y={208} fill="#14181F" fontSize="12.5" fontWeight="600" fontFamily="Instrument Sans, sans-serif">
-          Heat stability
-        </text>
-        <text x="90" y={208} fill="#646E7D" fontSize="10.5" fontFamily="IBM Plex Mono, monospace">
-          Tm2
-        </text>
+      <div className="gate-row gate-row-tm2">
+        <div className="gate-row-label">
+          <span className="gate-assay-name">Heat stability</span>
+          <span className="gate-assay-code mono">Tm2</span>
+        </div>
+        <div className="gate-tm2-stack">
+          <div className="gate-tm2-line">
+            <div className="gate-bar-track gate-bar-slim">
+              <div className="gate-seg phys" style={{ width: `${tmFvPhys}%` }}>
+                <span>{`${tmFvPhys}% Fv`}</span>
+              </div>
+              <div className="gate-seg ai" style={{ width: `${tmFvAi}%` }}>
+                <span>{`${tmFvAi}% AI`}</span>
+              </div>
+            </div>
+            <span className="gate-row-rho mono muted-rho">{autoBalance ? 'ρ = 0.02' : 'ρ = 0.03'}</span>
+          </div>
 
-        {/* Upper Fv-only bar */}
-        <rect x={barX} y={190} width={(tmFvPhys / 100) * barW} height={18} fill="#C84B31" opacity={includeIsotype ? 0.92 : 1} />
-        <rect
-          x={barX + (tmFvPhys / 100) * barW}
-          y={190}
-          width={(tmFvAi / 100) * barW}
-          height={18}
-          fill="#2457C5"
-          opacity={includeIsotype ? 0.92 : 1}
-        />
-        <text x={barX + 8} y={202.5} fill="#FFFFFF" fontSize="10" fontWeight="600" fontFamily="IBM Plex Mono, monospace">
-          {`${tmFvPhys}% Fv`}
-        </text>
-        <text
-          x={barX + barW - 8}
-          y={202.5}
-          textAnchor="end"
-          fill="#FFFFFF"
-          fontSize="10"
-          fontWeight="600"
-          fontFamily="IBM Plex Mono, monospace"
-        >
-          {`${tmFvAi}% AI`}
-        </text>
-        <text
-          x={784}
-          y={203}
-          textAnchor="end"
-          fill="#646E7D"
-          fontSize="11.5"
-          fontFamily="IBM Plex Mono, monospace"
-        >
-          {autoBalance ? 'ρ = 0.02' : 'ρ = 0.03'}
-        </text>
+          <div className={`gate-tm2-line${includeIsotype ? '' : ' is-dimmed'}`}>
+            <div className="gate-bar-track gate-bar-slim">
+              <div className="gate-seg phys" style={{ width: `${tmIsoFv}%` }}>
+                {!autoBalance && <span>25% Fv</span>}
+              </div>
+              <div className="gate-seg iso" style={{ width: `${tmIsoConst}%` }}>
+                <span className="desktop-only-inline">
+                  {autoBalance ? '68% Isotype (IgG1/2/4)' : '25% Isotype'}
+                </span>
+                <span className="mobile-only-inline">{autoBalance ? '68% IgG type' : '25% IgG'}</span>
+              </div>
+              <div className="gate-seg ai" style={{ width: `${tmIsoAi}%` }}>
+                <span>{`${tmIsoAi}% AI`}</span>
+              </div>
+            </div>
+            <span className="gate-row-rho mono">{autoBalance ? 'ρ = 0.31' : 'ρ = 0.17'}</span>
+          </div>
+        </div>
+      </div>
 
-        {/* Lower Isotype bar (Full-IgG) */}
-        <g opacity={includeIsotype ? 1 : 0.25}>
-          <rect x={barX} y={211} width={(tmIsoFv / 100) * barW} height={18} fill="#C84B31" />
-          <rect
-            x={barX + (tmIsoFv / 100) * barW}
-            y={211}
-            width={(tmIsoConst / 100) * barW}
-            height={18}
-            fill="#16735B"
-          />
-          <rect
-            x={barX + ((tmIsoFv + tmIsoConst) / 100) * barW}
-            y={211}
-            width={(tmIsoAi / 100) * barW}
-            height={18}
-            fill="#2457C5"
-          />
-          {!autoBalance && (
-            <text
-              x={barX + 8}
-              y={223.5}
-              fill="#FFFFFF"
-              fontSize="10"
-              fontWeight="600"
-              fontFamily="IBM Plex Mono, monospace"
-            >
-              25% Fv
-            </text>
-          )}
-          <text
-            x={barX + (tmIsoFv / 100) * barW + 8}
-            y={223.5}
-            fill="#FFFFFF"
-            fontSize="10"
-            fontWeight="600"
-            fontFamily="IBM Plex Mono, monospace"
-          >
-            {autoBalance ? '68% Isotype (IgG1/2/4)' : '25% Isotype'}
-          </text>
-          <text
-            x={barX + barW - 8}
-            y={223.5}
-            textAnchor="end"
-            fill="#FFFFFF"
-            fontSize="10"
-            fontWeight="600"
-            fontFamily="IBM Plex Mono, monospace"
-          >
-            {`${tmIsoAi}% AI`}
-          </text>
-          <text
-            x={784}
-            y={224}
-            textAnchor="end"
-            fill="#16735B"
-            fontSize="12"
-            fontWeight="600"
-            fontFamily="IBM Plex Mono, monospace"
-          >
-            {autoBalance ? 'ρ = 0.31' : 'ρ = 0.17'}
-          </text>
-        </g>
-      </g>
-    </svg>
+      <div className="gate-axis-row" aria-hidden="true">
+        <span className="gate-axis-spacer" />
+        <div className="gate-axis-ticks mono">
+          <span>0%</span>
+          <span>25%</span>
+          <span>50%</span>
+          <span>75%</span>
+          <span>100%</span>
+        </div>
+        <span className="gate-axis-spacer-right" />
+      </div>
+    </div>
   );
 }
 
@@ -389,7 +254,7 @@ export function AntibodyWorkbench() {
     const cleanVh = cleanFastaSequence(vhInput);
     const cleanVl = cleanFastaSequence(vlInput);
     if (cleanVh.length < 70 || cleanVl.length < 65) {
-      setInputError('Enter valid VH (≥70 amino acids) and VL (≥65 amino acids) variable-region sequences.');
+      setInputError('Paste a heavy chain (at least 70 letters) and a light chain (at least 65 letters).');
       return;
     }
     setInputError(null);
@@ -474,21 +339,26 @@ export function AntibodyWorkbench() {
       <div className="container">
         {/* Top Row: Heading + ⓘ + Segmented Mode Switcher */}
         <div className="workbench-top-row">
-          <div className="heading-with-tip">
+          <div className="section-heading-stack">
             <h2 className="section-title">
-              {mode === 'check' ? 'Check an antibody' : 'Balance physics and AI automatically'}
+              <span>{mode === 'check' ? 'Check an antibody' : 'Combine physics and AI'}</span>{' '}
+              {mode === 'check' ? (
+                <InfoTooltip
+                  ariaLabel="How to check an antibody"
+                  content="Pick one of three real antibodies or paste any heavy (VH) and light (VL) chain sequence. ThermoAb scores tip charge and oily patches right in your browser."
+                />
+              ) : (
+                <InfoTooltip
+                  ariaLabel="How physics-guided blending works"
+                  content="ThermoAb shifts the mix for each test. Surface tests like clumping and stickiness lean on 3D physics. Cell yield and heat stability lean on AI and antibody type."
+                />
+              )}
             </h2>
-            {mode === 'check' ? (
-              <InfoTooltip
-                ariaLabel="How to check an antibody"
-                content="Pick a clinical-stage antibody preset or paste any heavy (VH) and light (VL) variable-region amino-acid sequences."
-              />
-            ) : (
-              <InfoTooltip
-                ariaLabel="How physics-guided blending balances physics and AI"
-                content="A continuous learned blend weight shifts automatically by assay: surface tests (stickiness and self-clumping) rely mostly on 3D surface physics, while internal folding stability and cell yield lean on antibody language models and IgG isotype."
-              />
-            )}
+            <p className="section-lead">
+              {mode === 'check'
+                ? 'Pick a clinical drug below, or paste any heavy (VH) and light (VL) chain to score its lab prep risk.'
+                : 'See how ThermoAb blends 3D physics with AI scores across 5 lab tests, or upload your own CSV.'}
+            </p>
           </div>
 
           <div className="mode-switch" role="tablist" aria-label="Workbench mode">
@@ -625,7 +495,7 @@ export function AntibodyWorkbench() {
                     <span>Clumping risk</span>
                     <InfoTooltip
                       ariaLabel="About Clumping risk"
-                      content="Colloidal self-interaction risk at physiological pH 7.4 (AC-SINS), estimated from tip dipole polarity and charge asymmetry (proposed biophysical mechanism)."
+                      content="Lab self-clumping risk at blood pH 7.4 (AC-SINS). Uneven tip charge is a proposed cause of antibodies pulling together in dense liquid."
                     />
                   </div>
                   <div className="scorecard-value-row">
@@ -649,7 +519,7 @@ export function AntibodyWorkbench() {
                     <span>Stickiness</span>
                     <InfoTooltip
                       ariaLabel="About Stickiness"
-                      content="Hydrophobic interaction chromatography (HIC) retention driven by exposed aromatic and aliphatic patches on H1, L2, and L3."
+                      content="Surface oiliness in a lab filter test (HIC). Exposed greasy patches on loops H1, L2, and L3 make antibodies cling to columns."
                     />
                   </div>
                   <div className="scorecard-value-row">
@@ -674,7 +544,7 @@ export function AntibodyWorkbench() {
                     <span className="mobile-only-inline">Off-target</span>
                     <InfoTooltip
                       ariaLabel="About Off-target binding"
-                      content="Non-specific polyreactivity (PR-CHO) caused by excess positive tip charge attracting negatively charged cell membranes."
+                      content="Unwanted sticking to cells (PR-CHO). Extra positive tip charge pulls the antibody onto negative cell membranes."
                     />
                   </div>
                   <div className="scorecard-value-row">
@@ -702,7 +572,7 @@ export function AntibodyWorkbench() {
                     <InfoTooltip
                       align="right"
                       ariaLabel="About Tip charge balance"
-                      content="Heavily positive binding tip vs. neutral framework base: net binding-loop (CDR) charge at pH 7.4 and variable-region isoelectric point (pI)."
+                      content="Net charge on the six binding loops at pH 7.4, plus pI (the pH where the tip has zero net charge). Strong positive tips raise clumping risk."
                     />
                   </div>
                   <div className="scorecard-value-row">
@@ -732,7 +602,7 @@ export function AntibodyWorkbench() {
                   <span className="mobile-only-inline">Clinical rank</span>
                   <InfoTooltip
                     ariaLabel="About clinical percentile rank"
-                    content="Percentiles ranked against 246 clinical-stage antibodies in GDPa1."
+                    content="Ranked against 246 drug-stage antibodies in the GDPa1 lab dataset. Higher percentile means higher lab prep risk."
                   />
                 </span>
                 <button
@@ -827,7 +697,7 @@ export function AntibodyWorkbench() {
                     </label>
                     <InfoTooltip
                       ariaLabel="About auto-balancing physics vs AI"
-                      content="Uses continuous physics-guided blend weights fitted via nested cross-validation (not a hard pass/fail filter). On Fv-only inputs, learned blending and an equal 50/50 split perform similarly (5-assay mean ρ = 0.4561 vs. 0.4562), while learned blending is decisive for Full-IgG heat stability Tm2 (ρ = 0.3112 vs. 0.1724 for equal weights)."
+                      content="Uses smooth learned blend weights, not a hard pass/fail cutoff. On tips alone (Fv-only), learned and 50/50 mixes tie (mean ρ = 0.4561 vs. 0.4562). On Full-IgG heat stability (Tm2), learned weights lift ρ from 0.1724 to 0.3112."
                     />
                   </div>
 
@@ -841,23 +711,23 @@ export function AntibodyWorkbench() {
                       <span>Include IgG1 / IgG2 / IgG4 type</span>
                     </label>
                     <InfoTooltip
-                      ariaLabel="About IgG isotype constant-domain physics"
-                      content="Adds constant-domain (CH3) isotype physics for Full-IgG antibodies, lifting heat stability (Tm2) Spearman ρ from 0.02 to 0.31."
+                      ariaLabel="About IgG constant-region physics"
+                      content="Adds constant-region (CH3) physics for Full-IgG antibodies. This lifts heat stability (Tm2) rank correlation ρ from 0.02 to 0.31."
                     />
                   </div>
                 </div>
               </div>
 
-              {/* Right Card: 2. How physics-guided blending splits weight across all 5 clinical tests */}
+              {/* Right Card: 2. Blend weights across 5 lab tests */}
               <div className="plate fusion-right-card">
                 <div className="fusion-card-top">
-                  <div className="plate-title-with-tip">
-                    <h3 className="plate-title">2. How physics-guided blending splits weight across all 5 clinical tests</h3>
+                  <h3 className="plate-title">
+                    <span>2. Blend weights across 5 lab tests</span>{' '}
                     <InfoTooltip
-                      ariaLabel="About the 5-assay physics-guided blending weights"
-                      content="Mean nested 5-fold cluster-CV blend weights on GDPa1 (Fv-only for HIC–Titer and upper Tm2; Full-IgG for lower Tm2): surface assays lean on 3D physics, cell yield leans on AI, and Tm2 blending (ρ = 0.31 vs. 0.17) relies on IgG isotype."
+                      ariaLabel="About the 5-test blending weights"
+                      content="Learned 5-fold cluster-CV blend weights on GDPa1. Surface tests lean on 3D physics, cell yield leans on AI, and heat stability (Tm2) leans on IgG type."
                     />
-                  </div>
+                  </h3>
 
                   <div className="gate-legend mono">
                     <span className="gate-legend-item">
@@ -876,7 +746,7 @@ export function AntibodyWorkbench() {
                 </div>
 
                 <div className="gate-svg-wrap">
-                  <PhysicsGateSpectrumSvg autoBalance={autoBalance} includeIsotype={includeIsotype} />
+                  <PhysicsGateSpectrum autoBalance={autoBalance} includeIsotype={includeIsotype} />
                 </div>
               </div>
             </div>

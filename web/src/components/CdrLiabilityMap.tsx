@@ -88,42 +88,42 @@ function describeResidueRole(aa: string, nextAa?: string): { role: string; toolt
   if ((aa === 'W' && nextAa === 'R') || (aa === 'R' && nextAa === 'W')) {
     return {
       role: 'Clumping anchor',
-      tooltip: 'Tryptophan beside arginine creates a hydrophobic + positively charged hotspot on the antibody binding tip.',
+      tooltip: 'Tryptophan next to arginine makes an oily, positively charged hotspot on the antibody tip.',
     };
   }
   if (aa === 'W' || aa === 'Y' || aa === 'F') {
     return {
-      role: 'Aromatic sticky site',
-      tooltip: 'Exposed aromatic ring (W/Y/F) raises hydrophobic retention (HIC) and engages in π-stacking / cation-π self-association.',
+      role: 'Oily ring hotspot',
+      tooltip: 'Exposed bulky rings (W, Y, F) raise surface stickiness (HIC) and help nearby tips latch together.',
     };
   }
   if (aa === 'R') {
     return {
-      role: 'Guanidinium cation',
-      tooltip: 'Arginine combines positive pH 7.4 charge (+1.0 e) with high CALVADOS-2 stickiness (λ = 0.73), strongly driving off-target binding and self-clumping.',
+      role: 'Sticky positive site',
+      tooltip: 'Arginine adds +1 positive charge at pH 7.4 and is very sticky (λ = 0.73), raising clumping and off-target risk.',
     };
   }
   if (aa === 'K') {
     return {
       role: 'Positive charge',
-      tooltip: 'Lysine contributes +1.0 e positive tip charge at pH 7.4 with lower hydrophobic stickiness than arginine (λ = 0.18).',
+      tooltip: 'Lysine adds +1 positive charge at pH 7.4, but is much less sticky than arginine (λ = 0.18).',
     };
   }
   if (aa === 'D' || aa === 'E') {
     return {
-      role: 'Solubilizing anion',
-      tooltip: 'Negatively charged carboxylate (−1.0 e at pH 7.4) buffers positive tip charge and resists head-to-tail clumping.',
+      role: 'Balancing negative site',
+      tooltip: 'Negative charge (−1 at pH 7.4) helps cancel excess positive tip charge and lowers clumping.',
     };
   }
   if (aa === 'I' || aa === 'L' || aa === 'M' || aa === 'V') {
     return {
-      role: 'Aliphatic patch',
-      tooltip: 'Exposed apolar side chain contributes to local hydrophobic surface area and HIC retention.',
+      role: 'Oily side chain',
+      tooltip: 'Exposed water-fearing side chains raise local stickiness in lab filter tests (HIC).',
     };
   }
   return {
-    role: 'Neutral loop residue',
-    tooltip: 'Low-stickiness polar or backbone residue with neutral charge at physiological pH 7.4.',
+    role: 'Neutral loop site',
+    tooltip: 'Mild polar or backbone amino acid with zero net charge at blood pH 7.4.',
   };
 }
 
@@ -263,54 +263,54 @@ export function CdrLiabilityMap({
   return (
     <div className="cdr-map-section" id="cdr-map">
       <div className="cdr-map-top">
-        <div className="heading-with-tip">
-          <h3 className="section-title cdr-map-title">Sticky hotspots across all 6 binding loops</h3>
+        <h3 className="section-title cdr-map-title">
+          <span>Hotspots on the 6 binding loops</span>{' '}
           <InfoTooltip
-            ariaLabel="About the CDR Loop Liability Map"
-            content="Each tile shows one antibody-numbered (AHo) binding-loop residue. Terracotta shades indicate hydrophobic stickiness (CALVADOS-2 scale); bottom ticks mark positive (+) and negative (−) pH 7.4 charge."
+            ariaLabel="About the binding loop map"
+            content="Each tile is one amino acid in the six target-binding loops (CDRs). Darker red means more oily and sticky. Bottom ticks mark plus (+) and minus (−) charge at pH 7.4."
           />
-        </div>
+        </h3>
         <span className="cdr-map-meta mono">
-          {antibodyName} · {isotypeLabel} · {totalCdrAa} CDR residues
+          {antibodyName} · {isotypeLabel} · {totalCdrAa} loop sites
         </span>
       </div>
 
       <div className="cdr-plate">
+        {/* Compact Horizontal Key Bar */}
+        <div className="cdr-key-strip" aria-label="Binding loop color key">
+          <span className="cdr-key-title mono">KEY</span>
+          <span className="cdr-key-item">
+            <span className="cdr-key-swatch high" aria-hidden="true" />
+            <span>High sticky (W, Y, F)</span>
+          </span>
+          <span className="cdr-key-item">
+            <span className="cdr-key-swatch mild" aria-hidden="true" />
+            <span>Mild sticky (I, L, R)</span>
+          </span>
+          <span className="cdr-key-item">
+            <span className="cdr-key-bar" aria-hidden="true" />
+            <span>
+              Positive (+) / <span className="cdr-key-neg">Negative (−)</span>
+            </span>
+          </span>
+        </div>
+
         {/* Heavy (VH) Row */}
         <div className="cdr-chain-row">
           <div className="cdr-chain-label">
             <span className="cdr-chain-name">Heavy (VH)</span>
-            <span className="cdr-chain-count mono">{vhRegions.cdrs.length} loop residues</span>
+            <span className="cdr-chain-count mono">{vhRegions.cdrs.length} loop sites</span>
           </div>
           <div className="cdr-loops-wrap">{heavyLoops.map(renderLoopGroup)}</div>
         </div>
 
-        {/* Light (VL) Row + KEY */}
+        {/* Light (VL) Row */}
         <div className="cdr-chain-row cdr-chain-row-light">
           <div className="cdr-chain-label">
             <span className="cdr-chain-name">Light (VL)</span>
-            <span className="cdr-chain-count mono">{vlRegions.cdrs.length} loop residues</span>
+            <span className="cdr-chain-count mono">{vlRegions.cdrs.length} loop sites</span>
           </div>
-          <div className="cdr-loops-light-grid">
-            <div className="cdr-loops-wrap">{lightLoops.map(renderLoopGroup)}</div>
-            <div className="cdr-key-box" aria-label="CDR heatmap key">
-              <div className="cdr-key-title mono">KEY</div>
-              <div className="cdr-key-item">
-                <span className="cdr-key-swatch high" aria-hidden="true" />
-                <span>High sticky (W, Y, F)</span>
-              </div>
-              <div className="cdr-key-item">
-                <span className="cdr-key-swatch mild" aria-hidden="true" />
-                <span>Mild sticky (I, L, R)</span>
-              </div>
-              <div className="cdr-key-item">
-                <span className="cdr-key-bar" aria-hidden="true" />
-                <span>
-                  Positive (+) / <span className="cdr-key-neg">Negative (−)</span>
-                </span>
-              </div>
-            </div>
-          </div>
+          <div className="cdr-loops-wrap">{lightLoops.map(renderLoopGroup)}</div>
         </div>
 
         {/* Structured Hotspot Inspector Bar */}

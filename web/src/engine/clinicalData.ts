@@ -289,7 +289,7 @@ export interface ClinicalTestRow {
 
 export const BENCHMARK_CARD_B_ROWS: ReadonlyArray<ClinicalTestRow> = [
   {
-    model: 'ThermoAb + AI (Physics-guided)',
+    model: 'ThermoAb + AI (Blended)',
     clumping: '0.65',
     stickiness: '0.67',
     avg5: '0.49',
@@ -312,7 +312,7 @@ export const BENCHMARK_CARD_B_ROWS: ReadonlyArray<ClinicalTestRow> = [
     jain2017: '0.34',
   },
   {
-    model: 'GDPa1 official #1 (ESM2 + TAP)',
+    model: 'Official #1 (ESM2 + TAP)',
     clumping: '0.44',
     stickiness: '0.41',
     avg5: '0.37',
@@ -398,46 +398,60 @@ export const GLOSSARY_ITEMS: ReadonlyArray<{ term: string; definition: string }>
   {
     term: 'Variable region (Fv)',
     definition:
-      'The paired heavy (VH) and light (VL) tips at the arms of a Y-shaped antibody that bind its disease target and determine most surface clumping risk.',
+      'The paired heavy (VH) and light (VL) tips at the arms of a Y-shaped antibody. They grab the drug target and drive most clumping risk.',
   },
   {
     term: 'Binding loops (H1–H3, L1–L3)',
     definition:
-      'Six exposed complementarity-determining loops (CDRs) at the antibody tip. Exposed aromatic or positively charged clusters here drive stickiness and self-association.',
+      'Six exposed loops (called CDRs) at the antibody tip. Oily or positively charged spots here make antibodies stick together.',
   },
   {
     term: 'Self-clumping (AC-SINS)',
     definition:
-      'Affinity-capture self-interaction nanoparticle spectroscopy at pH 7.4. Measures the gold-nanoparticle plasmon spectral shift (Δλ_max) reporting colloidal self-interaction associated with high-concentration aggregation risk.',
+      'A lab test at blood pH 7.4 that spots antibodies pulling toward each other in liquid. It tracks nanoparticle color shift (Δλ_max), not clinical trial outcomes.',
   },
   {
     term: 'Surface stickiness (HIC)',
     definition:
-      'Hydrophobic interaction chromatography retention time. Captures exposed greasy patches (W, Y, F, I, L) that cause antibodies to stick to filters, columns, and each other.',
+      'A lab filter test that times how long an antibody clings to an oily column. Exposed greasy letters (W, Y, F, I, L) make antibodies stick.',
   },
   {
     term: 'Off-target binding (PR-CHO)',
     definition:
-      'Polyreactivity against negatively charged cell membrane extracts. Strongly elevated when the antibody binding tip carries excess positive charge at physiological pH 7.4.',
+      'A lab test for unwanted sticking to cell membranes. Extra positive charge at the tip pulls the antibody onto negatively charged cell surfaces.',
   },
   {
-    term: '3D axial tip dipole',
+    term: '3D tip dipole & pI',
     definition:
-      'The electrostatic charge imbalance pointing from the antibody framework base toward its binding loops — a proposed biophysical mechanism associated with head-to-tail colloidal self-interaction (AC-SINS).',
+      'The charge gap from the base to the binding loops — a proposed cause of clumping. pI is the pH where the tip has zero net charge.',
   },
   {
-    term: 'Isoelectric point (pI)',
+    term: 'Heat stability (Tm2) & cell yield (Titer)',
     definition:
-      'The pH at which the antibody variable region carries zero net electrical charge, computed via exact Henderson-Hasselbalch bisection.',
-  },
-  {
-    term: 'Heat stability (Tm2) & Cell yield (Titer)',
-    definition:
-      'Tm2 is the thermal unfolding temperature (°C), strongly shaped by the IgG1/IgG2/IgG4 constant domain. Titer measures how much antibody mammalian cells secrete during production.',
+      'Tm2 is the heat level (°C) where the antibody unfolds, set mostly by IgG1/IgG2/IgG4 type. Titer measures how much antibody lab cells make.',
   },
   {
     term: 'Physics-guided blending',
     definition:
-      'A continuous learned blend weight (fitted via nested cross-validation, not a hard pass/fail filter) that leans on 3D surface physics for clumping and stickiness, antibody AI for cell yield, and IgG constant isotype for heat stability.',
+      'A smooth learned mix of 3D physics and AI, fit by nested cross-validation. It uses physics for surface tests, AI for cell yield, and IgG type for heat stability.',
+  },
+];
+
+export const TECHNICAL_NOTES: ReadonlyArray<{ heading: string; body: string }> = [
+  {
+    heading: 'Zero-shot 3D physics (0 training labels)',
+    body: 'On GDPa1 AC-SINS pH 7.4 (n = 242), ThermoAb-ZS (3D) scores ρ = +0.5518 (95% CI +0.458 to +0.636, p = 1.1 × 10⁻²⁰, AUC 0.7868). It beats all 13 official comparators reporting AC-SINS (best AI AbLang2 +0.5344; commercial MOE 3D +0.4656). The raw unfitted 3D axial tip dipole alone scores +0.5095 (beating 12 of 13, trailing AbLang2).',
+  },
+  {
+    heading: '5-fold cluster cross-validation',
+    body: 'All blended models use nested 5-fold cluster CV with zero test leaks. On GDPa1 Full-IgG (tip + constant IgG type), ThermoAb-Gate-3D reaches 5-test mean ρ = 0.4938 (per-fold avg 0.4703, AUC 0.7913 vs. official #1 ESM2+TAP 0.3693). On strict Fv-only inputs it scores 0.4561 (vs. MultiLM 0.4004). On uniform-IgG1 Jain 2017 (n = 137), it reaches 9-test mean ρ = 0.5191.',
+  },
+  {
+    heading: 'Cross-lab unseen antibody transfer (<90% NW)',
+    body: 'External lab tests filter out any antibody with 90% or higher global Needleman–Wunsch match (match +1, mismatch −1, gap −2). Pure AbLang2 drops to +0.0319 on Jain 2024 HIC (n = 37) and +0.0204 on Jetha 2018 HIC (n = 97), while ThermoAb holds +0.51 to +0.69 across HIC and clumping transfers.',
+  },
+  {
+    heading: 'Cohort scope & scientific limits',
+    body: 'Jain 2017 shares 135/137 sequences with GDPa1 (133 matched ABB3 3D structures joined by Fv sequence), making it a cross-lab reassay on matched antibodies. Jetha 2018 contains 97 variants of one parent scaffold. All scores measure lab prep behavior, not clinical trial outcomes. Concept DOI: 10.5281/zenodo.24727880.',
   },
 ];

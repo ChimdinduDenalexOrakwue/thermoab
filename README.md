@@ -8,80 +8,114 @@
 
 > **Try it live in your browser (zero install):** **[thermoab.dev](https://thermoab.dev)**
 
-## The Problem in Plain English
+## What ThermoAb Does
 
-Modern antibody therapeutics must remain monodisperse and tractable during purification and high-concentration formulation. Elevated colloidal self-interaction (AC-SINS plasmon shift Δλ_max), surface hydrophobicity (HIC), or off-target polyreactivity (PR-CHO) complicates formulation and downstream processing. **ThermoAb** scores these biophysical developability assays directly from 1D and 3D surface physics, paired with antibody language models through out-of-fold-validated **physics-guided blending**.
+Antibody drugs are tiny Y-shaped proteins. In a dense liquid dose, they have to stay spread out. If an antibody has oily patches or uneven charge at its tip, copies can clump or stick to lab filters. That makes the drug hard to clean, store, and make in the lab.
+
+**ThermoAb** checks these lab prep risks from sequence and 3D shape. It pairs simple surface physics with antibody AI models in one smooth blend. These scores track lab prep tests (developability), not clinical trial outcomes.
 
 ![ThermoAb 3D Axial Electrostatics & Unseen-Antibody Generalization](docs/figures/thermoab_hero.svg)
 
 ---
 
-## Why This Is Hard (And Where Standard AI Breaks)
+## Why Pure AI Falls Short
 
-Protein and antibody language models—such as **AbLang2**, **ESM-2 650M**, and **AntiBERTa2**—learn what makes an antibody look "evolutionarily natural." That works well for checking whether a sequence folds properly, yet **almost every clinical antibody candidate is already evolutionarily natural**. Tested directly across all 480 unique clinical antibodies, unsupervised `AbLang2-paired` pseudo-log-likelihood scores only `|ρ| ≤ 0.112` across all five core assays in Ginkgo's **GDPa1** clinical antibody panel: hydrophobicity (`HIC −0.030`), polyreactivity (`PR_CHO +0.010`), self-association (`AC-SINS +0.112`), thermal unfolding (`Tm2 +0.022`), and cellular expression (`Titer −0.031`).
+Protein and antibody AI tools—like **AbLang2**, **ESM-2 650M**, and **AntiBERTa2**—learn what looks like a natural antibody. That helps check if a protein folds well. The catch is that most drug-stage antibodies already look natural. Across 480 clinical drugs, raw `AbLang2` scores reach at most `|ρ| ≤ 0.112` on the five core tests in Ginkgo's **GDPa1** panel.
 
-Supervised machine learning on top of AI embeddings runs into a second wall: clinical antibody datasets are small (a few hundred molecules), and antibodies share recurring germline families. Pure language models easily memorize family quirks inside a single dataset, then degrade when tested on sequence-disjoint antibodies (`< 90%` global Needleman–Wunsch variable-domain `Fv` sequence identity) from an external lab—for example, `AbLang2` drops to **`ρ = +0.0319`** on strict `< 90%` NW **Jain 2024 HIC** (`n = 37`) and **`+0.0204`** on **Jetha 2018 HIC** (`n = 97` variants of one parental scaffold).
-
----
-
-## How It Works (The Core Breakthrough)
-
-Generalizing the physics-guided paradigm of [**ThermoIDP**](https://github.com/ChimdinduDenalexOrakwue/thermoidp) to folded therapeutic immunoglobulins, **ThermoAb** computes exact surface electrostatics and solvation thermodynamics—and pairs them cleanly with frozen foundation LMs:
-
-1. **The Unfitted Signed 3D Framework-to-Paratope Axial Fv Dipole ($\vec{\mu}_{7.4} \cdot \hat{u}_{\mathrm{FR}\to\mathrm{CDR}}$):** Every antibody variable region (`Fv`) has a stable framework base and six target-binding loops (`CDRs`, complementarity-determining regions) at the tip. Previous tools measured only the *unsigned magnitude* of an antibody's electric dipole (`|μ|`), which correlates in the *opposite direction* (`ρ = −0.2024`) with colloidal self-association (`AC-SINS pH 7.4`). Projecting the exact atomic-charge 3D dipole onto the **signed Framework → CDR axis** captures a proposed biophysical mechanism associated with colloidal self-interaction: positive charge excess at the CDR tip relative to the framework base aligns with elevated AC-SINS plasmon shift. That single unfitted physical observable alone yields **`ρ = +0.5095`** (`p = 2.17 × 10⁻¹⁷`, `n = 242`; surpassing 12 of 13 reporting official comparators, trailing supervised `ablang2_elastic_net` at `+0.5344`).
-2. **Exact 1D Sequence + 3D Shrake–Rupley Atomic Surface Biophysics:** A pure-Python zero-dependency 1D engine handles AHo/IMGT CDR segmentation (`246/246` exact vs. official AHo), Henderson–Hasselbalch isoelectric point (`pI`; `ρ = +0.9777` zero-shot on Jain 2024 `Fab_pI`), and sequence patches; the optional `numpy` + `scipy` 3D engine computes Shrake–Rupley solvent-accessible surface area (`SASA`), Eisenberg–McLachlan Atomic Solvation Parameters (ASP), Spatial Aggregation Propensity (`SAP3D`), and Debye–Hückel surface potentials (`ESP3D`).
-3. **Nested-CV Physics-Guided Blending ($g_{\text{phys}} \in [0, 1]$):** Rather than a hard pass/fail triage filter, an inner-CV continuous blend weight automatically learns how much weight to give physical chemistry versus frozen foundation LMs (`AbLang2-paired`, `ESM-2 650M`, `AntiBERTa2`). Without being told any biology, the learned blend discovers the exact textbook split between extrinsic surface chemistry and intrinsic cellular biology: on **Fv-only** GDPa1 evaluation, $g_{\text{phys}}$ ranks `HIC` (`0.77`) $>$ `AC-SINS` (`0.67`) $>$ `PR_CHO` (`0.39`) $>$ `Titer` (`0.27`) $>$ `Tm2` (`0.21`), while **Full-IgG** evaluation autonomously routes `Tm2` to constant-domain (`CH3`) isotype physics ($g_{\text{const}} = 0.68$).
+Training AI on lab scores hits a second wall. Drug antibody sets are small—only a few hundred drugs—and share close family traits. Pure AI can learn those family shortcuts inside one lab, then fail on new families in another lab. Below `90%` global sequence match (Needleman–Wunsch), `AbLang2` drops to **`ρ = +0.0319`** on **Jain 2024 HIC** (`n = 37`) and **`+0.0204`** on **Jetha 2018 HIC** (`n = 97`, variants of one parent scaffold).
 
 ---
 
-## Real-World Impact & Key Results
+## How ThermoAb Works
 
-All benchmarks below use strict nested cluster-grouped 5-fold CV, exact 5,000-bootstrap 95% confidence intervals, and `< 90%` **Needleman–Wunsch global alignment** (`match +1, mismatch -1, gap -2`) Fv sequence-identity filtering across seven public cohorts ([`results/benchmark_summary.json`](results/benchmark_summary.json)). Biophysical assay scores quantify *in vitro* formulation/purification developability rather than predicting clinical trial discontinuation.
+Building on [**ThermoIDP**](https://github.com/ChimdinduDenalexOrakwue/thermoidp), **ThermoAb** scores 3D surface charge and oiliness before blending with frozen AI models:
 
-- **Zero-Shot Composite 3D Physics Surpasses All 13 Reporting Official Comparators on Self-Association:** With **zero developability training labels**, only the fixed-weight composite potential `ThermoAb-ZS (3D)` reaches **`ρ = +0.5518`** (`95% CI [+0.458, +0.636]`, `p = 1.1 × 10⁻²⁰`, assay red-flag ROC-AUC `0.7868`) on GDPa1 `AC-SINS_pH7.4` (`n = 242`)—surpassing all **13** official comparators reporting AC-SINS in Ginkgo's `abdev-benchmark` (out of 17 total, including 1 random predictor at `−0.0809`; best official `ablang2_elastic_net` `0.5344`, commercial 3D `moe_baseline` `0.4656`, `esm2_tap_ridge` `0.4416`, `esm2_ridge` `0.3724`; the raw unfitted 3D axial dipole at `+0.5095` does not beat `ablang2_elastic_net`). In cross-lab reassay on **Jain 2017** (where `135/137` sequences match GDPa1 and the `133` matched ABB3 structures come from an exact join to GDPa1 Fvs), the exact same zero-shot composite achieves **9-assay mean `ρ = 0.3950`** (`n = 133`; `0.3930` across all `n = 137` with 1D fallback)—exceeding supervised 3-LM `MultiLM` CV (`0.3828`) with zero labels.
-- **Flagship Accuracy Across GDPa1 & Jain 2017 Cross-Lab Reassay:** Physics-guided blending (`ThermoAb-Gate-3D`) achieves **5-assay mean `ρ = 0.4561`** (`AUC 0.7560`, `+0.0556` over `MultiLM` `0.4004`, `p < 2 × 10⁻⁴`) on strict **Fv-only** GDPa1 evaluation, **5-assay mean `ρ = 0.4938`** (`per-fold avg 0.4703`, `AUC 0.7913`, vs. official `#1` `esm2_tap_ridge` `0.3693`) on **Full-IgG** evaluation, and **9-assay mean `ρ = 0.5191`** (`AUC 0.7750`) on uniform-IgG1 Jain 2017 (`n = 137`).
-- **Selective Predictive-Association Feature Ablation (Double Dissociation):** Dropping 3D Axial Dipole + `ESP3D` lowers `AC-SINS_pH7.4` by **`−0.1488`** while leaving `HIC` untouched (`−0.0021`), whereas dropping 3D Hydrophobic ASP + `SAP3D` selectively drops `HIC` by **`−0.0523`** while leaving `AC-SINS` untouched (`−0.0025`).
+1. **Signed 3D Tip-to-Base Charge Dipole (Proposed Mechanism):** Each antibody arm has a steady base and six target-binding loops (`CDRs`) at its tip. Older tools checked only dipole size (`|μ|`), which points the wrong way (`ρ = −0.2024`) on self-clumping (`AC-SINS pH 7.4`). Projecting the 3D charge arrow onto the signed **base → tip axis** captures a proposed mechanism linked to colloidal self-interaction: a strong positive tip over a neutral or negative base tracks higher clumping risk. That single raw 3D score hits **`ρ = +0.5095`** (`p = 2.17 × 10⁻¹⁷`, `n = 242`) with zero training labels. It beats `12` of `13` official baselines on `AC-SINS` (trailing trained `ablang2_elastic_net` at `+0.5344`).
+2. **Exact Sequence + 3D Surface Physics:** A pure-Python 1D core needs zero extra packages. It splits all six loops (`246/246` exact vs. official AHo), finds exact `pI` (`+0.9777` zero-shot on Jain 2024 `Fab_pI`), and spots oily sites. The optional `numpy` + `scipy` 3D module adds surface area (`SASA`), oily patches (`ASP`, `SAP3D`), and 3D charge fields (`ESP3D`).
+3. **Automatic Physics-and-AI Blending:** A smooth weight ($g_{\text{phys}} \in [0, 1]$) blends 3D physics with frozen AI (`AbLang2`, `ESM-2 650M`, `AntiBERTa2`)—not a hard pass/fail cutoff. Without being told any biology, it leans on 3D physics for stickiness `HIC` (`77%`) and clumping `AC-SINS` (`67%`). It leans on AI for cell yield `Titer` (`73%`), and uses constant `IgG1/2/4` type for full-antibody heat stability `Tm2` (`68%`).
+
+---
+
+## Key Verified Results
+
+All results below use strict 5-fold cluster CV (zero test leaks) and strict `< 90%` global Needleman–Wunsch splits across seven public cohorts ([`results/benchmark_summary.json`](results/benchmark_summary.json)). Scores measure lab prep assays, not clinical trial outcomes.
+
+- **Zero-Shot 3D Physics Beats All 13 Official Baselines on Clumping:** With **0 training labels**, `ThermoAb-ZS (3D)` hits **`ρ = +0.5518`** (`95% CI [+0.458, +0.636]`, `p = 1.1 × 10⁻²⁰`, AUC `0.7868`) on GDPa1 `AC-SINS_pH7.4` (`n = 242`). That beats all **13** official baselines reporting `AC-SINS` (best AI `ablang2_elastic_net` `+0.5344`; commercial 3D `moe_baseline` `+0.4656`). The raw 3D axial dipole alone scores **`+0.5095`** (`12/13`).
+- **Top Scores Across 5 Core Lab Tests & Cross-Lab Reassay:** Blended `ThermoAb-Gate-3D` hits **`0.4938`** 5-test mean `ρ` on **Full-IgG** GDPa1 (vs. official `#1` `esm2_tap_ridge` `0.3693`, AUC `0.7913`). On strict **Fv-only** GDPa1 it hits **`0.4561`** (vs. `MultiLM` `0.4004`). On uniform-IgG1 **Jain 2017** (`n = 137`), it reaches **`0.5191`** across 9 lab tests.
+- **Holds Up on Unseen `<90%` Match Drugs Across Labs:** On strict `< 90%` NW transfer tests, `AbLang2` drops to **`+0.02–0.03`** on stickiness. `ThermoAb` holds **`+0.51–0.69`** across stickiness and clumping transfers.
 
 ### GDPa1 Official 5-Fold Cluster CV (Fv-Only & Full-IgG)
 
-| Model | HIC | Tm2 | Titer | PR_CHO | AC-SINS pH 7.4 | **5-Assay Mean `ρ`** | 5-Assay AUC |
+| Model | Stickiness (HIC) | Heat (Tm2) | Yield (Titer) | Off-target (PR_CHO) | Clumping (AC-SINS) | **5-Test Mean `ρ`** | 5-Test AUC |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | *Official `esm2_ridge` (Fv-only)* | 0.4187 | −0.0996 | 0.2080 | 0.4786 | 0.3724 | 0.2756 | — |
 | *Official `ablang2_elastic_net` (Fv-only)* | 0.4420 | 0.0907 | 0.3269 | 0.3815 | 0.5344 | 0.3551 | — |
 | *Official `moe_baseline` (Commercial 3D, Fv-only)* | 0.6446 | 0.0873 | 0.2237 | 0.3638 | 0.4656 | 0.3570 | — |
-| Local `MultiLM_Ensemble` (3 LMs, Fv-only) | 0.5188 | −0.0040 | 0.3346 | 0.5440 | 0.6089 | 0.4004 | 0.7297 |
+| Local `MultiLM_Ensemble` (3 AIs, Fv-only) | 0.5188 | −0.0040 | 0.3346 | 0.5440 | 0.6089 | 0.4004 | 0.7297 |
 | **`ThermoAb_ZS_3D` (0 Training Labels)** | 0.5345 | 0.0582 | −0.1304 | 0.4218 | **0.5518** | 0.2872 | 0.6597 |
 | **`ThermoAb_Gate_Seq` (Fv-only Blended 1D, 0 PDBs)** | 0.6024 | 0.0145 | 0.3385 | **0.5865** | 0.6055 | 0.4295 | 0.7450 |
-| **`ThermoAb_Gate_3D` (Fv-only Blended 3D Flagship)** | **0.6765** | 0.0230 | **0.3466** | 0.5847 | **0.6496** | **0.4561** | **0.7560** |
+| **`ThermoAb_Gate_3D` (Fv-only Blended 3D)** | **0.6765** | 0.0230 | **0.3466** | 0.5847 | **0.6496** | **0.4561** | **0.7560** |
 | *Official `#1` `esm2_tap_ridge` (Full-IgG)* | 0.4138 | 0.2455 | 0.2233 | 0.5220 | 0.4416 | 0.3693 | — |
 | **`ThermoAb_Gate_3D_FullIgG` (Full-IgG Flagship)** | **0.6747** | **0.3112** | 0.2719 | **0.5614** | **0.6498** | **0.4938** | **0.7913** |
 
-### Strict Unseen-Antibody Transfer (`< 90%` Needleman–Wunsch Global Fv Identity)
+### Unseen-Antibody Cross-Lab Transfer (`< 90%` Global NW Match)
 
-| External Transfer Benchmark (`< 90%` NW Fv Identity) | Test `n` | ESM2-650M | AbLang2 | MultiLM | **ThermoAb-ZS** | **ThermoAb (Seq / Blended)** |
+| External Transfer Test (`< 90%` NW Match) | Test `n` | ESM2-650M | AbLang2 | MultiLM | **ThermoAb-ZS** | **ThermoAb (Seq / Blended)** |
 |---|---:|---:|---:|---:|---:|---:|
-| GDPa1 $\to$ **Jain 2024 HIC** (`< 90%` NW, Sequence) | 37 | 0.4825 | **0.0319** | 0.1978 | 0.6081 | **0.6147** *(Sequence)* |
+| GDPa1 $\to$ **Jain 2024 HIC** (`< 90%` NW, Seq) | 37 | 0.4825 | **0.0319** | 0.1978 | 0.6081 | **0.6147** *(Sequence)* |
 | GDPa1 $\to$ **Jetha 2018 HIC** (`< 90%` NW, 1 scaffold, Seq) | 97 | 0.3691 | **0.0204** | 0.2600 | 0.4475 | **0.5065** *(Blended 1D; Seq 0.5862)* |
 | Jain 2017 $\to$ **GDPa1-disjoint HIC** (`< 90%` NW) | 105 | 0.1642 | 0.2590 | 0.2569 | 0.3469 | **0.5054** *(Blended 3D)* |
 | GDPa1-disjoint (`< 90%` NW) $\to$ **Jain 2017 HIC / AC-SINS** | 137 | 0.4884 / 0.1971 | 0.3022 / 0.5223 | 0.4223 / 0.4497 | 0.6271 / 0.5795 | **0.6906** / **0.6203** *(Blended 3D)* |
 
-> ### What It Does Not Do (Honest Limitations)
-> - **Intrinsic cellular expression (`Titer`) and Fab thermal unfolding (`Tm2`):** Pure colloidal surface physics does not predict cellular expression titer (`ZS-3D` `−0.1304` on GDPa1; `+0.0370` on Jain HEK) or full-IgG `Tm2` (dominated by CH3 constant-domain isotype, where inter-lab `Tm2 vs. Fab_Tm` correlation is `−0.0608`). That is why physics-guided blending (`ThermoAb-Gate`) relies on frozen LMs and constant-domain features for `Titer` and `Tm2` while handing surface chemistry to physics.
-> - **Structure-free OOD blending vs. pure physics:** On Jain 2024 sequence-only transfer (`< 90%` NW, `n = 37`), pure 1D `ThermoAb-Seq` outperforms `MultiLM` on **6/6** assays and `AbLang2` on **5/6** (`HIC 0.6147`, `Heparin 0.4285`, `AC-SINS 0.2302`, `CIC 0.2039`, `PSR 0.1187`), whereas Blended 1D (`Gate-Seq`) is diluted when `MultiLM` struggles out of distribution, and `AbLang2` retains an edge on in vivo `tg32_clearance` (`0.2960` vs. `0.2135`).
-> - **Cohort scope & clinical endpoints:** The `133` matched Jain 2017 structures come from an exact Fv sequence join to GDPa1 (supporting cross-lab reassay on matched sequences), Jetha 2018's `97` rows are variants of one parental scaffold, and biophysical assay scores do not predict clinical trial discontinuation.
-> - **3D scores require an Fv structure (PDB):** Predicted Fv structures (e.g., AntiBodyBuilder3) unlock the full 3D axial dipole (`~220 ms/Ab` single-core); when a PDB is unavailable, ThermoAb falls back cleanly to its zero-dependency 1D sequence engine.
+---
+
+## Technical Details & Data Notes
+
+<details>
+<summary><strong>Lab assay guide (AC-SINS, HIC, PR-CHO, Tm2, Titer)</strong></summary>
+
+- **AC-SINS (Self-clumping at pH 7.4):** Coats gold nanoparticles with the antibody and checks if they pull together in liquid (measured as plasmon color shift `Δλ_max`). High shift signals colloidal self-interaction risk in concentrated formulations.
+- **HIC (Surface stickiness):** Times how long an antibody clings to an oily lab column. Exposed hydrophobic patches (`W`, `Y`, `F`, `I`, `L`) cause longer sticking.
+- **PR-CHO (Off-target binding):** Measures unwanted binding to negatively charged cell membrane extracts. Excess positive charge on the binding loops drives this risk.
+- **Tm2 (Heat stability):** The unfolding temperature (`°C`) of the antibody. In full IgG antibodies, this depends mainly on the constant `IgG1 / IgG2 / IgG4` (`CH3`) type rather than the tip.
+- **Titer (Cell yield):** How much antibody mammalian lab cells secrete during production.
+
+</details>
+
+<details>
+<summary><strong>Validation protocol, feature ablation &amp; cohort caveats</strong></summary>
+
+- **Zero-leak cross-validation:** All supervised scores use the official 5-fold hierarchical cluster split (`hierarchical_cluster_IgG_isotype_stratified_fold`) with nested inner CV for every blend weight and Ridge penalty, plus exact 5,000-bootstrap 95% confidence intervals and paired two-sided bootstrap p-values. Full-IgG `ThermoAb-Gate-3D` achieves `0.4938` 5-test mean `ρ` (`0.4703` per-fold average, AUC `0.7913`); Fv-only `ThermoAb-Gate-3D` reaches `0.4561` (`+0.0556` over `MultiLM`, `p < 2 × 10⁻⁴`).
+- **Official comparator count:** Ginkgo's `abdev-benchmark` logs `17` total baselines (`13` report `AC-SINS`, including `1` random baseline at `−0.0809`). `ThermoAb-ZS (3D)` (`+0.5518`) beats all `13`; the raw unfitted 3D axial dipole (`+0.5095`) beats `12/13` and trails trained `ablang2_elastic_net` (`+0.5344`).
+- **Selective 3D feature ablation:** Removing the 3D Axial Dipole + `ESP3D` drops `AC-SINS_pH7.4` by **`−0.1488`** while leaving `HIC` flat (`−0.0021`). Removing 3D oily surface terms (`ASP` + `SAP3D`) drops `HIC` by **`−0.0523`** while leaving `AC-SINS` flat (`−0.0025`).
+- **Jain 2017 cross-lab reassay:** Of `137` uniform-IgG1 antibodies in Jain 2017, `135/137` match GDPa1 Fv sequences identically and the `133` matched AntiBodyBuilder3 structures come from an exact Fv sequence join to GDPa1. Thus Jain 2017 tests cross-lab reassay on matched sequences (`ThermoAb-ZS (3D)` 9-test mean `0.3950` on `n = 133`, `0.3930` on `n = 137` with 1D fallback, beating trained 3-AI `MultiLM` CV `0.3828`; `ThermoAb-Gate-3D` reaches `0.5191`, AUC `0.7750`).
+- **Strict `< 90%` Needleman–Wunsch transfer:** Global alignment uses `match +1, mismatch −1, gap −2` on concatenated `VH + VL`. All Jain 2017 ↔ GDPa1 transfers remove every GDPa1 antibody at `≥ 90%` identity (`n = 105` disjoint). Jain 2024 has `0/43` exact matches (`n = 37` strict `< 90%` NW; full `n = 43` `HIC` scores `+0.6445` for `ThermoAb-Seq` vs. `+0.0331` for `AbLang2`). Jetha 2018 (`n = 97`) tests variants of one parent scaffold (`max 87.45%` NW identity to GDPa1).
+- **Additional zero-shot 1D checks (0 labels):** Jain 2024 `Fab_pI` `ρ = +0.9777` (`n = 43`), `FcRn` pH 6.0 `+0.4310`, Kraft 2020 & Jain 2023 Heparin RT `+0.7838` / `+0.7844`, GDPa1 `HAC` `+0.7687`.
+- **Inter-lab experimental ceilings (`n = 135` shared mAbs):** `HIC 0.9679`, `SMAC 0.9116`, `AC-SINS 0.8901`, `PR_CHO vs. PSR 0.6508`, `Titer (CHO vs. HEK) 0.3255`, and `Tm2 vs. Fab_Tm −0.0608`.
+
+</details>
+
+<details>
+<summary><strong>Honest limits (what ThermoAb does not do)</strong></summary>
+
+- **Lab prep vs. clinical trials:** All scores measure *in vitro* lab developability assays. They do not predict whether a drug succeeds or stops in human clinical trials.
+- **Cell yield (`Titer`) and heat stability (`Tm2`):** Surface clumping physics alone does not predict cell yield (`ZS-3D` `−0.1304` on GDPa1) or full-IgG `Tm2` (set mainly by constant `CH3` IgG type). That is why ThermoAb's blend leans on AI for `Titer` and constant IgG type for `Tm2`.
+- **Pure 1D physics vs. blended 1D out-of-distribution:** On sequence-only Jain 2024 transfer (`< 90%` NW, `n = 37`), pure 1D `ThermoAb-Seq` beats `MultiLM` on `6/6` assays and `AbLang2` on `5/6` (`HIC 0.6147`, `Heparin 0.4285`, `AC-SINS 0.2302`, `CIC 0.2039`, `PSR 0.1187`). Blended 1D (`Gate-Seq`) is pulled down when `MultiLM` struggles out of distribution, and `AbLang2` keeps an edge on in vivo `tg32_clearance` (`0.2960` vs. `0.2135`).
+- **3D mode needs an Fv PDB file:** Predicted Fv structures (such as AntiBodyBuilder3) unlock the full 3D axial dipole (`~220 ms/Ab` single-core). Without a PDB file, ThermoAb falls back cleanly to its zero-dependency 1D sequence engine.
+
+</details>
 
 ---
 
-## Try It Yourself (Quickstart)
+## Quickstart (Python)
 
 ### Install
 
 ```bash
-# Recommended: pure-stdlib 1D core with uv (zero external dependencies)
+# Core 1D sequence engine (pure Python, zero external dependencies)
 uv add thermoab
 
-# Optional: 3D Shrake-Rupley atomic surface physics (numpy + scipy) or nested-CV ML
+# Optional: 3D atomic surface physics (numpy + scipy) or nested-CV blending
 uv add "thermoab[3d]"
 uv add "thermoab[ml]"
 
@@ -89,7 +123,7 @@ uv add "thermoab[ml]"
 pip install thermoab
 ```
 
-### 6-Line Python Example
+### 6-Line Example
 
 ```python
 from thermoab import score_antibody_seq, score_antibody_3d
@@ -99,35 +133,33 @@ vl = "DIQMTQSPSSLSASVGDRVTITCRASQGIRNYLAWYQQKPGKAPKLLIYAASTLQSGVPSRFSGSGSGTDFTLT
 p = score_antibody_seq(vh, vl)
 print(f"pI={p['pi_fv']:.2f}  q_CDR(7.4)={p['q_cdr_74']:+.2f}  ZS_HIC={p['zs_hic_seq']:+.3f}  ZS_AC-SINS={p['zs_acsins_74_seq']:+.3f}")
 
-# With an Fv PDB (optional [3d] extra):
+# With an Fv PDB file (optional [3d] extra):
 # surf = score_antibody_3d("adalimumab.pdb")
 # print(surf["dipole3d_fr_cdr_74"], surf["zs_acsins_74_3d"], surf["zs_hic_3d"])
 ```
 
-### Verification & Full Reproduction
+### Verify & Reproduce
 
 ```bash
-# 1. Pure-stdlib 1D engine & invariant unit tests (no external datasets required)
+# 1. Pure-stdlib 1D engine & unit tests (no external data needed)
 uv run --isolated --no-project --with-editable . --with pytest pytest -v tests/test_thermoab.py
 
-# 2. Public clone verification (4 clinical sentinels, dataset_audit.json, saved OOF CV/AUC/bootstrap parity, masked-PLL source check, hygiene)
+# 2. Public clone verification (clinical sentinels, OOF CV/AUC/bootstrap parity, hygiene)
 python verify_thermoab.py --ci
 ```
 
-*(In local full mode with downloaded GDPa1/FLAb CSVs and ABB3 PDBs, `python verify_thermoab.py` additionally checks 246/246 AHo numbering, live 1D zero-shot GDPa1 parity, and 5-PDB live 3D spot-check parity; full 244-PDB replication, Needleman–Wunsch auditing, and nested-CV retraining are executed via `scripts/`.)*
-
 ---
 
-## Technical Artifacts, Benchmarks & Sister Projects
+## Artifacts, Sister Projects & Citation
 
-- **Full machine-readable benchmark artifacts:** [`results/benchmark_summary.json`](results/benchmark_summary.json), [`results/dataset_audit.json`](results/dataset_audit.json), and [`results/gdpa1_cv_oof_predictions.csv`](results/gdpa1_cv_oof_predictions.csv) (including all 9 Jain 2017 cross-lab assays, all 6 Jain 2024 assays on both `n = 43` and strict `< 90%` NW `n = 37`, Kraft 2020 / Jain 2023 Heparin `ρ = +0.784`, and `verify_thermoab.py --ci`).
-- **Source modules:** [`src/thermoab/`](src/thermoab/) (`scales.py`, `numbering.py`, `physics_seq.py`, `physics_3d.py`, `fusion.py`), reproducible pipeline [`scripts/`](scripts/), and interactive web app [`web/`](web/) powering **[thermoab.dev](https://thermoab.dev)**.
+- **Machine-readable results:** [`results/benchmark_summary.json`](results/benchmark_summary.json), [`results/dataset_audit.json`](results/dataset_audit.json), and [`results/gdpa1_cv_oof_predictions.csv`](results/gdpa1_cv_oof_predictions.csv).
+- **Code & web app:** [`src/thermoab/`](src/thermoab/) (`scales.py`, `numbering.py`, `physics_seq.py`, `physics_3d.py`, `fusion.py`), benchmark scripts [`scripts/`](scripts/), and interactive web app [`web/`](web/) powering **[thermoab.dev](https://thermoab.dev)**.
 - **Preprint (19 pp, PDF + LaTeX & verification bundle):** [DOI: 10.5281/zenodo.24727880](https://doi.org/10.5281/zenodo.24727880).
 
 ### Sister Projects
-- **[ThermoIDP](https://github.com/ChimdinduDenalexOrakwue/thermoidp)** ([thermoidp.com](https://thermoidp.com) · [DOI: 10.5281/zenodo.24708775](https://doi.org/10.5281/zenodo.24708775)) — First-principles disordered-protein clumping & AlphaFold-gated protein AI fusion.
-- **[ThermoRNA](https://github.com/ChimdinduDenalexOrakwue/thermorna)** ([thermorna.com](https://thermorna.com)) — Pure-Rust multi-temperature Turner-2004 RNA partition function & synonymous mRNA shelf-life design.
-- **[OpenADMET-PhysNet](https://github.com/ChimdinduDenalexOrakwue/openadmet-physics)** — Physics-grounded small-molecule drug safety and metabolism on tautomer-deduplicated benchmarks.
+- **[ThermoIDP](https://github.com/ChimdinduDenalexOrakwue/thermoidp)** ([thermoidp.com](https://thermoidp.com) · [DOI: 10.5281/zenodo.24708775](https://doi.org/10.5281/zenodo.24708775)) — Physics-guided scoring for disordered proteins paired with AlphaFold and protein AI.
+- **[ThermoRNA](https://github.com/ChimdinduDenalexOrakwue/thermorna)** ([thermorna.com](https://thermorna.com)) — Fast Rust RNA folding and codon design for stable mRNA strands.
+- **[OpenADMET-PhysNet](https://github.com/ChimdinduDenalexOrakwue/openadmet-physics)** — Physics-grounded safety and metabolism scoring for small-molecule drugs.
 
 ### Citation & License
 

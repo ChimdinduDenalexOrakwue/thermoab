@@ -124,7 +124,7 @@ export function HeroAntibodySvgDesktop() {
         01 · BALANCED ANTIBODY
       </text>
       <text x="16" y="40" fill="#14181F" fontSize="13" fontWeight="600" fontFamily="Instrument Sans, sans-serif">
-        Low colloidal self-interaction
+        Even charge · low self-clumping
       </text>
 
       {/* Left Balanced Antibody (upright at x=86) */}

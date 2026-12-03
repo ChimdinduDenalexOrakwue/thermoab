@@ -107,11 +107,11 @@ export function App() {
                 <h1 className="hero-title">See which antibodies stay smooth — and which clump</h1>
                 <p className="hero-subtitle">
                   <span className="desktop-only-inline">
-                    Uneven charge and exposed hydrophobic patches at an antibody&apos;s tip are biophysical features
-                    associated with colloidal self-interaction. ThermoAb scores both from sequence and 3D shape.
+                    Antibody drugs must stay spread out in dense liquid doses. Uneven tip charge and oily surface
+                    patches are linked to clumping and sticky lab prep. ThermoAb scores both from sequence and 3D shape.
                   </span>
                   <span className="mobile-only-inline">
-                    Measures tip charge imbalance and greasy patches from sequence and 3D shape.
+                    Checks tip charge balance and oily patches linked to clumping and sticky lab prep.
                   </span>
                 </p>
 
@@ -143,9 +143,9 @@ export function App() {
                 <div className="hero-why-row">
                   <InfoTooltip
                     align="right"
-                    ariaLabel="Why does antibody developability matter?"
-                    triggerText="Why does antibody developability matter?"
-                    content="Antibody therapeutics must remain monodisperse at high formulation concentrations. Elevated colloidal self-interaction (AC-SINS plasmon shift Δλ_max) or surface hydrophobicity (HIC) complicates formulation and purification, though biophysical assay scores measure lab developability rather than predicting clinical trial discontinuation."
+                    ariaLabel="Why does lab prep risk matter?"
+                    triggerText="Why does this matter?"
+                    content="High-dose antibody drugs must stay spread out in liquid instead of clumping. Sticky or self-clumping antibodies are harder to filter and store in the lab. These scores track lab prep risk (AC-SINS and HIC), not clinical trial outcomes."
                   />
                 </div>
 

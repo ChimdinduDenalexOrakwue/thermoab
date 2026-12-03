@@ -9,7 +9,9 @@ interface TerminalCmdSpec {
   id: PkgManager;
   label: string;
   cmd: string;
+  cmd3d: string;
   renderCmd: () => ReactNode;
+  renderCmd3d: () => ReactNode;
 }
 
 const TERMINAL_COMMANDS: ReadonlyArray<TerminalCmdSpec> = [
@@ -17,9 +19,15 @@ const TERMINAL_COMMANDS: ReadonlyArray<TerminalCmdSpec> = [
     id: 'uv',
     label: 'uv',
     cmd: 'uv add thermoab',
+    cmd3d: 'uv add "thermoab[3d]"',
     renderCmd: () => (
       <>
         uv add <span className="tok-str">thermoab</span>
+      </>
+    ),
+    renderCmd3d: () => (
+      <>
+        uv add <span className="tok-str">&quot;thermoab[3d]&quot;</span>
       </>
     ),
   },
@@ -27,9 +35,15 @@ const TERMINAL_COMMANDS: ReadonlyArray<TerminalCmdSpec> = [
     id: 'pip',
     label: 'pip',
     cmd: 'pip install thermoab',
+    cmd3d: 'pip install "thermoab[3d]"',
     renderCmd: () => (
       <>
         pip install <span className="tok-str">thermoab</span>
+      </>
+    ),
+    renderCmd3d: () => (
+      <>
+        pip install <span className="tok-str">&quot;thermoab[3d]&quot;</span>
       </>
     ),
   },
@@ -71,12 +85,17 @@ export function PythonSdkSection() {
     <section id="python" className="band-section sdk-section">
       <div className="container">
         <div className="sdk-heading-row">
-          <div className="heading-with-tip">
-            <h2 className="section-title">Use in Python</h2>
-            <InfoTooltip
-              ariaLabel="About the ThermoAb Python package"
-              content="Run sequence scoring with zero external dependencies, or install optional 3D atomic surface physics."
-            />
+          <div className="section-heading-stack">
+            <h2 className="section-title">
+              <span>Use in Python</span>{' '}
+              <InfoTooltip
+                ariaLabel="About the ThermoAb Python package"
+                content="Score sequences with zero extra packages, or add the optional 3D package to score PDB shapes."
+              />
+            </h2>
+            <p className="section-lead">
+              Install the pure-Python core in seconds, or add optional 3D surface physics for PDB files.
+            </p>
           </div>
         </div>
 
@@ -94,7 +113,7 @@ export function PythonSdkSection() {
                 <InfoTooltip
                   darkSurface
                   ariaLabel="About Python dependencies and thermoab[3d]"
-                  content="Pure Python stdlib for sequences. Install thermoab[3d] for optional 3D PDB surface physics."
+                  content="Core sequence scoring uses standard Python only. Add thermoab[3d] to score 3D PDB files."
                 />
               </div>
 
@@ -117,20 +136,44 @@ export function PythonSdkSection() {
               </div>
             </div>
 
-            <div className="terminal-row" role="tabpanel" aria-label={`${activeTerminal.label} install command`}>
-              <code className="terminal-cmd mono">
-                <span className="tok-kw">$ </span>
-                {activeTerminal.renderCmd()}
-              </code>
-              <button
-                type="button"
-                className="term-copy-btn"
-                aria-label="Copy install command"
-                title={copiedId === activeTerminal.id ? 'Copied' : 'Copy'}
-                onClick={() => copyText(activeTerminal.cmd, activeTerminal.id)}
-              >
-                {copiedId === activeTerminal.id ? <CheckIcon /> : <ClipboardIcon />}
-              </button>
+            <div className="terminal-body" role="tabpanel" aria-label={`${activeTerminal.label} install commands`}>
+              <div className="terminal-block">
+                <div className="terminal-comment mono"># Sequence core (0 dependencies)</div>
+                <div className="terminal-row">
+                  <code className="terminal-cmd mono">
+                    <span className="tok-kw">$ </span>
+                    {activeTerminal.renderCmd()}
+                  </code>
+                  <button
+                    type="button"
+                    className="term-copy-btn"
+                    aria-label="Copy core install command"
+                    title={copiedId === activeTerminal.id ? 'Copied' : 'Copy'}
+                    onClick={() => copyText(activeTerminal.cmd, activeTerminal.id)}
+                  >
+                    {copiedId === activeTerminal.id ? <CheckIcon /> : <ClipboardIcon />}
+                  </button>
+                </div>
+              </div>
+
+              <div className="terminal-block terminal-block-divider">
+                <div className="terminal-comment mono"># Optional 3D atomic surface physics</div>
+                <div className="terminal-row">
+                  <code className="terminal-cmd mono">
+                    <span className="tok-kw">$ </span>
+                    {activeTerminal.renderCmd3d()}
+                  </code>
+                  <button
+                    type="button"
+                    className="term-copy-btn"
+                    aria-label="Copy 3D install command"
+                    title={copiedId === `${activeTerminal.id}-3d` ? 'Copied' : 'Copy'}
+                    onClick={() => copyText(activeTerminal.cmd3d, `${activeTerminal.id}-3d`)}
+                  >
+                    {copiedId === `${activeTerminal.id}-3d` ? <CheckIcon /> : <ClipboardIcon />}
+                  </button>
+                </div>
+              </div>
             </div>
           </div>
 
