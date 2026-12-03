@@ -178,10 +178,7 @@ export function BenchmarksSection() {
               </thead>
               <tbody>
                 {BENCHMARK_CARD_C_ROWS.map((row) => (
-                  <tr
-                    key={row.test}
-                    className={!row.showOnCompactMobile ? 'hide-mobile-transfer-row' : undefined}
-                  >
+                  <tr key={row.test}>
                     <td className="model-cell">
                       <span className="desktop-only-inline">{row.test}</span>
                       <span className="mobile-only-inline">{row.mobileTest}</span>

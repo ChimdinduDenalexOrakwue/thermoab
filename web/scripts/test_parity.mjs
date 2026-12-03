@@ -233,6 +233,23 @@ for (let i = 0; i < expectedCardC.length; i++) {
   }
 }
 
+// 5. Verify all 5 strict <90% NW Card C rows remain visible on mobile (no .hide-mobile-transfer-row hiding)
+const benchmarksSrc = fs.readFileSync(path.resolve(__dirname, '../src/components/BenchmarksSection.tsx'), 'utf-8');
+const stylesSrc = fs.readFileSync(path.resolve(__dirname, '../src/styles.css'), 'utf-8');
+if (benchmarksSrc.includes('hide-mobile-transfer-row') || benchmarksSrc.includes('showOnCompactMobile')) {
+  throw new Error('BenchmarksSection.tsx must not hide Card C rows on mobile via hide-mobile-transfer-row / showOnCompactMobile');
+}
+if (stylesSrc.includes('hide-mobile-transfer-row')) {
+  throw new Error('styles.css must not define .hide-mobile-transfer-row');
+}
+const cardCBlockMatch = benchmarksSrc.match(/BENCHMARK_CARD_C_ROWS\.map\(\(row\)\s*=>\s*\(([\s\S]*?)<\/tr>/);
+if (!cardCBlockMatch) {
+  throw new Error('Could not locate BENCHMARK_CARD_C_ROWS map block in BenchmarksSection.tsx');
+}
+if (/hide-mobile-row|display:\s*['"]none['"]/.test(cardCBlockMatch[1])) {
+  throw new Error('Card C row template in BenchmarksSection.tsx must not hide any of the 5 strict <90% NW rows on mobile');
+}
+
 console.log(
-  `CROSS-LANGUAGE PARITY PASSED: ${testCases.length} antibodies (${totalFields} biophysical features + exact AHo CDR loops) + 5/5 strict <90% NW Card C rows | max_err = ${maxErr.toExponential(2)} (< 1e-12)`,
+  `CROSS-LANGUAGE PARITY PASSED: ${testCases.length} antibodies (${totalFields} biophysical features + exact AHo CDR loops) + 5/5 strict <90% NW Card C rows (mobile-visible) | max_err = ${maxErr.toExponential(2)} (< 1e-12)`,
 );

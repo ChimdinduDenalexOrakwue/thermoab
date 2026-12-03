@@ -337,7 +337,6 @@ export interface TransferRow {
   aiCollapsed?: boolean;
   thermoab: string;
   gain: string;
-  showOnCompactMobile?: boolean;
 }
 
 export const BENCHMARK_CARD_C_ROWS: ReadonlyArray<TransferRow> = [
@@ -350,7 +349,6 @@ export const BENCHMARK_CARD_C_ROWS: ReadonlyArray<TransferRow> = [
     aiCollapsed: true,
     thermoab: '+0.61',
     gain: '+0.58',
-    showOnCompactMobile: true,
   },
   {
     test: 'Jetha 2018 stickiness (<90% NW, 1 scaffold)',
@@ -361,7 +359,6 @@ export const BENCHMARK_CARD_C_ROWS: ReadonlyArray<TransferRow> = [
     aiCollapsed: true,
     thermoab: '+0.51',
     gain: '+0.49',
-    showOnCompactMobile: true,
   },
   {
     test: 'Jain 2017 → GDPa1 stickiness (<90% NW)',
@@ -380,7 +377,6 @@ export const BENCHMARK_CARD_C_ROWS: ReadonlyArray<TransferRow> = [
     ai: '+0.30',
     thermoab: '+0.69',
     gain: '+0.39',
-    showOnCompactMobile: true,
   },
   {
     test: 'GDPa1-disjoint → Jain 2017 clumping (<90% NW)',
@@ -390,7 +386,6 @@ export const BENCHMARK_CARD_C_ROWS: ReadonlyArray<TransferRow> = [
     ai: '+0.52',
     thermoab: '+0.62',
     gain: '+0.10',
-    showOnCompactMobile: true,
   },
 ];
 

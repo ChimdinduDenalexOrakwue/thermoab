@@ -2386,8 +2386,7 @@ textarea {
   }
 
   .hide-mobile-row,
-  .hide-mobile-col,
-  .hide-mobile-transfer-row {
+  .hide-mobile-col {
     display: none;
   }
 
