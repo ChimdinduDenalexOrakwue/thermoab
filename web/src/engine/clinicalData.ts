@@ -342,17 +342,7 @@ export interface TransferRow {
 
 export const BENCHMARK_CARD_C_ROWS: ReadonlyArray<TransferRow> = [
   {
-    test: 'Jain 2024 stickiness (no exact duplicates)',
-    mobileTest: 'Jain 2024 (no exact dup.)',
-    cohort: 'n = 43',
-    thermoabVariant: 'Sequence',
-    ai: '+0.03',
-    aiCollapsed: true,
-    thermoab: '+0.64',
-    gain: '+0.61',
-  },
-  {
-    test: 'Jain 2024 stickiness (<90% NW identity)',
+    test: 'Jain 2024 stickiness (<90% NW)',
     mobileTest: 'Jain 2024 stickiness',
     cohort: 'n = 37',
     thermoabVariant: 'Sequence',
@@ -375,7 +365,7 @@ export const BENCHMARK_CARD_C_ROWS: ReadonlyArray<TransferRow> = [
   },
   {
     test: 'Jain 2017 → GDPa1 stickiness (<90% NW)',
-    mobileTest: 'Jain 2017 → GDPa1',
+    mobileTest: 'Jain 2017 → GDPa1 HIC',
     cohort: 'n = 105',
     thermoabVariant: 'Blended 3D',
     ai: '+0.26',
@@ -383,7 +373,17 @@ export const BENCHMARK_CARD_C_ROWS: ReadonlyArray<TransferRow> = [
     gain: '+0.25',
   },
   {
-    test: 'GDPa1 → Jain 2017 clumping (<90% NW)',
+    test: 'GDPa1-disjoint → Jain 2017 stickiness (<90% NW)',
+    mobileTest: 'Jain 2017 stickiness',
+    cohort: 'n = 137',
+    thermoabVariant: 'Blended 3D',
+    ai: '+0.30',
+    thermoab: '+0.69',
+    gain: '+0.39',
+    showOnCompactMobile: true,
+  },
+  {
+    test: 'GDPa1-disjoint → Jain 2017 clumping (<90% NW)',
     mobileTest: 'Jain 2017 clumping',
     cohort: 'n = 137',
     thermoabVariant: 'Blended 3D',

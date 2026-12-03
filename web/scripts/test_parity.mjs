@@ -13,12 +13,15 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { AA20, scoreAntibodySeq, segmentVh, segmentVl } from '../src/engine/thermoab.ts';
-import { CLINICAL_PRESETS } from '../src/engine/clinicalData.ts';
+import { BENCHMARK_CARD_C_ROWS, CLINICAL_PRESETS } from '../src/engine/clinicalData.ts';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const standaloneSrc = path.resolve(__dirname, '../../src');
 const workspaceSrc = path.resolve(__dirname, '../../thermoab/src');
 const pyPkgSrc = fs.existsSync(path.join(standaloneSrc, 'thermoab')) ? standaloneSrc : workspaceSrc;
+const summaryPath = fs.existsSync(path.resolve(__dirname, '../../results/benchmark_summary.json'))
+  ? path.resolve(__dirname, '../../results/benchmark_summary.json')
+  : path.resolve(__dirname, '../../thermoab/results/benchmark_summary.json');
 
 function mulberry32(seed) {
   let a = seed >>> 0;
@@ -168,6 +171,68 @@ for (let i = 0; i < testCases.length; i++) {
   }
 }
 
+// 4. Verify Card C strict <90% NW external transfer rows against results/benchmark_summary.json
+const summary = JSON.parse(fs.readFileSync(summaryPath, 'utf-8'));
+const xfer = summary.cross_dataset_zero_overlap_transfer;
+const fmtSigned2 = (v) => `${v >= 0 ? '+' : '−'}${Math.abs(v).toFixed(2)}`;
+const expectedCardC = [
+  {
+    entry: xfer.GDPa1_to_Jain2024_strict_lt90_seq_only.HIC_to_HIC,
+    modelKey: 'ThermoAb_Seq',
+    variant: 'Sequence',
+  },
+  {
+    entry: xfer.GDPa1_to_Jetha2019_HIC,
+    modelKey: 'ThermoAb_Gate_Seq',
+    variant: 'Blended 1D',
+  },
+  {
+    entry: xfer.Jain2017_to_GDPa1_disjoint_lt90.HIC_to_HIC,
+    modelKey: 'ThermoAb_Gate_3D',
+    variant: 'Blended 3D',
+  },
+  {
+    entry: xfer.GDPa1_disjoint_lt90_to_Jain2017.HIC_to_HIC,
+    modelKey: 'ThermoAb_Gate_3D',
+    variant: 'Blended 3D',
+  },
+  {
+    entry: xfer.GDPa1_disjoint_lt90_to_Jain2017['AC-SINS_pH7.4_to_ACSINS'],
+    modelKey: 'ThermoAb_Gate_3D',
+    variant: 'Blended 3D',
+  },
+];
+
+if (BENCHMARK_CARD_C_ROWS.length !== expectedCardC.length) {
+  throw new Error(`Card C row count mismatch: got ${BENCHMARK_CARD_C_ROWS.length}, expected ${expectedCardC.length}`);
+}
+
+for (let i = 0; i < expectedCardC.length; i++) {
+  const row = BENCHMARK_CARD_C_ROWS[i];
+  const { entry, modelKey, variant } = expectedCardC[i];
+  if (!row.test.includes('<90% NW')) {
+    throw new Error(`Card C row ${i + 1} missing strict <90% NW label: ${row.test}`);
+  }
+  if (row.cohort.includes('43')) {
+    throw new Error(`Card C row ${i + 1} must not include non-<90% n = 43 cohort: ${row.cohort}`);
+  }
+  const expCohort = `n = ${entry.AbLang2.n}`;
+  const expAi = fmtSigned2(entry.AbLang2.spearman);
+  const expThermo = fmtSigned2(entry[modelKey].spearman);
+  const expGain = fmtSigned2(entry[modelKey].spearman - entry.AbLang2.spearman);
+  if (
+    row.cohort !== expCohort ||
+    row.thermoabVariant !== variant ||
+    row.ai !== expAi ||
+    row.thermoab !== expThermo ||
+    row.gain !== expGain
+  ) {
+    throw new Error(
+      `Card C row ${i + 1} parity mismatch: got ${JSON.stringify(row)} vs expected cohort=${expCohort} variant=${variant} ai=${expAi} thermoab=${expThermo} gain=${expGain}`,
+    );
+  }
+}
+
 console.log(
-  `CROSS-LANGUAGE PARITY PASSED: ${testCases.length} antibodies (${totalFields} biophysical features + exact AHo CDR loops) | max_err = ${maxErr.toExponential(2)} (< 1e-12)`,
+  `CROSS-LANGUAGE PARITY PASSED: ${testCases.length} antibodies (${totalFields} biophysical features + exact AHo CDR loops) + 5/5 strict <90% NW Card C rows | max_err = ${maxErr.toExponential(2)} (< 1e-12)`,
 );
