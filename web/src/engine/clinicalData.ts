@@ -448,7 +448,7 @@ export const TECHNICAL_NOTES: ReadonlyArray<{ heading: string; body: string }> =
   },
   {
     heading: 'Cross-lab unseen antibody transfer (<90% NW)',
-    body: 'External lab tests filter out any antibody with 90% or higher global Needleman–Wunsch match (match +1, mismatch −1, gap −2). Pure AbLang2 drops to +0.0319 on Jain 2024 HIC (n = 37) and +0.0204 on Jetha 2018 HIC (n = 97), while ThermoAb holds +0.51 to +0.69 across HIC and clumping transfers.',
+    body: 'External lab tests filter out any antibody with 90% or higher global Needleman–Wunsch match (match +1, mismatch −1, gap −2). Pure AbLang2 drops to +0.0319 on Jain 2024 HIC (n = 37) and +0.0204 on Jetha 2018 HIC (n = 97). ThermoAb holds +0.51 to +0.69 across the four HIC stickiness transfers and +0.6203 on 3D Jain 2017 clumping (AC-SINS). Strict <90% NW sequence-only Jain 2024 clumping (n = 37) is lower (+0.2302 best).',
   },
   {
     heading: 'Cohort scope & scientific limits',

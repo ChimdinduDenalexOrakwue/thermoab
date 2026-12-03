@@ -152,7 +152,7 @@ export function BenchmarksSection() {
               <span className="mobile-only-inline">Unseen transfer (&lt;90%)</span>
               <InfoTooltip
                 ariaLabel="About cross-lab unseen antibody transfer"
-                content="Models train in one lab and test in another on antibodies below 90% sequence match (Needleman–Wunsch global alignment). Pure AbLang2 drops to +0.02–0.03 on stickiness, while ThermoAb holds +0.51–0.69. Jetha 2018 uses 97 variants of one parent scaffold."
+                content="Models train in one lab and test in another below 90% global NW match. AbLang2 drops to +0.02–0.03 on stickiness. ThermoAb holds +0.51–0.69 across four HIC stickiness transfers and +0.6203 on 3D Jain 2017 clumping. Sequence-only Jain 2024 clumping (n = 37) is +0.2302 best. Jetha 2018 tests 97 variants of one scaffold."
               />
             </h3>
             <span className="plate-meta mono">
@@ -198,7 +198,7 @@ export function BenchmarksSection() {
           </div>
 
           <div className="bench-card-foot mono">
-            Strict &lt;90% global NW match · ThermoAb holds +0.51–0.69 vs. AbLang2 +0.02–0.03
+            Strict &lt;90% NW: +0.51–0.69 on four HIC stickiness transfers &amp; +0.6203 on 3D Jain 2017 clumping · Sequence-only Jain 2024 clumping +0.2302 best
           </div>
         </div>
       </div>

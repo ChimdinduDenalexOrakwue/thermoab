@@ -49,7 +49,7 @@ Homepage = "https://github.com/ChimdinduDenalexOrakwue/thermoab"
 Repository = "https://github.com/ChimdinduDenalexOrakwue/thermoab"
 Issues = "https://github.com/ChimdinduDenalexOrakwue/thermoab/issues"
 ThermoIDP = "https://github.com/ChimdinduDenalexOrakwue/thermoidp"
-"ThermoIDP DOI" = "https://doi.org/10.5281/zenodo.24708775"
+"ThermoIDP DOI" = "https://doi.org/10.5281/zenodo.24708774"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/thermoab"]
