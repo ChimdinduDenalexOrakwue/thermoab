@@ -38,34 +38,38 @@ Building on [**ThermoIDP**](https://github.com/ChimdinduDenalexOrakwue/thermoidp
 
 ## Key Verified Results
 
-All results below use strict 5-fold cluster CV (zero test leaks) and strict `< 90%` global Needleman–Wunsch splits across seven public cohorts ([`results/benchmark_summary.json`](results/benchmark_summary.json)). Scores measure lab prep assays, not clinical trial outcomes.
+Results below come from four distinct test protocols across seven public cohorts ([`results/benchmark_summary.json`](results/benchmark_summary.json)). Each row states its exact setup: unfitted zero-shot physics (0 training labels), official 5-fold cluster CV (nested inner CV for local trained models), Jain 2017 cross-lab reassay, or strict `< 90%` global Needleman–Wunsch (NW) external transfer (including single-scaffold Jetha 2018). Scores measure lab prep assays, not clinical trial outcomes.
 
-- **Zero-Shot 3D Physics Beats All 13 Official Baselines on Clumping:** With **0 training labels**, `ThermoAb-ZS (3D)` hits **`ρ = +0.5518`** (`95% CI [+0.458, +0.636]`, `p = 1.1 × 10⁻²⁰`, AUC `0.7868`) on GDPa1 `AC-SINS_pH7.4` (`n = 242`). That beats all **13** official baselines reporting `AC-SINS` (best AI `ablang2_elastic_net` `+0.5344`; commercial 3D `moe_baseline` `+0.4656`). The raw 3D axial dipole alone scores **`+0.5095`** (`12/13`).
-- **Top Scores Across 5 Core Lab Tests & Cross-Lab Reassay:** Blended `ThermoAb-Gate-3D` hits **`0.4938`** 5-test mean `ρ` on **Full-IgG** GDPa1 vs. **`0.3693`** mean `ρ` for the top official baseline (`esm2_tap_ridge`). Separately, its 5-test red-flag AUC is **`0.7913`**. On strict **Fv-only** GDPa1 it hits **`0.4561`** mean `ρ` (vs. `0.4004` for `MultiLM`). On uniform-IgG1 **Jain 2017** (`n = 137`), it reaches **`0.5191`** across 9 lab tests.
-- **Holds Up on Unseen `<90%` Match Drugs Across Labs:** On strict `< 90%` NW transfer tests, `AbLang2` drops to **`+0.02–0.03`** on stickiness. `ThermoAb` holds **`+0.51–0.69`** across stickiness and clumping transfers.
+- **Zero-Shot 3D Physics Beats All 13 Official Baselines on Clumping:** With **0 training labels** (unfitted zero-shot), `ThermoAb-ZS (3D)` hits **`ρ = +0.5518`** (`95% CI [+0.458, +0.636]`, `p = 1.1 × 10⁻²⁰`, AUC `0.7868`) on GDPa1 `AC-SINS_pH7.4` (`n = 242`). That beats all **13** official baselines reporting `AC-SINS` (best AI `ablang2_elastic_net` `+0.5344`; commercial 3D `moe_baseline` `+0.4656`). The raw 3D axial dipole alone scores **`+0.5095`** (`12/13`).
+- **Top Scores Across 5 Core Lab Tests & Cross-Lab Reassay:** In official 5-fold nested cluster CV on **Full-IgG** GDPa1, blended `ThermoAb-Gate-3D` hits **`0.4938`** 5-test mean `ρ` vs. **`0.3693`** mean `ρ` for the top official baseline (`esm2_tap_ridge`). Separately, its 5-test red-flag AUC is **`0.7913`**. On strict **Fv-only** GDPa1 (5-fold nested CV), it hits **`0.4561`** mean `ρ` (vs. `0.4004` for `MultiLM`). On uniform-IgG1 **Jain 2017** (`n = 137`, cross-lab reassay 5-fold CV on matched sequences), it reaches **`0.5191`** across 9 lab tests.
+- **Holds Up on Unseen `<90%` Match Drugs Across Labs:** On strict `< 90%` NW external transfer tests (including single-scaffold Jetha 2018), `AbLang2` drops to **`+0.02–0.03`** on stickiness. `ThermoAb` holds **`+0.51–0.69`** across stickiness and clumping transfers.
 
-### GDPa1 Official 5-Fold Cluster CV (Fv-Only & Full-IgG)
+### GDPa1 Benchmark (5-Fold Cluster CV & Unfitted Zero-Shot)
 
-| Model | Stickiness (HIC) | Heat (Tm2) | Yield (Titer) | Off-target (PR_CHO) | Clumping (AC-SINS) | **5-Test Mean `ρ`** | 5-Test AUC |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| *Official `esm2_ridge` (Fv-only)* | 0.4187 | −0.0996 | 0.2080 | 0.4786 | 0.3724 | 0.2756 | — |
-| *Official `ablang2_elastic_net` (Fv-only)* | 0.4420 | 0.0907 | 0.3269 | 0.3815 | 0.5344 | 0.3551 | — |
-| *Official `moe_baseline` (Commercial 3D, Fv-only)* | 0.6446 | 0.0873 | 0.2237 | 0.3638 | 0.4656 | 0.3570 | — |
-| Local `MultiLM_Ensemble` (3 AIs, Fv-only) | 0.5188 | −0.0040 | 0.3346 | 0.5440 | 0.6089 | 0.4004 | 0.7297 |
-| **`ThermoAb_ZS_3D` (0 Training Labels)** | 0.5345 | 0.0582 | −0.1304 | 0.4218 | **0.5518** | 0.2872 | 0.6597 |
-| **`ThermoAb_Gate_Seq` (Fv-only Blended 1D, 0 PDBs)** | 0.6024 | 0.0145 | 0.3385 | **0.5865** | 0.6055 | 0.4295 | 0.7450 |
-| **`ThermoAb_Gate_3D` (Fv-only Blended 3D)** | **0.6765** | 0.0230 | **0.3466** | 0.5847 | **0.6496** | **0.4561** | **0.7560** |
-| *Official `#1` `esm2_tap_ridge` (Full-IgG)* | 0.4138 | 0.2455 | 0.2233 | 0.5220 | 0.4416 | 0.3693 | — |
-| **`ThermoAb_Gate_3D_FullIgG` (Full-IgG Flagship)** | **0.6747** | **0.3112** | 0.2719 | **0.5614** | **0.6498** | **0.4938** | **0.7913** |
+| Model | Protocol | Stickiness (HIC) | Heat (Tm2) | Yield (Titer) | Off-target (PR_CHO) | Clumping (AC-SINS) | **5-Test Mean `ρ`** | 5-Test AUC |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| *Official `esm2_ridge` (Fv-only)* | Official 5-fold CV | 0.4187 | −0.0996 | 0.2080 | 0.4786 | 0.3724 | 0.2756 | — |
+| *Official `ablang2_elastic_net` (Fv-only)* | Official 5-fold CV | 0.4420 | 0.0907 | 0.3269 | 0.3815 | 0.5344 | 0.3551 | — |
+| *Official `moe_baseline` (Commercial 3D, Fv-only)* | Official 5-fold CV | 0.6446 | 0.0873 | 0.2237 | 0.3638 | 0.4656 | 0.3570 | — |
+| Local `MultiLM_Ensemble` (3 AIs, Fv-only) | 5-fold nested CV | 0.5188 | −0.0040 | 0.3346 | 0.5440 | 0.6089 | 0.4004 | 0.7297 |
+| **`ThermoAb_ZS_3D` (0 Training Labels)** | Unfitted zero-shot | 0.5345 | 0.0582 | −0.1304 | 0.4218 | **0.5518** | 0.2872 | 0.6597 |
+| **`ThermoAb_Gate_Seq` (Fv-only Blended 1D, 0 PDBs)** | 5-fold nested CV | 0.6024 | 0.0145 | 0.3385 | **0.5865** | 0.6055 | 0.4295 | 0.7450 |
+| **`ThermoAb_Gate_3D` (Fv-only Blended 3D)** | 5-fold nested CV | **0.6765** | 0.0230 | **0.3466** | 0.5847 | **0.6496** | **0.4561** | **0.7560** |
+| *Official `#1` `esm2_tap_ridge` (Full-IgG)* | Official 5-fold CV | 0.4138 | 0.2455 | 0.2233 | 0.5220 | 0.4416 | 0.3693 | — |
+| **`ThermoAb_Gate_3D_FullIgG` (Full-IgG Flagship)** | 5-fold nested CV | **0.6747** | **0.3112** | 0.2719 | **0.5614** | **0.6498** | **0.4938** | **0.7913** |
 
-### Unseen-Antibody Cross-Lab Transfer (`< 90%` Global NW Match)
+### Cross-Lab External Transfer (`< 90%` Global NW Match)
 
-| External Transfer Test (`< 90%` NW Match) | Test `n` | ESM2-650M | AbLang2 | MultiLM | **ThermoAb-ZS** | **ThermoAb (Seq / Blended)** |
-|---|---:|---:|---:|---:|---:|---:|
-| GDPa1 $\to$ **Jain 2024 HIC** (`< 90%` NW, Seq) | 37 | 0.4825 | **0.0319** | 0.1978 | 0.6081 | **0.6147** *(Sequence)* |
-| GDPa1 $\to$ **Jetha 2018 HIC** (`< 90%` NW, 1 scaffold, Seq) | 97 | 0.3691 | **0.0204** | 0.2600 | 0.4475 | **0.5065** *(Blended 1D; Seq 0.5862)* |
-| Jain 2017 $\to$ **GDPa1-disjoint HIC** (`< 90%` NW) | 105 | 0.1642 | 0.2590 | 0.2569 | 0.3469 | **0.5054** *(Blended 3D)* |
-| GDPa1-disjoint (`< 90%` NW) $\to$ **Jain 2017 HIC / AC-SINS** | 137 | 0.4884 / 0.1971 | 0.3022 / 0.5223 | 0.4223 / 0.4497 | 0.6271 / 0.5795 | **0.6906** / **0.6203** *(Blended 3D)* |
+Trained models fit on the left cohort and predict on the right cohort; `ThermoAb-ZS` is unfitted zero-shot (0 training labels).
+
+| External Transfer Test | Protocol / Notes | Test `n` | ESM2-650M | AbLang2 | MultiLM | **ThermoAb-ZS** *(0-label)* | **ThermoAb (Seq / Blended)** |
+|---|---|---:|---:|---:|---:|---:|---:|
+| GDPa1 $\to$ **Jain 2024 HIC** | `< 90%` NW external transfer (seq-only) | 37 | 0.4825 | **0.0319** | 0.1978 | 0.6081 | **0.6147** *(Sequence)* |
+| GDPa1 $\to$ **Jetha 2018 HIC** | `< 90%` NW single-scaffold transfer (seq-only) | 97 | 0.3691 | **0.0204** | 0.2600 | 0.4475 | **0.5065** *(Blended 1D; Seq 0.5862)* |
+| Jain 2017 $\to$ **GDPa1-disjoint HIC** | `< 90%` NW external transfer (3D) | 105 | 0.1642 | 0.2590 | 0.2569 | 0.3469 | **0.5054** *(Blended 3D)* |
+| GDPa1-disjoint $\to$ **Jain 2017 HIC / AC-SINS** | `< 90%` NW external transfer (3D; train `< 90%` NW) | 137 | 0.4884 / 0.1971 | 0.3022 / 0.5223 | 0.4223 / 0.4497 | 0.6271 / 0.5795 | **0.6906** / **0.6203** *(Blended 3D)* |
+
+*Separate cross-lab reassay (matched sequences, not `< 90%` NW):* On Jain 2017 (`n = 137`; `135/137` exact Fv matches to GDPa1), unfitted zero-shot `ThermoAb-ZS (3D)` averages `0.3950` across 9 assays (`n = 133` with 3D; `0.3930` on `n = 137` with 1D fallback), while 5-fold nested CV `ThermoAb-Gate-3D` reaches `0.5191`.
 
 ---
 
@@ -85,7 +89,7 @@ All results below use strict 5-fold cluster CV (zero test leaks) and strict `< 9
 <details>
 <summary><strong>Validation protocol, feature ablation &amp; cohort caveats</strong></summary>
 
-- **Zero-leak cross-validation:** All supervised scores use the official 5-fold hierarchical cluster split (`hierarchical_cluster_IgG_isotype_stratified_fold`) with nested inner CV for every blend weight and Ridge penalty, plus exact 5,000-bootstrap 95% confidence intervals and paired two-sided bootstrap p-values. Full-IgG `ThermoAb-Gate-3D` achieves `0.4938` 5-test mean `ρ` (`0.4703` per-fold average, AUC `0.7913`); Fv-only `ThermoAb-Gate-3D` reaches `0.4561` (`+0.0556` over `MultiLM`, `p < 2 × 10⁻⁴`).
+- **Zero-leak cross-validation:** All GDPa1 supervised CV scores use the official 5-fold hierarchical cluster split (`hierarchical_cluster_IgG_isotype_stratified_fold`) with nested inner CV for every blend weight and Ridge penalty, plus exact 5,000-bootstrap 95% confidence intervals and paired two-sided bootstrap p-values. Full-IgG `ThermoAb-Gate-3D` achieves `0.4938` 5-test mean `ρ` (`0.4703` per-fold average, AUC `0.7913`); Fv-only `ThermoAb-Gate-3D` reaches `0.4561` (`+0.0556` over `MultiLM`, `p < 2 × 10⁻⁴`).
 - **Official comparator count:** Ginkgo's `abdev-benchmark` logs `17` total baselines (`13` report `AC-SINS`, including `1` random baseline at `−0.0809`). `ThermoAb-ZS (3D)` (`+0.5518`) beats all `13`; the raw unfitted 3D axial dipole (`+0.5095`) beats `12/13` and trails trained `ablang2_elastic_net` (`+0.5344`).
 - **Selective 3D feature ablation:** Removing the 3D Axial Dipole + `ESP3D` drops `AC-SINS_pH7.4` by **`−0.1488`** while leaving `HIC` flat (`−0.0021`). Removing 3D oily surface terms (`ASP` + `SAP3D`) drops `HIC` by **`−0.0523`** while leaving `AC-SINS` flat (`−0.0025`).
 - **Jain 2017 cross-lab reassay:** Of `137` uniform-IgG1 antibodies in Jain 2017, `135/137` match GDPa1 Fv sequences identically and the `133` matched AntiBodyBuilder3 structures come from an exact Fv sequence join to GDPa1. Thus Jain 2017 tests cross-lab reassay on matched sequences (`ThermoAb-ZS (3D)` 9-test mean `0.3950` on `n = 133`, `0.3930` on `n = 137` with 1D fallback, beating trained 3-AI `MultiLM` CV `0.3828`; `ThermoAb-Gate-3D` reaches `0.5191`, AUC `0.7750`).
