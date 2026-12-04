@@ -8,12 +8,25 @@
       name="description"
       content="Open-source antibody physics tool that checks tip charge balance, oily patches, clumping risk, and stickiness from sequence and 3D shape."
     />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <link rel="canonical" href="https://thermoab.dev/" />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="ThermoAb" />
     <meta property="og:url" content="https://thermoab.dev/" />
     <meta property="og:title" content="ThermoAb — Antibody Developability Physics" />
     <meta
       property="og:description"
       content="See which antibodies stay smooth — and which clump. First-principles surface physics paired with antibody AI."
+    />
+    <meta property="og:image" content="https://thermoab.dev/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="ThermoAb open-source antibody developability physics workbench scoring tip charge balance, oily patches, clumping risk, and stickiness."
     />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="ThermoAb — Antibody Developability Physics" />
@@ -21,7 +34,11 @@
       name="twitter:description"
       content="Open-source antibody physics tool scoring tip charge balance and oily patches from sequence and 3D shape."
     />
-    <link rel="canonical" href="https://thermoab.dev/" />
+    <meta name="twitter:image" content="https://thermoab.dev/og-image.png" />
+    <meta
+      name="twitter:image:alt"
+      content="ThermoAb open-source antibody developability workbench preview."
+    />
     <link
       rel="icon"
       type="image/svg+xml"
@@ -33,9 +50,103 @@
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap"
       rel="stylesheet"
     />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://thermoab.dev/#website",
+            "name": "ThermoAb",
+            "url": "https://thermoab.dev/",
+            "inLanguage": "en"
+          },
+          {
+            "@type": "WebApplication",
+            "@id": "https://thermoab.dev/#app",
+            "name": "ThermoAb",
+            "url": "https://thermoab.dev/",
+            "applicationCategory": "ScientificApplication",
+            "operatingSystem": "Web, Linux, macOS, Windows",
+            "description": "Open-source antibody developability physics engine scoring tip charge balance, oily patches, self-clumping risk, and stickiness from sequence and 3D shape.",
+            "image": "https://thermoab.dev/og-image.png",
+            "license": "https://opensource.org/licenses/MIT",
+            "codeRepository": "https://github.com/ChimdinduDenalexOrakwue/thermoab",
+            "downloadUrl": "https://pypi.org/project/thermoab/",
+            "isAccessibleForFree": true,
+            "author": {
+              "@type": "Person",
+              "name": "Chimdindu Denalex Orakwue",
+              "alternateName": "Denalex Orakwue",
+              "sameAs": [
+                "https://orcid.org/0009-0003-9851-042X",
+                "https://github.com/ChimdinduDenalexOrakwue",
+                "https://x.com/denalexorakwue"
+              ]
+            },
+            "citation": {
+              "@id": "https://thermoab.dev/#paper"
+            },
+            "isPartOf": {
+              "@type": "WebSite",
+              "name": "Denalex Orakwue Research Index",
+              "url": "https://research-index-4t5.pages.dev/"
+            }
+          },
+          {
+            "@type": "ScholarlyArticle",
+            "@id": "https://thermoab.dev/#paper",
+            "name": "ThermoAb: First-Principles Electrostatic and Hydrophobic Physics for Antibody Developability",
+            "url": "https://doi.org/10.5281/zenodo.24727880",
+            "sameAs": "https://doi.org/10.5281/zenodo.24727880",
+            "identifier": "https://doi.org/10.5281/zenodo.24727880",
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "author": {
+              "@type": "Person",
+              "name": "Chimdindu Denalex Orakwue",
+              "sameAs": "https://orcid.org/0009-0003-9851-042X"
+            }
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <main>
+        <h1>See which antibodies stay smooth — and which clump</h1>
+        <p>
+          Antibody drugs must stay spread out in dense liquid doses. Uneven tip charge and oily
+          surface patches are linked to clumping and sticky lab prep. ThermoAb scores both from
+          sequence and 3D shape. These scores track lab prep assays (AC-SINS and HIC), not clinical
+          trial outcomes.
+        </p>
+        <ul>
+          <li>
+            <strong>Zero-shot clumping (GDPa1 AC-SINS, n = 242):</strong> Composite ThermoAb-ZS
+            (3D) reaches Spearman ρ = +0.5518 with zero training labels, beating all 13 reporting
+            official baselines (raw 3D axial dipole alone reaches +0.5095).
+          </li>
+          <li>
+            <strong>All five lab tests (5-fold cluster CV):</strong> Full-IgG reaches 5-assay mean
+            ρ = 0.4938 (Fv-only scores 0.4561).
+          </li>
+          <li>
+            <strong>Strict &lt;90% Needleman–Wunsch cross-lab transfer:</strong> ThermoAb holds
+            +0.51–0.69 across four HIC stickiness transfers and +0.6203 on 3D Jain 2017 AC-SINS. On
+            sequence-only strict Jain 2024 AC-SINS (n = 37), the best transfer reaches +0.2302.
+          </li>
+        </ul>
+        <nav aria-label="ThermoAb links">
+          <a href="https://research-index-4t5.pages.dev/">Research Hub</a> ·
+          <a href="https://doi.org/10.5281/zenodo.24727880">Preprint (Zenodo Concept DOI)</a> ·
+          <a href="https://github.com/ChimdinduDenalexOrakwue/thermoab">GitHub</a> ·
+          <a href="https://pypi.org/project/thermoab/">PyPI Package</a> ·
+          <a href="https://thermoidp.com/">ThermoIDP</a> ·
+          <a href="https://thermorna.com/">ThermoRNA</a>
+        </nav>
+      </main>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
