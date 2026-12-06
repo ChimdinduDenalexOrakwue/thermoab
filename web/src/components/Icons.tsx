@@ -129,10 +129,7 @@ export function HeroAntibodySvgDesktop() {
       {/* Panel 01: Balanced Antibody */}
       <rect x="0.5" y="0.5" width="308" height="243" rx="3" fill="#F2F6FC" stroke="#DCE5F4" />
       <text x="16" y="23" fill="#2457C5" fontSize="9.5" fontWeight="600" letterSpacing="0.06em" fontFamily="IBM Plex Mono, monospace">
-        01 · BALANCED ANTIBODY
-      </text>
-      <text x="16" y="40" fill="#14181F" fontSize="13" fontWeight="600" fontFamily="Instrument Sans, sans-serif">
-        Even charge · low self-clumping
+        01 · BALANCED
       </text>
 
       {/* Left Balanced Antibody (upright at x=86) */}
@@ -192,29 +189,23 @@ export function HeroAntibodySvgDesktop() {
       </g>
 
       <text x="16" y="226" fill="#646E7D" fontSize="10" fontFamily="IBM Plex Mono, monospace">
-        Even surface charge · Trastuzumab
+        Trastuzumab
       </text>
 
       {/* Panel 02: Polarized Antibody (Proposed Mechanism) */}
       <rect x="319.5" y="0.5" width="308" height="243" rx="3" fill="#FCF4F1" stroke="#ECD3CB" />
       <text x="336" y="23" fill="#C84B31" fontSize="9.5" fontWeight="600" letterSpacing="0.06em" fontFamily="IBM Plex Mono, monospace">
-        02 · POLARIZED TIP (PROPOSED MECHANISM)
-      </text>
-      <text x="336" y="40" fill="#14181F" fontSize="12.5" fontWeight="600" fontFamily="Instrument Sans, sans-serif">
-        Hypothesized colloidal self-interaction
+        02 · POLARIZED (PROPOSED)
       </text>
 
       {/* Callout: 3D dipole */}
-      <text x="334" y="71" fill="#A63923" fontSize="9" fontWeight="500" fontFamily="IBM Plex Mono, monospace">
+      <text x="334" y="75" fill="#A63923" fontSize="9" fontWeight="500" fontFamily="IBM Plex Mono, monospace">
         3D dipole
       </text>
-      <text x="334" y="83" fill="#A63923" fontSize="8.6" fontFamily="IBM Plex Mono, monospace">
-        (− → + tip)
-      </text>
 
-      {/* Callout: greasy patch */}
+      {/* Callout: hydrophobic patch */}
       <text x="462" y="75" fill="#A63923" fontSize="9.2" fontWeight="500" fontFamily="IBM Plex Mono, monospace">
-        greasy patch
+        hydrophobic
       </text>
       <line x1="459" y1="78" x2="446" y2="95" stroke="#C84B31" strokeWidth="0.9" strokeOpacity="0.65" />
 
@@ -280,10 +271,6 @@ export function HeroAntibodySvgDesktop() {
       />
       <polygon points="507,126.5 500.5,122.5 501.5,129.5" fill="#C84B31" />
 
-      <text x="492" y="162" textAnchor="middle" fill="#A63923" fontSize="8.8" fontWeight="500" fontFamily="IBM Plex Mono, monospace">
-        proposed dipole bias
-      </text>
-
       {/* Tilted Neighbor Antibody pulled head-to-tail (base at x=516, y=130) */}
       <g transform="translate(550 128) rotate(86)">
         <path d="M-2.5 34V0L-23 -28" stroke="#14181F" strokeWidth="2.1" strokeLinecap="square" strokeLinejoin="miter" fill="none" />
@@ -300,7 +287,7 @@ export function HeroAntibodySvgDesktop() {
       </g>
 
       <text x="336" y="226" fill="#A63923" fillOpacity="0.82" fontSize="9.5" fontFamily="IBM Plex Mono, monospace">
-        Proposed dipole/patch model · Bococizumab
+        Bococizumab
       </text>
     </svg>
   );

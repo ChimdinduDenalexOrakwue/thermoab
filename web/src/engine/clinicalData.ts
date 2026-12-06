@@ -5,7 +5,7 @@ export interface ClinicalPreset {
   isotypeShort: string;
   hcSubtype: 'IgG1' | 'IgG2' | 'IgG4';
   lcSubtype: 'Kappa' | 'Lambda';
-  riskTag: 'High risk' | 'Balanced' | 'Low risk';
+  riskTag: 'High' | 'Balanced' | 'Low';
   riskTone: 'high' | 'balanced' | 'low';
   vh: string;
   vl: string;
@@ -29,11 +29,11 @@ export const CLINICAL_PRESETS: ReadonlyArray<ClinicalPreset> = [
   {
     id: 'bococizumab',
     name: 'Bococizumab',
-    clinicalMeta: 'AC-SINS 20.1 nm · IgG2 κ',
+    clinicalMeta: '20.1 nm · IgG2 κ',
     isotypeShort: 'IgG2 κ',
     hcSubtype: 'IgG2',
     lcSubtype: 'Kappa',
-    riskTag: 'High risk',
+    riskTag: 'High',
     riskTone: 'high',
     vh: 'QVQLVQSGAEVKKPGASVKVSCKASGYTFTSYYMHWVRQAPGQGLEWMGEISPFGGRTNYNEKFKSRVTMTRDTSTSTVYMELSSLRSEDTAVYYCARERPLYASDLWGQGTTVTVSS',
     vl: 'DIQMTQSPSSLSASVGDRVTITCRASQGISSALAWYQQKPGKAPKLLIYSASYRYTGVPSRFSGSGSGTDFTFTISSLQPEDIATYYCQQRYSLWRTFGQGTKLEIK',
@@ -55,7 +55,7 @@ export const CLINICAL_PRESETS: ReadonlyArray<ClinicalPreset> = [
   {
     id: 'adalimumab',
     name: 'Adalimumab',
-    clinicalMeta: 'AC-SINS 7.5 nm · IgG1 κ',
+    clinicalMeta: '7.5 nm · IgG1 κ',
     isotypeShort: 'IgG1 κ',
     hcSubtype: 'IgG1',
     lcSubtype: 'Kappa',
@@ -81,11 +81,11 @@ export const CLINICAL_PRESETS: ReadonlyArray<ClinicalPreset> = [
   {
     id: 'trastuzumab',
     name: 'Trastuzumab',
-    clinicalMeta: 'AC-SINS 1.0 nm · IgG1 κ',
+    clinicalMeta: '1.0 nm · IgG1 κ',
     isotypeShort: 'IgG1 κ',
     hcSubtype: 'IgG1',
     lcSubtype: 'Kappa',
-    riskTag: 'Low risk',
+    riskTag: 'Low',
     riskTone: 'low',
     vh: 'EVQLVESGGGLVQPGGSLRLSCAASGFNIKDTYIHWVRQAPGKGLEWVARIYPTNGYTRYADSVKGRFTISADTSKNTAYLQMNSLRAEDTAVYYCSRWGGDGFYAMDYWGQGTLVTVSS',
     vl: 'DIQMTQSPSSLSASVGDRVTITCRASQDVNTAVAWYQQKPGKAPKLLIYSASFLYSGVPSRFSGSRSGTDFTLTISSLQPEDFATYYCQQHYTTPPTFGQGTKVEIK',
@@ -233,8 +233,8 @@ export interface ZeroShotBarRow {
 
 export const BENCHMARK_CARD_A_ROWS: ReadonlyArray<ZeroShotBarRow> = [
   {
-    label: 'ThermoAb zero-shot physics',
-    mobileLabel: 'ThermoAb zero-shot physics',
+    label: 'ThermoAb-ZS (3D)',
+    mobileLabel: 'ThermoAb-ZS (3D)',
     value: 0.5518,
     display: '+0.55',
     color: '#C84B31',
@@ -242,16 +242,16 @@ export const BENCHMARK_CARD_A_ROWS: ReadonlyArray<ZeroShotBarRow> = [
     valColor: '#A63923',
   },
   {
-    label: 'Best official AI (AbLang2, trained)',
-    mobileLabel: 'Best official AI (AbLang2)',
+    label: 'AbLang2 (trained)',
+    mobileLabel: 'AbLang2 (trained)',
     value: 0.5344,
     display: '+0.53',
     color: '#2457C5',
     valColor: '#47505E',
   },
   {
-    label: 'Raw 3D tip dipole (unfitted)',
-    mobileLabel: 'Raw 3D tip dipole (unfitted)',
+    label: 'Raw 3D dipole',
+    mobileLabel: 'Raw 3D dipole',
     value: 0.5095,
     display: '+0.51',
     color: '#D6684F',
@@ -259,16 +259,16 @@ export const BENCHMARK_CARD_A_ROWS: ReadonlyArray<ZeroShotBarRow> = [
     valColor: '#A63923',
   },
   {
-    label: 'Commercial 3D (MOE, trained)',
-    mobileLabel: 'Commercial 3D (MOE)',
+    label: 'MOE 3D (trained)',
+    mobileLabel: 'MOE 3D',
     value: 0.4656,
     display: '+0.47',
     color: '#8D96A5',
     valColor: '#47505E',
   },
   {
-    label: 'Antibody AI without training',
-    mobileLabel: 'Antibody AI (untrained)',
+    label: 'Antibody AI (0-shot)',
+    mobileLabel: 'Antibody AI (0-shot)',
     value: 0.1122,
     display: '+0.11',
     color: '#B5BCC8',
@@ -289,7 +289,7 @@ export interface ClinicalTestRow {
 
 export const BENCHMARK_CARD_B_ROWS: ReadonlyArray<ClinicalTestRow> = [
   {
-    model: 'ThermoAb + AI (Blended)',
+    model: 'ThermoAb + AI',
     clumping: '0.65',
     stickiness: '0.67',
     avg5: '0.49',
@@ -298,21 +298,21 @@ export const BENCHMARK_CARD_B_ROWS: ReadonlyArray<ClinicalTestRow> = [
     boldAvg5: true,
   },
   {
-    model: '3-AI ensemble (MultiLM)',
+    model: 'MultiLM (3-AI)',
     clumping: '0.60',
     stickiness: '0.51',
     avg5: '0.45',
     jain2017: '0.38',
   },
   {
-    model: 'AbLang2 (antibody AI)',
+    model: 'AbLang2',
     clumping: '0.58',
     stickiness: '0.47',
     avg5: '0.44',
     jain2017: '0.34',
   },
   {
-    model: 'Official #1 (ESM2 + TAP)',
+    model: 'ESM2 + TAP (#1)',
     clumping: '0.44',
     stickiness: '0.41',
     avg5: '0.37',
@@ -341,8 +341,8 @@ export interface TransferRow {
 
 export const BENCHMARK_CARD_C_ROWS: ReadonlyArray<TransferRow> = [
   {
-    test: 'Jain 2024 stickiness (<90% NW)',
-    mobileTest: 'Jain 2024 stickiness',
+    test: 'Jain 2024 HIC (<90% NW)',
+    mobileTest: 'Jain 2024 HIC',
     cohort: 'n = 37',
     thermoabVariant: 'Sequence',
     ai: '+0.03',
@@ -351,7 +351,7 @@ export const BENCHMARK_CARD_C_ROWS: ReadonlyArray<TransferRow> = [
     gain: '+0.58',
   },
   {
-    test: 'Jetha 2018 stickiness (<90% NW, 1 scaffold)',
+    test: 'Jetha 2018 HIC (<90% NW, 1 scaffold)',
     mobileTest: 'Jetha 2018 (1 scaffold)',
     cohort: 'n = 97',
     thermoabVariant: 'Blended 1D',
@@ -361,7 +361,7 @@ export const BENCHMARK_CARD_C_ROWS: ReadonlyArray<TransferRow> = [
     gain: '+0.49',
   },
   {
-    test: 'Jain 2017 → GDPa1 stickiness (<90% NW)',
+    test: 'Jain 2017 → GDPa1 HIC (<90% NW)',
     mobileTest: 'Jain 2017 → GDPa1 HIC',
     cohort: 'n = 105',
     thermoabVariant: 'Blended 3D',
@@ -370,8 +370,8 @@ export const BENCHMARK_CARD_C_ROWS: ReadonlyArray<TransferRow> = [
     gain: '+0.25',
   },
   {
-    test: 'GDPa1-disjoint → Jain 2017 stickiness (<90% NW)',
-    mobileTest: 'Jain 2017 stickiness',
+    test: 'GDPa1 → Jain 2017 HIC (<90% NW)',
+    mobileTest: 'Jain 2017 HIC',
     cohort: 'n = 137',
     thermoabVariant: 'Blended 3D',
     ai: '+0.30',
@@ -379,8 +379,8 @@ export const BENCHMARK_CARD_C_ROWS: ReadonlyArray<TransferRow> = [
     gain: '+0.39',
   },
   {
-    test: 'GDPa1-disjoint → Jain 2017 clumping (<90% NW)',
-    mobileTest: 'Jain 2017 clumping',
+    test: 'GDPa1 → Jain 2017 AC-SINS (<90% NW)',
+    mobileTest: 'Jain 2017 AC-SINS',
     cohort: 'n = 137',
     thermoabVariant: 'Blended 3D',
     ai: '+0.52',

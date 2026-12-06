@@ -341,11 +341,11 @@ export function AntibodyWorkbench() {
         <div className="workbench-top-row">
           <div className="section-heading-stack">
             <h2 className="section-title">
-              <span>{mode === 'check' ? 'Check an antibody' : 'Combine physics and AI'}</span>{' '}
+              <span>{mode === 'check' ? 'Scorer' : 'Physics + AI blend'}</span>{' '}
               {mode === 'check' ? (
                 <InfoTooltip
-                  ariaLabel="How to check an antibody"
-                  content="Pick one of three real antibodies or paste any heavy (VH) and light (VL) chain sequence. ThermoAb scores tip charge and oily patches right in your browser."
+                  ariaLabel="About the antibody scorer"
+                  content="Scores heavy (VH) and light (VL) chains from tip charge balance and hydrophobic patches in the browser."
                 />
               ) : (
                 <InfoTooltip
@@ -354,11 +354,6 @@ export function AntibodyWorkbench() {
                 />
               )}
             </h2>
-            <p className="section-lead">
-              {mode === 'check'
-                ? 'Pick a clinical drug below, or paste any heavy (VH) and light (VL) chain to score its lab prep risk.'
-                : 'See how ThermoAb blends 3D physics with AI scores across 5 lab tests, or upload your own CSV.'}
-            </p>
           </div>
 
           <div className="mode-switch" role="tablist" aria-label="Workbench mode">
@@ -369,7 +364,7 @@ export function AntibodyWorkbench() {
               className={`mode-tab${mode === 'check' ? ' active' : ''}`}
               onClick={() => setMode('check')}
             >
-              Check an antibody
+              Score
             </button>
             <button
               type="button"
@@ -378,7 +373,7 @@ export function AntibodyWorkbench() {
               className={`mode-tab${mode === 'ai' ? ' active' : ''}`}
               onClick={() => setMode('ai')}
             >
-              Combine with AI
+              AI blend
             </button>
           </div>
         </div>
@@ -414,9 +409,9 @@ export function AntibodyWorkbench() {
                 onClick={handleSelectCustom}
               >
                 <div className="preset-card-top">
-                  <span className="preset-card-title">+ Paste custom</span>
+                  <span className="preset-card-title">Custom</span>
                 </div>
-                <div className="preset-card-meta">Any VH + VL sequences</div>
+                <div className="preset-card-meta">VH / VL</div>
               </button>
             </div>
 
@@ -431,7 +426,7 @@ export function AntibodyWorkbench() {
               <div className="seq-col">
                 <div className="seq-col-head">
                   <label htmlFor="vh-input" className="seq-col-label mono">
-                    HEAVY CHAIN (VH)
+                    VH
                   </label>
                   <span className="seq-col-len mono">{cleanFastaSequence(vhInput).length} aa</span>
                 </div>
@@ -454,7 +449,7 @@ export function AntibodyWorkbench() {
               <div className="seq-col seq-col-vl">
                 <div className="seq-col-head">
                   <label htmlFor="vl-input" className="seq-col-label mono">
-                    LIGHT CHAIN (VL)
+                    VL
                   </label>
                   <span className="seq-col-len mono">{cleanFastaSequence(vlInput).length} aa</span>
                 </div>
@@ -489,10 +484,10 @@ export function AntibodyWorkbench() {
             {/* Plain-English 4-Column Scorecard (ZERO inline commentary lines below bars!) */}
             <div className="scorecard-plate">
               <div className="scorecard-grid">
-                {/* 1. Clumping risk */}
+                {/* 1. Clumping */}
                 <div className="scorecard-cell">
                   <div className="scorecard-label-row">
-                    <span>Clumping risk</span>
+                    <span>Clumping</span>
                     <InfoTooltip
                       ariaLabel="About Clumping risk"
                       content="Lab self-clumping risk at blood pH 7.4 (AC-SINS). Uneven tip charge is a proposed cause of antibodies pulling together in dense liquid."
@@ -501,8 +496,7 @@ export function AntibodyWorkbench() {
                   <div className="scorecard-value-row">
                     <span className={`scorecard-verdict ${analysis.clumpRisk.tone}`}>{analysis.clumpRisk.label}</span>
                     <span className={`scorecard-pct mono ${analysis.clumpRisk.tone}`}>
-                      <span className="desktop-only-inline">{ordinalSuffix(analysis.clumpPct)} percentile</span>
-                      <span className="mobile-only-inline">{ordinalSuffix(analysis.clumpPct)}</span>
+                      {ordinalSuffix(analysis.clumpPct)}
                     </span>
                   </div>
                   <div className="score-bar-track" aria-hidden="true">
@@ -525,8 +519,7 @@ export function AntibodyWorkbench() {
                   <div className="scorecard-value-row">
                     <span className={`scorecard-verdict ${analysis.stickRisk.tone}`}>{analysis.stickRisk.label}</span>
                     <span className={`scorecard-pct mono ${analysis.stickRisk.tone}`}>
-                      <span className="desktop-only-inline">{ordinalSuffix(analysis.stickPct)} percentile</span>
-                      <span className="mobile-only-inline">{ordinalSuffix(analysis.stickPct)}</span>
+                      {ordinalSuffix(analysis.stickPct)}
                     </span>
                   </div>
                   <div className="score-bar-track" aria-hidden="true">
@@ -537,11 +530,10 @@ export function AntibodyWorkbench() {
                   </div>
                 </div>
 
-                {/* 3. Off-target binding */}
+                {/* 3. Off-target */}
                 <div className="scorecard-cell">
                   <div className="scorecard-label-row">
-                    <span className="desktop-only-inline">Off-target binding</span>
-                    <span className="mobile-only-inline">Off-target</span>
+                    <span>Off-target</span>
                     <InfoTooltip
                       ariaLabel="About Off-target binding"
                       content="Unwanted sticking to cells (PR-CHO). Extra positive tip charge pulls the antibody onto negative cell membranes."
@@ -552,8 +544,7 @@ export function AntibodyWorkbench() {
                       {analysis.offTargetRisk.label}
                     </span>
                     <span className={`scorecard-pct mono ${analysis.offTargetRisk.tone}`}>
-                      <span className="desktop-only-inline">{ordinalSuffix(analysis.offTargetPct)} percentile</span>
-                      <span className="mobile-only-inline">{ordinalSuffix(analysis.offTargetPct)}</span>
+                      {ordinalSuffix(analysis.offTargetPct)}
                     </span>
                   </div>
                   <div className="score-bar-track" aria-hidden="true">
@@ -564,11 +555,10 @@ export function AntibodyWorkbench() {
                   </div>
                 </div>
 
-                {/* 4. Tip charge balance */}
+                {/* 4. Tip charge */}
                 <div className="scorecard-cell">
                   <div className="scorecard-label-row">
-                    <span className="desktop-only-inline">Tip charge balance</span>
-                    <span className="mobile-only-inline">Tip charge</span>
+                    <span>Tip charge</span>
                     <InfoTooltip
                       align="right"
                       ariaLabel="About Tip charge balance"
@@ -598,8 +588,7 @@ export function AntibodyWorkbench() {
               {/* Scorecard Footer Strip */}
               <div className="scorecard-footer">
                 <span className="scorecard-footer-left">
-                  <span className="desktop-only-inline">Clinical percentile rank</span>
-                  <span className="mobile-only-inline">Clinical rank</span>
+                  <span>GDPa1 percentile</span>
                   <InfoTooltip
                     ariaLabel="About clinical percentile rank"
                     content="Ranked against 246 drug-stage antibodies in the GDPa1 lab dataset. Higher percentile means higher lab prep risk."
@@ -612,12 +601,7 @@ export function AntibodyWorkbench() {
                   aria-controls="cdr-map"
                   onClick={() => setShowCdrMap((v) => !v)}
                 >
-                  <span className="desktop-only-inline">
-                    {showCdrMap ? 'Hide binding loops ↑' : 'Inspect all 6 binding loops →'}
-                  </span>
-                  <span className="mobile-only-inline">
-                    {showCdrMap ? 'Hide 6 loops ↑' : 'Inspect 6 loops →'}
-                  </span>
+                  {showCdrMap ? 'Hide CDRs ↑' : 'CDR loops →'}
                 </button>
               </div>
             </div>

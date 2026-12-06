@@ -52,19 +52,13 @@ const TERMINAL_COMMANDS: ReadonlyArray<TerminalCmdSpec> = [
 const RAW_CODE: Record<ConsoleTab, string> = {
   sequence: [
     'from thermoab import score_antibody_seq',
-    '',
-    'profile = score_antibody_seq(vh_seq, vl_seq)',
-    'print(profile["zs_acsins_74_seq"])  # clumping risk',
-    'print(profile["zs_hic_seq"])        # surface stickiness',
-    'print(profile["q_cdr_74"])          # tip charge balance',
+    'p = score_antibody_seq(vh_seq, vl_seq)',
+    'print(p["zs_acsins_74_seq"], p["zs_hic_seq"], p["q_cdr_74"])',
   ].join('\n'),
   structure: [
     'from thermoab import score_antibody_3d',
-    '',
-    'profile = score_antibody_3d("bococizumab_fv.pdb")',
-    'print(profile["dipole3d_fr_cdr_74"])  # axial 3D tip dipole',
-    'print(profile["zs_acsins_74_3d"])     # 3D clumping risk',
-    'print(profile["zs_hic_3d"])           # 3D surface stickiness',
+    'p = score_antibody_3d("bococizumab_fv.pdb")',
+    'print(p["dipole3d_fr_cdr_74"], p["zs_acsins_74_3d"], p["zs_hic_3d"])',
   ].join('\n'),
 };
 
@@ -178,15 +172,12 @@ export function PythonSdkSection() {
         <div className="sdk-heading-row">
           <div className="section-heading-stack">
             <h2 className="section-title">
-              <span>Use in Python</span>{' '}
+              <span>Python</span>{' '}
               <InfoTooltip
                 ariaLabel="About the ThermoAb Python package"
-                content="Score sequences with zero extra packages, or add the optional 3D package to score PDB shapes."
+                content="Core sequence scoring uses standard Python; install thermoab[3d] to score 3D PDB structures."
               />
             </h2>
-            <p className="section-lead">
-              Install the pure-Python core in seconds, or add optional 3D surface physics for PDB files.
-            </p>
           </div>
         </div>
 
@@ -200,7 +191,6 @@ export function PythonSdkSection() {
                   <span className="terminal-dot" />
                   <span className="terminal-dot" />
                 </span>
-                <span className="terminal-title mono">terminal</span>
                 <InfoTooltip
                   darkSurface
                   ariaLabel="About Python dependencies and thermoab[3d]"
@@ -229,7 +219,6 @@ export function PythonSdkSection() {
 
             <div className="terminal-body" role="tabpanel" aria-label={`${activeTerminal.label} install commands`}>
               <div className="terminal-block">
-                <div className="terminal-comment mono"># Sequence core (0 dependencies)</div>
                 <div className="terminal-row">
                   <code className="terminal-cmd mono">
                     <span className="tok-kw">$ </span>
@@ -249,7 +238,7 @@ export function PythonSdkSection() {
               </div>
 
               <div className="terminal-block terminal-block-divider">
-                <div className="terminal-comment mono"># Optional 3D atomic surface physics</div>
+                <div className="terminal-comment mono"># 3D</div>
                 <div className="terminal-row">
                   <code className="terminal-cmd mono">
                     <span className="tok-kw">$ </span>
@@ -290,8 +279,7 @@ export function PythonSdkSection() {
                   className={`console-tab${activeTab === 'structure' ? ' active' : ''}`}
                   onClick={() => setActiveTab('structure')}
                 >
-                  <span className="desktop-only-inline">3D Structure</span>
-                  <span className="mobile-only-inline">3D</span>
+                  3D
                 </button>
               </div>
               <button
@@ -311,33 +299,23 @@ export function PythonSdkSection() {
                 <code>
                   <span className="tok-kw">from</span> thermoab <span className="tok-kw">import</span>{' '}
                   score_antibody_seq
-                  {'\n\n'}
-                  profile = score_antibody_seq(vh_seq, vl_seq)
                   {'\n'}
-                  print(profile[<span className="tok-str">&quot;zs_acsins_74_seq&quot;</span>]){'  '}
-                  <span className="tok-com"># clumping risk</span>
+                  p = score_antibody_seq(vh_seq, vl_seq)
                   {'\n'}
-                  print(profile[<span className="tok-str">&quot;zs_hic_seq&quot;</span>]){'        '}
-                  <span className="tok-com"># surface stickiness</span>
-                  {'\n'}
-                  print(profile[<span className="tok-str">&quot;q_cdr_74&quot;</span>]){'          '}
-                  <span className="tok-com"># tip charge balance</span>
+                  print(p[<span className="tok-str">&quot;zs_acsins_74_seq&quot;</span>], p[
+                  <span className="tok-str">&quot;zs_hic_seq&quot;</span>], p[
+                  <span className="tok-str">&quot;q_cdr_74&quot;</span>])
                 </code>
               ) : (
                 <code>
                   <span className="tok-kw">from</span> thermoab <span className="tok-kw">import</span>{' '}
                   score_antibody_3d
-                  {'\n\n'}
-                  profile = score_antibody_3d(<span className="tok-str">&quot;bococizumab_fv.pdb&quot;</span>)
                   {'\n'}
-                  print(profile[<span className="tok-str">&quot;dipole3d_fr_cdr_74&quot;</span>]){'  '}
-                  <span className="tok-com"># axial 3D tip dipole</span>
+                  p = score_antibody_3d(<span className="tok-str">&quot;bococizumab_fv.pdb&quot;</span>)
                   {'\n'}
-                  print(profile[<span className="tok-str">&quot;zs_acsins_74_3d&quot;</span>]){'     '}
-                  <span className="tok-com"># 3D clumping risk</span>
-                  {'\n'}
-                  print(profile[<span className="tok-str">&quot;zs_hic_3d&quot;</span>]){'           '}
-                  <span className="tok-com"># 3D surface stickiness</span>
+                  print(p[<span className="tok-str">&quot;dipole3d_fr_cdr_74&quot;</span>], p[
+                  <span className="tok-str">&quot;zs_acsins_74_3d&quot;</span>], p[
+                  <span className="tok-str">&quot;zs_hic_3d&quot;</span>])
                 </code>
               )}
             </pre>

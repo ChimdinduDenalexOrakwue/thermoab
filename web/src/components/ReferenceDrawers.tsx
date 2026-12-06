@@ -20,7 +20,7 @@ export function ReferenceDrawersAndFooter() {
               >
                 <span className="drawer-title-wrap">
                   <BookIcon />
-                  <span className="drawer-title">Words you&apos;ll see</span>
+                  <span className="drawer-title">Glossary</span>
                 </span>
                 <span className="drawer-icon" aria-hidden="true">
                   {glossaryOpen ? '−' : '+'}
@@ -50,7 +50,7 @@ export function ReferenceDrawersAndFooter() {
               >
                 <span className="drawer-title-wrap">
                   <DocIcon color="#646E7D" />
-                  <span className="drawer-title">Technical details</span>
+                  <span className="drawer-title">Methods</span>
                 </span>
                 <span className="drawer-icon" aria-hidden="true">
                   {techOpen ? '−' : '+'}
@@ -84,7 +84,7 @@ export function ReferenceDrawersAndFooter() {
               className="footer-icon-link"
             >
               <DocIcon color="currentColor" />
-              <span>Paper (Zenodo)</span>
+              <span>Paper</span>
             </a>
             <span className="footer-vrule" aria-hidden="true" />
             <a

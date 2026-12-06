@@ -33,7 +33,7 @@ export function App() {
                 className={`nav-link${activeNav === 'try-it' ? ' active' : ''}`}
                 onClick={() => setActiveNav('try-it')}
               >
-                Try it
+                Scorer
               </a>
               <a
                 href="#benchmarks"
@@ -74,7 +74,7 @@ export function App() {
 
           <div className="mobile-header-links">
             <a href="#try-it" className="mobile-nav-link" onClick={() => setActiveNav('try-it')}>
-              Try it
+              Scorer
             </a>
             <a
               href="https://doi.org/10.5281/zenodo.24727880"
@@ -103,21 +103,14 @@ export function App() {
           <div className="container">
             <div className="hero-grid">
               <div className="hero-copy-col">
-                <p className="hero-eyebrow mono">OPEN-SOURCE ANTIBODY PHYSICS ENGINE</p>
-                <h1 className="hero-title">See which antibodies stay smooth — and which clump</h1>
+                <h1 className="hero-title">Predict antibody clumping and stickiness</h1>
                 <p className="hero-subtitle">
-                  <span className="desktop-only-inline">
-                    Antibody drugs must stay spread out in dense liquid doses. Uneven tip charge and oily surface
-                    patches are linked to clumping and sticky lab prep. ThermoAb scores both from sequence and 3D shape.
-                  </span>
-                  <span className="mobile-only-inline">
-                    Checks tip charge balance and oily patches linked to clumping and sticky lab prep.
-                  </span>
+                  Tip charge and hydrophobic patch physics from sequence and 3D structure.
                 </p>
 
                 <div className="hero-actions desktop-only-flex">
                   <a href="#try-it" className="primary-btn" onClick={() => setActiveNav('try-it')}>
-                    Check an antibody ↓
+                    Score ↓
                   </a>
                   <a
                     href="https://doi.org/10.5281/zenodo.24727880"
@@ -125,7 +118,7 @@ export function App() {
                     rel="noreferrer"
                     className="paper-link"
                   >
-                    Read the paper ↗
+                    Paper ↗
                   </a>
                 </div>
               </div>
@@ -143,8 +136,8 @@ export function App() {
                 <div className="hero-why-row">
                   <InfoTooltip
                     align="right"
-                    ariaLabel="Why does lab prep risk matter?"
-                    triggerText="Why does this matter?"
+                    ariaLabel="About lab assay scope"
+                    triggerText="Scope"
                     content="High-dose antibody drugs must stay spread out in liquid instead of clumping. Sticky or self-clumping antibodies are harder to filter and store in the lab. These scores track lab prep risk (AC-SINS and HIC), not clinical trial outcomes."
                   />
                 </div>
@@ -154,7 +147,7 @@ export function App() {
                   className="primary-btn mobile-hero-cta mobile-only-block"
                   onClick={() => setActiveNav('try-it')}
                 >
-                  Check an antibody ↓
+                  Score ↓
                 </a>
               </div>
             </div>
