@@ -105,6 +105,7 @@ export function InfoTooltip({
       }
     };
 
+    window.dispatchEvent(new CustomEvent('thermoab-tooltip-open', { detail: tipId }));
     positionPopover();
     window.addEventListener('resize', positionPopover);
     window.addEventListener('scroll', positionPopover, true);
@@ -112,10 +113,17 @@ export function InfoTooltip({
       window.removeEventListener('resize', positionPopover);
       window.removeEventListener('scroll', positionPopover, true);
     };
-  }, [open, align, content, title]);
+  }, [open, align, content, title, tipId]);
 
   useEffect(() => {
     if (!open) return;
+    const handleOther = (e: Event) => {
+      if ((e as CustomEvent<string>).detail !== tipId) {
+        setPinned(false);
+        setHovered(false);
+        setFocused(false);
+      }
+    };
     const handleOutside = (e: MouseEvent | TouchEvent) => {
       const target = e.target as Node | null;
       const insideWrap = wrapRef.current?.contains(target) ?? false;
@@ -133,15 +141,17 @@ export function InfoTooltip({
         setFocused(false);
       }
     };
+    window.addEventListener('thermoab-tooltip-open', handleOther);
     document.addEventListener('mousedown', handleOutside);
     document.addEventListener('click', handleOutside);
     document.addEventListener('keydown', handleKey);
     return () => {
+      window.removeEventListener('thermoab-tooltip-open', handleOther);
       document.removeEventListener('mousedown', handleOutside);
       document.removeEventListener('click', handleOutside);
       document.removeEventListener('keydown', handleKey);
     };
-  }, [open]);
+  }, [open, tipId]);
 
   const triggerClass = [
     'info-trigger',

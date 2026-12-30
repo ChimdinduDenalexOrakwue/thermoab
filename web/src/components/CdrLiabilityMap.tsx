@@ -35,11 +35,11 @@ function classifyLoopTag(loopId: LoopInfo['id'], seq: string, q: number): { tag:
   const aromCount = Array.from(seq).filter((c) => c === 'W' || c === 'Y' || c === 'F').length;
   const hasWr = seq.includes('WR') || seq.includes('RW') || seq.includes('YR') || seq.includes('RY');
   if (q >= 2.4) return { tag: `positive hotspot · ${formatChargeShort(q)}`, tone: 'hot' };
-  if (loopId === 'L2' && seq.includes('YRY')) return { tag: `aromatic+charged · ${formatChargeShort(q)}`, tone: 'hot' };
-  if (aromCount >= 3 && Math.abs(q) < 0.6) return { tag: `aromatic · ${formatChargeShort(q)}`, tone: 'hot' };
-  if (hasWr && q >= 0.8) return { tag: `aromatic+charged · ${formatChargeShort(q)}`, tone: 'hot' };
-  if (q >= 0.8) return { tag: `mild · ${formatChargeShort(q)}`, tone: 'muted' };
-  if (q <= -1.2) return { tag: `anionic · ${formatChargeShort(q)}`, tone: 'muted' };
+  if (loopId === 'L2' && seq.includes('YRY')) return { tag: `oily + positive · ${formatChargeShort(q)}`, tone: 'hot' };
+  if (aromCount >= 3 && Math.abs(q) < 0.6) return { tag: `oily rings · ${formatChargeShort(q)}`, tone: 'hot' };
+  if (hasWr && q >= 0.8) return { tag: `oily + positive · ${formatChargeShort(q)}`, tone: 'hot' };
+  if (q >= 0.8) return { tag: `mild charge · ${formatChargeShort(q)}`, tone: 'muted' };
+  if (q <= -1.2) return { tag: `negative · ${formatChargeShort(q)}`, tone: 'muted' };
   return { tag: `balanced · ${formatChargeShort(q)}`, tone: 'muted' };
 }
 
@@ -88,42 +88,42 @@ function describeResidueRole(aa: string, nextAa?: string): { role: string; toolt
   if ((aa === 'W' && nextAa === 'R') || (aa === 'R' && nextAa === 'W')) {
     return {
       role: 'Clumping anchor',
-      tooltip: 'Tryptophan next to arginine makes an oily, positively charged hotspot on the antibody tip.',
+      tooltip: 'Tryptophan right next to arginine creates an oily, positively charged spot on the antibody tip. Pairs like this often act as anchors that pull nearby antibodies together.',
     };
   }
   if (aa === 'W' || aa === 'Y' || aa === 'F') {
     return {
       role: 'Oily ring hotspot',
-      tooltip: 'Exposed bulky rings (W, Y, F) raise surface stickiness (HIC) and help nearby tips latch together.',
+      tooltip: 'Tryptophan, tyrosine, and phenylalanine have bulky, oily rings. When exposed on a binding loop, they make the antibody cling to oily lab filters and neighboring molecules.',
     };
   }
   if (aa === 'R') {
     return {
       role: 'Sticky positive site',
-      tooltip: 'Arginine adds +1 positive charge at pH 7.4 and is very sticky (λ = 0.73), raising clumping and off-target risk.',
+      tooltip: 'Arginine carries a +1 positive charge at blood pH and is unusually sticky compared with other charged letters. Extra arginines on the tip raise both clumping and off-target sticking.',
     };
   }
   if (aa === 'K') {
     return {
       role: 'Positive charge',
-      tooltip: 'Lysine adds +1 positive charge at pH 7.4, but is much less sticky than arginine (λ = 0.18).',
+      tooltip: 'Lysine adds a +1 positive charge at blood pH, but it is much less sticky than arginine. It still adds to overall tip charge if many cluster together.',
     };
   }
   if (aa === 'D' || aa === 'E') {
     return {
       role: 'Balancing negative site',
-      tooltip: 'Negative charge (−1 at pH 7.4) helps cancel excess positive tip charge and lowers clumping.',
+      tooltip: 'Aspartate and glutamate carry a −1 negative charge at blood pH. They help cancel out excess positive spots on the tip and keep antibodies gently pushing apart.',
     };
   }
   if (aa === 'I' || aa === 'L' || aa === 'M' || aa === 'V') {
     return {
       role: 'Oily side chain',
-      tooltip: 'Exposed water-fearing side chains raise local stickiness in lab filter tests (HIC).',
+      tooltip: 'These water-avoiding side chains act like tiny drops of oil on the surface. When left exposed on binding loops, they raise filter stickiness during lab prep.',
     };
   }
   return {
     role: 'Neutral loop site',
-    tooltip: 'Mild polar or backbone amino acid with zero net charge at blood pH 7.4.',
+    tooltip: 'A mild, uncharged amino acid at blood pH 7.4. On its own, it adds little clumping or stickiness risk.',
   };
 }
 
@@ -267,7 +267,7 @@ export function CdrLiabilityMap({
           <span>Hotspots on the 6 binding loops</span>{' '}
           <InfoTooltip
             ariaLabel="About the binding loop map"
-            content="Each tile is one amino acid in the six target-binding loops (CDRs). Darker red means more oily and sticky. Bottom ticks mark plus (+) and minus (−) charge at pH 7.4."
+            content="Each tile is one amino acid along the antibody's six target-binding loops. Deeper red marks oilier, stickier letters, and the ticks underneath show positive (+) or negative (−) charge at blood pH."
           />
         </h3>
         <span className="cdr-map-meta mono">
@@ -281,11 +281,11 @@ export function CdrLiabilityMap({
           <span className="cdr-key-title mono">KEY</span>
           <span className="cdr-key-item">
             <span className="cdr-key-swatch high" aria-hidden="true" />
-            <span>High sticky (W, Y, F)</span>
+            <span>Very oily (W, Y, F)</span>
           </span>
           <span className="cdr-key-item">
             <span className="cdr-key-swatch mild" aria-hidden="true" />
-            <span>Mild sticky (I, L, R)</span>
+            <span>Mildly oily (I, L, R)</span>
           </span>
           <span className="cdr-key-item">
             <span className="cdr-key-bar" aria-hidden="true" />

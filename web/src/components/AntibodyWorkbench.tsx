@@ -83,7 +83,7 @@ function PhysicsGateSpectrum({
   const rows = [
     {
       name: 'Stickiness',
-      assay: 'HIC',
+      assay: 'Oily filter',
       phys: autoBalance ? 77 : 50,
       ai: autoBalance ? 23 : 50,
       rho: autoBalance ? 'ρ = 0.68' : 'ρ = 0.66',
@@ -93,7 +93,7 @@ function PhysicsGateSpectrum({
     },
     {
       name: 'Clumping',
-      assay: 'AC-SINS',
+      assay: 'pH 7.4',
       phys: autoBalance ? 67 : 50,
       ai: autoBalance ? 33 : 50,
       rho: autoBalance ? 'ρ = 0.65' : 'ρ = 0.66',
@@ -103,7 +103,7 @@ function PhysicsGateSpectrum({
     },
     {
       name: 'Off-target',
-      assay: 'PR-CHO',
+      assay: 'Cell stick',
       phys: autoBalance ? 39 : 50,
       ai: autoBalance ? 61 : 50,
       rho: autoBalance ? 'ρ = 0.58' : 'ρ = 0.58',
@@ -113,7 +113,7 @@ function PhysicsGateSpectrum({
     },
     {
       name: 'Cell yield',
-      assay: 'Titer',
+      assay: 'Lab cells',
       phys: autoBalance ? 27 : 50,
       ai: autoBalance ? 73 : 50,
       rho: autoBalance ? 'ρ = 0.35' : 'ρ = 0.34',
@@ -155,17 +155,17 @@ function PhysicsGateSpectrum({
         </div>
       ))}
 
-      {/* Row 5: Heat stability (Tm2) — Fv-only vs Full-IgG Isotype */}
+      {/* Row 5: Heat stability — Tip-only vs Full-IgG backbone */}
       <div className="gate-row gate-row-tm2">
         <div className="gate-row-label">
           <span className="gate-assay-name">Heat stability</span>
-          <span className="gate-assay-code mono">Tm2</span>
+          <span className="gate-assay-code mono">Melt °C</span>
         </div>
         <div className="gate-tm2-stack">
           <div className="gate-tm2-line">
             <div className="gate-bar-track gate-bar-slim">
               <div className="gate-seg phys" style={{ width: `${tmFvPhys}%` }}>
-                <span>{`${tmFvPhys}% Fv`}</span>
+                <span>{`${tmFvPhys}% tip`}</span>
               </div>
               <div className="gate-seg ai" style={{ width: `${tmFvAi}%` }}>
                 <span>{`${tmFvAi}% AI`}</span>
@@ -177,11 +177,11 @@ function PhysicsGateSpectrum({
           <div className={`gate-tm2-line${includeIsotype ? '' : ' is-dimmed'}`}>
             <div className="gate-bar-track gate-bar-slim">
               <div className="gate-seg phys" style={{ width: `${tmIsoFv}%` }}>
-                {!autoBalance && <span>25% Fv</span>}
+                {!autoBalance && <span>25% tip</span>}
               </div>
               <div className="gate-seg iso" style={{ width: `${tmIsoConst}%` }}>
                 <span className="desktop-only-inline">
-                  {autoBalance ? '68% Isotype (IgG1/2/4)' : '25% Isotype'}
+                  {autoBalance ? '68% IgG backbone' : '25% IgG type'}
                 </span>
                 <span className="mobile-only-inline">{autoBalance ? '68% IgG type' : '25% IgG'}</span>
               </div>
@@ -254,7 +254,7 @@ export function AntibodyWorkbench() {
     const cleanVh = cleanFastaSequence(vhInput);
     const cleanVl = cleanFastaSequence(vlInput);
     if (cleanVh.length < 70 || cleanVl.length < 65) {
-      setInputError('Paste a heavy chain (at least 70 letters) and a light chain (at least 65 letters).');
+      setInputError('Please paste a heavy chain (at least 70 letters) and a light chain (at least 65 letters).');
       return;
     }
     setInputError(null);
@@ -295,7 +295,7 @@ export function AntibodyWorkbench() {
       qCdr >= 3.5 ? 'high' : qCdr <= -1.5 ? 'low' : 'moderate';
 
     const lightKind = vlR.isLambda ? 'λ' : 'κ';
-    const isotypeLabel = activePreset ? activePreset.isotypeShort : `Fv · ${lightKind}`;
+    const isotypeLabel = activePreset ? activePreset.isotypeShort : `Tip · ${lightKind}`;
 
     return {
       vhR,
@@ -314,7 +314,7 @@ export function AntibodyWorkbench() {
       chargeBarWidthPct,
       chargeTone,
       isotypeLabel,
-      antibodyName: activePreset ? activePreset.name : 'Custom Fv',
+      antibodyName: activePreset ? activePreset.name : 'Custom antibody',
     };
   }, [scoredVh, scoredVl, activePreset]);
 
@@ -345,12 +345,12 @@ export function AntibodyWorkbench() {
               {mode === 'check' ? (
                 <InfoTooltip
                   ariaLabel="About the antibody scorer"
-                  content="Scores heavy (VH) and light (VL) chains from tip charge balance and hydrophobic patches in the browser."
+                  content="Paste an antibody's heavy and light chains to check its tip charge and oily surface patches. Everything runs locally in your browser."
                 />
               ) : (
                 <InfoTooltip
                   ariaLabel="How physics-guided blending works"
-                  content="ThermoAb shifts the mix for each test. Surface tests like clumping and stickiness lean on 3D physics. Cell yield and heat stability lean on AI and antibody type."
+                  content="Different lab tests depend on different traits. Surface tests like clumping and stickiness lean on 3D physics, while cell yield and heat stability lean on AI and antibody backbone type."
                 />
               )}
             </h2>
@@ -411,7 +411,7 @@ export function AntibodyWorkbench() {
                 <div className="preset-card-top">
                   <span className="preset-card-title">Custom</span>
                 </div>
-                <div className="preset-card-meta">VH / VL</div>
+                <div className="preset-card-meta">Paste chains</div>
               </button>
             </div>
 
@@ -426,7 +426,7 @@ export function AntibodyWorkbench() {
               <div className="seq-col">
                 <div className="seq-col-head">
                   <label htmlFor="vh-input" className="seq-col-label mono">
-                    VH
+                    Heavy (VH)
                   </label>
                   <span className="seq-col-len mono">{cleanFastaSequence(vhInput).length} aa</span>
                 </div>
@@ -449,7 +449,7 @@ export function AntibodyWorkbench() {
               <div className="seq-col seq-col-vl">
                 <div className="seq-col-head">
                   <label htmlFor="vl-input" className="seq-col-label mono">
-                    VL
+                    Light (VL)
                   </label>
                   <span className="seq-col-len mono">{cleanFastaSequence(vlInput).length} aa</span>
                 </div>
@@ -490,7 +490,7 @@ export function AntibodyWorkbench() {
                     <span>Clumping</span>
                     <InfoTooltip
                       ariaLabel="About Clumping risk"
-                      content="Lab self-clumping risk at blood pH 7.4 (AC-SINS). Uneven tip charge is a proposed cause of antibodies pulling together in dense liquid."
+                      content="Checks how likely this antibody is to clump in thick liquid at blood pH 7.4. Too much positive charge at the tip pulls nearby antibodies together."
                     />
                   </div>
                   <div className="scorecard-value-row">
@@ -513,7 +513,7 @@ export function AntibodyWorkbench() {
                     <span>Stickiness</span>
                     <InfoTooltip
                       ariaLabel="About Stickiness"
-                      content="Surface oiliness in a lab filter test (HIC). Exposed greasy patches on loops H1, L2, and L3 make antibodies cling to columns."
+                      content="Estimates how strongly this antibody clings to oily lab filters. Exposed greasy spots on its binding loops make it sticky during manufacturing."
                     />
                   </div>
                   <div className="scorecard-value-row">
@@ -536,7 +536,7 @@ export function AntibodyWorkbench() {
                     <span>Off-target</span>
                     <InfoTooltip
                       ariaLabel="About Off-target binding"
-                      content="Unwanted sticking to cells (PR-CHO). Extra positive tip charge pulls the antibody onto negative cell membranes."
+                      content="Estimates whether this antibody may stick to the wrong cells. Extra positive charge at the binding tip attracts negatively charged cell surfaces."
                     />
                   </div>
                   <div className="scorecard-value-row">
@@ -562,7 +562,7 @@ export function AntibodyWorkbench() {
                     <InfoTooltip
                       align="right"
                       ariaLabel="About Tip charge balance"
-                      content="Net charge on the six binding loops at pH 7.4, plus pI (the pH where the tip has zero net charge). Strong positive tips raise clumping risk."
+                      content="Shows the net electric charge on the six binding loops at blood pH 7.4, plus the neutral pH point (pI). Strongly positive tips raise clumping risk."
                     />
                   </div>
                   <div className="scorecard-value-row">
@@ -588,10 +588,10 @@ export function AntibodyWorkbench() {
               {/* Scorecard Footer Strip */}
               <div className="scorecard-footer">
                 <span className="scorecard-footer-left">
-                  <span>GDPa1 percentile</span>
+                  <span>246-drug rank</span>
                   <InfoTooltip
                     ariaLabel="About clinical percentile rank"
-                    content="Ranked against 246 drug-stage antibodies in the GDPa1 lab dataset. Higher percentile means higher lab prep risk."
+                    content="Compares this antibody against 246 drug-stage antibodies measured in the lab. A higher percentile means higher risk of clumping or stickiness during lab prep."
                   />
                 </span>
                 <button
@@ -601,7 +601,7 @@ export function AntibodyWorkbench() {
                   aria-controls="cdr-map"
                   onClick={() => setShowCdrMap((v) => !v)}
                 >
-                  {showCdrMap ? 'Hide CDRs ↑' : 'CDR loops →'}
+                  {showCdrMap ? 'Hide loops ↑' : 'Binding loops →'}
                 </button>
               </div>
             </div>
@@ -626,7 +626,7 @@ export function AntibodyWorkbench() {
               {/* Left Card (388px): Paste or upload AI scores */}
               <div className="plate fusion-left-card">
                 <div className="fusion-card-top">
-                  <h3 className="plate-title">1. Paste or upload AI scores</h3>
+                  <h3 className="plate-title">Paste or upload AI scores</h3>
                   <span className="plate-meta mono">CSV</span>
                 </div>
 
@@ -681,7 +681,7 @@ export function AntibodyWorkbench() {
                     </label>
                     <InfoTooltip
                       ariaLabel="About auto-balancing physics vs AI"
-                      content="Uses smooth learned blend weights, not a hard pass/fail cutoff. On tips alone (Fv-only), learned and 50/50 mixes tie (mean ρ = 0.4561 vs. 0.4562). On Full-IgG heat stability (Tm2), learned weights lift ρ from 0.1724 to 0.3112."
+                      content="Adjusts the mix of physics and AI for each lab test instead of using a flat 50/50 split. Surface tests lean more on 3D charge and oily patches, while whole-molecule stability leans more on the antibody backbone."
                     />
                   </div>
 
@@ -692,24 +692,24 @@ export function AntibodyWorkbench() {
                         checked={includeIsotype}
                         onChange={(e) => setIncludeIsotype(e.target.checked)}
                       />
-                      <span>Include IgG1 / IgG2 / IgG4 type</span>
+                      <span>Include IgG1 / IgG2 / IgG4 backbone</span>
                     </label>
                     <InfoTooltip
                       ariaLabel="About IgG constant-region physics"
-                      content="Adds constant-region (CH3) physics for Full-IgG antibodies. This lifts heat stability (Tm2) rank correlation ρ from 0.02 to 0.31."
+                      content="Includes the antibody's lower stem type (IgG1, IgG2, or IgG4), which strongly shapes how well the whole molecule handles heat."
                     />
                   </div>
                 </div>
               </div>
 
-              {/* Right Card: 2. Blend weights across 5 lab tests */}
+              {/* Right Card: Blend weights across 5 lab tests */}
               <div className="plate fusion-right-card">
                 <div className="fusion-card-top">
                   <h3 className="plate-title">
-                    <span>2. Blend weights across 5 lab tests</span>{' '}
+                    <span>Blend weights across 5 lab tests</span>{' '}
                     <InfoTooltip
                       ariaLabel="About the 5-test blending weights"
-                      content="Learned 5-fold cluster-CV blend weights on GDPa1. Surface tests lean on 3D physics, cell yield leans on AI, and heat stability (Tm2) leans on IgG type."
+                      content="Shows how much weight goes to 3D physics, antibody AI, and backbone type across five lab tests. Surface tests lean on 3D physics, cell yield leans on AI, and heat stability depends mostly on the IgG backbone."
                     />
                   </h3>
 
@@ -724,7 +724,7 @@ export function AntibodyWorkbench() {
                     </span>
                     <span className="gate-legend-item">
                       <span className="gate-swatch iso" />
-                      Isotype
+                      IgG backbone
                     </span>
                   </div>
                 </div>
@@ -747,7 +747,7 @@ export function AntibodyWorkbench() {
                     <thead>
                       <tr>
                         <th>Antibody</th>
-                        <th>Isotype</th>
+                        <th>Backbone</th>
                         <th className="num">AbLang2</th>
                         <th className="num">ESM-2</th>
                         <th className="num">Blended clumping</th>
@@ -758,7 +758,7 @@ export function AntibodyWorkbench() {
                       {parsedCsvRows.map((row) => (
                         <tr key={row.antibody}>
                           <td className="model-cell">{row.antibody}</td>
-                          <td className="mono muted-num">{includeIsotype ? row.isotype : 'Fv-only'}</td>
+                          <td className="mono muted-num">{includeIsotype ? row.isotype : 'Tip only'}</td>
                           <td className="num mono">{row.ablang2.toFixed(2)}</td>
                           <td className="num mono">{row.esm2.toFixed(2)}</td>
                           <td className="num mono gain-pine">{row.blendedClumping.toFixed(2)}</td>

@@ -14,41 +14,36 @@ export function BenchmarksSection() {
             <h2 className="section-title">
               <span>Benchmarks</span>{' '}
               <InfoTooltip
-                ariaLabel="About benchmark datasets"
-                content="Tested on 246 drugs in GDPa1 and 137 uniform-IgG1 drugs in Jain 2017 (135 shared sequences, 133 matched 3D models from GDPa1). Cross-lab tests use strict <90% match splits. Jetha 2018 tests 97 variants of one parent scaffold."
+                ariaLabel="About benchmark datasets and Spearman correlation"
+                title="How we score accuracy"
+                content="Accuracy is measured with rank correlation (ρ) from −1 to +1, where higher means better at sorting sticky antibodies from smooth ones. We tested 246 drug-stage antibodies from one major public study and 137 antibodies from a second lab. All numbers track lab prep behavior, not clinical trial results."
               />
             </h2>
-            <p className="section-lead">
-              246 antibodies · Lab assays only
-            </p>
           </div>
 
           <div className="section-right-tip desktop-only-inline-flex">
-            <span>Spearman ρ</span>
+            <span>246 antibodies · rank score ρ</span>
             <InfoTooltip
               align="right"
               ariaLabel="About Spearman rank correlation"
-              content="Spearman rank correlation ρ runs from −1 to +1. Higher means better ranking of sticky vs. smooth antibodies."
+              content="Rank correlation (ρ) runs from −1 to +1. Higher values mean the model puts clumpy and smooth antibodies in the right order."
             />
           </div>
         </div>
 
-        {/* Top 2-column grid: Card A (Zero-shot clumping) + Card B (5-assay CV) */}
+        {/* Top 2-column grid: Card A (Clumping with zero training) + Card B (5 lab tests) */}
         <div className="bench-grid">
-          {/* Card A: Zero-shot clumping */}
           <div className="plate bench-card">
             <div className="bench-card-header">
               <h3 className="bench-card-title">
-                <span>Zero-shot clumping</span>
+                <span>Clumping with zero training</span>
                 <InfoTooltip
                   ariaLabel="About zero-shot self-clumping benchmark"
-                  content="With 0 training labels, ThermoAb-ZS (3D) scores +0.5518 (95% CI +0.458 to +0.636). It beats all 13 official GDPa1 baselines reporting AC-SINS (best AI AbLang2 +0.5344; commercial MOE 3D +0.4656). The raw 3D tip dipole alone (+0.5095) beats 12 of 13 and trails AbLang2."
+                  title="No training labels"
+                  content="Without training on lab labels, 3D tip physics alone ranks clumping risk by measuring uneven surface charge and exposed oily patches on the antibody tip."
                 />
               </h3>
-              <span className="plate-meta mono">
-                <span className="desktop-only-inline">AC-SINS · n = 242</span>
-                <span className="mobile-only-inline">AC-SINS</span>
-              </span>
+              <span className="plate-meta mono">242 drugs · ρ</span>
             </div>
 
             <div className="bench-bar-list">
@@ -81,25 +76,19 @@ export function BenchmarksSection() {
                 );
               })}
             </div>
-
-            <div className="bench-card-foot mono">
-              0 labels · 3D +0.5518 · dipole +0.5095
-            </div>
           </div>
 
-          {/* Card B: All 5 clinical tests */}
           <div className="plate bench-card bench-card-b">
             <div className="bench-card-header">
               <h3 className="bench-card-title">
-                <span>5-assay CV</span>
+                <span>5 lab tests</span>
                 <InfoTooltip
                   ariaLabel="About 5-fold cross-validation benchmark"
-                  content="Uses 5-fold cluster CV on GDPa1 Full-IgG (tip + IgG type, matching ESM2+TAP). Fv-only scores 0.4561 mean and 0.6765 HIC. Jain 2017 is a 9-test mean on uniform IgG1."
+                  title="Held-out testing across 5 lab tests"
+                  content="We split unrelated antibodies into five separate groups so close relatives never appear in both training and testing. Adding the lower stem type reaches 0.49 across five tests, while tips alone reach 0.46. The last column averages nine tests from a second lab."
                 />
               </h3>
-              <span className="plate-meta mono">
-                GDPa1 · Jain 2017
-              </span>
+              <span className="plate-meta mono">Held-out · ρ</span>
             </div>
 
             <div className="bench-table-scroll bench-card-body">
@@ -109,8 +98,8 @@ export function BenchmarksSection() {
                     <th>Model</th>
                     <th className="num hide-mobile-col">Clump</th>
                     <th className="num hide-mobile-col">Sticky</th>
-                    <th className="num">Full-IgG</th>
-                    <th className="num">Jain 2017</th>
+                    <th className="num">5-test avg</th>
+                    <th className="num">2nd lab</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -134,42 +123,40 @@ export function BenchmarksSection() {
                 </tbody>
               </table>
             </div>
-
-            <div className="bench-card-foot mono">
-              5-fold CV · Full-IgG 0.4938 (Fv 0.4561)
-            </div>
           </div>
         </div>
 
-        {/* Full-Width Card C: Cross-lab transfer (<90% NW) */}
+        {/* Full-Width Card C: Testing across different labs */}
         <div className="plate bench-card-c">
           <div className="bench-card-header">
             <h3 className="bench-card-title">
-              <span>Cross-lab transfer (&lt;90% NW)</span>
+              <span>Testing across different labs</span>
               <InfoTooltip
                 ariaLabel="About cross-lab unseen antibody transfer"
-                content="Models train in one lab and test in another below 90% global NW match. AbLang2 drops to +0.02–0.03 on stickiness. ThermoAb holds +0.51–0.69 across four HIC stickiness transfers and +0.6203 on 3D Jain 2017 clumping. Sequence-only Jain 2024 clumping (n = 37) is +0.2302 best. Jetha 2018 tests 97 variants of one scaffold."
+                title="Unrelated antibodies across labs"
+                content="Each model trains in one lab and tests in another after removing similar sequences. Sequence-trained AI struggles when moving to an unfamiliar lab assay, whereas physical surface traits stay consistent across labs."
               />
             </h3>
+            <span className="plate-meta mono">&lt;90% similar</span>
           </div>
 
           <div className="bench-table-scroll">
             <table className="compact-table transfer-table">
               <thead>
                 <tr>
-                  <th>Test</th>
-                  <th className="num hide-mobile-col">n</th>
-                  <th className="num hide-mobile-col">Variant</th>
-                  <th className="num">AbLang2</th>
+                  <th>Lab test</th>
+                  <th className="num hide-mobile-col">Count</th>
+                  <th className="num hide-mobile-col">Mode</th>
+                  <th className="num">AbLang2 AI</th>
                   <th className="num">ThermoAb</th>
-                  <th className="num hide-mobile-col">Δ</th>
+                  <th className="num hide-mobile-col">Gain</th>
                 </tr>
               </thead>
               <tbody>
                 {BENCHMARK_CARD_C_ROWS.map((row) => (
                   <tr key={row.test}>
                     <td className="model-cell">
-                      <span className="desktop-only-inline">{row.test}</span>
+                      <span className="desktop-only-inline">{row.mobileTest}</span>
                       <span className="mobile-only-inline">{row.mobileTest}</span>
                     </td>
                     <td className="num mono muted-num hide-mobile-col">{row.cohort}</td>
@@ -182,9 +169,58 @@ export function BenchmarksSection() {
               </tbody>
             </table>
           </div>
+        </div>
 
-          <div className="bench-card-foot mono">
-            &lt;90% NW: +0.51–0.69 HIC · +0.6203 3D Jain 2017 AC-SINS · +0.2302 seq Jain 2024 (n = 37)
+        {/* Full-Width Card D: Uncertainty-weighted physics & AI blending on unfamiliar sequences */}
+        <div className="plate bench-card-c" style={{ marginTop: '14px' }}>
+          <div className="bench-card-header">
+            <h3 className="bench-card-title">
+              <span>Uncertainty-weighted physics blending</span>
+              <InfoTooltip
+                ariaLabel="About inverse-variance Bayesian blending of physics and machine learning"
+                title="Shifting Weight Automatically on Unfamiliar Antibodies"
+                content="Fixed blends use the same mix of physics and machine learning for every antibody, even when a new sequence looks unfamiliar. Weighting each prediction by inverse variance (w ∝ σ⁻²) leans toward the more certain predictor per molecule—cutting held-out low-homology error by 7.29% on hydrophobic stickiness (HIC, 0.221 → 0.205 RMSE, and 13.1% below pure AI) and 4.01% on self-clumping (AC-SINS), as part of a +15.72% average reduction across five cross-domain holdout benchmarks."
+              />
+            </h3>
+            <span className="plate-meta mono">w ∝ σ⁻² · low-homology</span>
+          </div>
+
+          <div className="bench-bar-list">
+            <div className="bench-bar-row">
+              <div className="bench-bar-label-wrap">
+                <span className="bench-bar-name bold">
+                  <span className="desktop-only-inline">Hydrophobic stickiness (HIC) error cut</span>
+                  <span className="mobile-only-inline">HIC error cut</span>
+                </span>
+                <span className="bench-bar-val mono mobile-inline-val" style={{ color: '#16735B' }}>
+                  −7.29%
+                </span>
+              </div>
+              <div className="bench-bar-track" aria-hidden="true">
+                <div className="bench-bar-fill" style={{ width: '73%', backgroundColor: '#16735B' }} />
+              </div>
+              <div className="bench-bar-val mono desktop-only-val" style={{ color: '#16735B' }}>
+                −7.29%
+              </div>
+            </div>
+
+            <div className="bench-bar-row">
+              <div className="bench-bar-label-wrap">
+                <span className="bench-bar-name bold">
+                  <span className="desktop-only-inline">Self-clumping (AC-SINS) error cut</span>
+                  <span className="mobile-only-inline">AC-SINS error cut</span>
+                </span>
+                <span className="bench-bar-val mono mobile-inline-val" style={{ color: '#2457C5' }}>
+                  −4.01%
+                </span>
+              </div>
+              <div className="bench-bar-track" aria-hidden="true">
+                <div className="bench-bar-fill" style={{ width: '40%', backgroundColor: '#2457C5' }} />
+              </div>
+              <div className="bench-bar-val mono desktop-only-val" style={{ color: '#2457C5' }}>
+                −4.01%
+              </div>
+            </div>
           </div>
         </div>
       </div>

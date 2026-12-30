@@ -29,7 +29,7 @@ export const CLINICAL_PRESETS: ReadonlyArray<ClinicalPreset> = [
   {
     id: 'bococizumab',
     name: 'Bococizumab',
-    clinicalMeta: '20.1 nm · IgG2 κ',
+    clinicalMeta: 'Strong clumping · IgG2',
     isotypeShort: 'IgG2 κ',
     hcSubtype: 'IgG2',
     lcSubtype: 'Kappa',
@@ -55,7 +55,7 @@ export const CLINICAL_PRESETS: ReadonlyArray<ClinicalPreset> = [
   {
     id: 'adalimumab',
     name: 'Adalimumab',
-    clinicalMeta: '7.5 nm · IgG1 κ',
+    clinicalMeta: 'Mild clumping · IgG1',
     isotypeShort: 'IgG1 κ',
     hcSubtype: 'IgG1',
     lcSubtype: 'Kappa',
@@ -81,7 +81,7 @@ export const CLINICAL_PRESETS: ReadonlyArray<ClinicalPreset> = [
   {
     id: 'trastuzumab',
     name: 'Trastuzumab',
-    clinicalMeta: '1.0 nm · IgG1 κ',
+    clinicalMeta: 'Very smooth · IgG1',
     isotypeShort: 'IgG1 κ',
     hcSubtype: 'IgG1',
     lcSubtype: 'Kappa',
@@ -233,8 +233,8 @@ export interface ZeroShotBarRow {
 
 export const BENCHMARK_CARD_A_ROWS: ReadonlyArray<ZeroShotBarRow> = [
   {
-    label: 'ThermoAb-ZS (3D)',
-    mobileLabel: 'ThermoAb-ZS (3D)',
+    label: 'ThermoAb 3D (no training)',
+    mobileLabel: 'ThermoAb 3D',
     value: 0.5518,
     display: '+0.55',
     color: '#C84B31',
@@ -242,16 +242,16 @@ export const BENCHMARK_CARD_A_ROWS: ReadonlyArray<ZeroShotBarRow> = [
     valColor: '#A63923',
   },
   {
-    label: 'AbLang2 (trained)',
-    mobileLabel: 'AbLang2 (trained)',
+    label: 'AbLang2 AI (trained)',
+    mobileLabel: 'AbLang2 AI',
     value: 0.5344,
     display: '+0.53',
     color: '#2457C5',
     valColor: '#47505E',
   },
   {
-    label: 'Raw 3D dipole',
-    mobileLabel: 'Raw 3D dipole',
+    label: 'Raw 3D charge tilt',
+    mobileLabel: '3D charge tilt',
     value: 0.5095,
     display: '+0.51',
     color: '#D6684F',
@@ -267,8 +267,8 @@ export const BENCHMARK_CARD_A_ROWS: ReadonlyArray<ZeroShotBarRow> = [
     valColor: '#47505E',
   },
   {
-    label: 'Antibody AI (0-shot)',
-    mobileLabel: 'Antibody AI (0-shot)',
+    label: 'Antibody AI (no training)',
+    mobileLabel: 'AI (no train)',
     value: 0.1122,
     display: '+0.11',
     color: '#B5BCC8',
@@ -298,21 +298,21 @@ export const BENCHMARK_CARD_B_ROWS: ReadonlyArray<ClinicalTestRow> = [
     boldAvg5: true,
   },
   {
-    model: 'MultiLM (3-AI)',
+    model: '3-AI ensemble',
     clumping: '0.60',
     stickiness: '0.51',
     avg5: '0.45',
     jain2017: '0.38',
   },
   {
-    model: 'AbLang2',
+    model: 'AbLang2 AI',
     clumping: '0.58',
     stickiness: '0.47',
     avg5: '0.44',
     jain2017: '0.34',
   },
   {
-    model: 'ESM2 + TAP (#1)',
+    model: 'ESM-2 + TAP (prev. top)',
     clumping: '0.44',
     stickiness: '0.41',
     avg5: '0.37',
@@ -320,7 +320,7 @@ export const BENCHMARK_CARD_B_ROWS: ReadonlyArray<ClinicalTestRow> = [
     boldAvg5: true,
   },
   {
-    model: 'ESM-2 650M',
+    model: 'ESM-2 (650M)',
     clumping: '0.46',
     stickiness: '0.44',
     avg5: '0.42',
@@ -342,7 +342,7 @@ export interface TransferRow {
 export const BENCHMARK_CARD_C_ROWS: ReadonlyArray<TransferRow> = [
   {
     test: 'Jain 2024 HIC (<90% NW)',
-    mobileTest: 'Jain 2024 HIC',
+    mobileTest: 'Stickiness · Jain 2024',
     cohort: 'n = 37',
     thermoabVariant: 'Sequence',
     ai: '+0.03',
@@ -352,7 +352,7 @@ export const BENCHMARK_CARD_C_ROWS: ReadonlyArray<TransferRow> = [
   },
   {
     test: 'Jetha 2018 HIC (<90% NW, 1 scaffold)',
-    mobileTest: 'Jetha 2018 (1 scaffold)',
+    mobileTest: 'Stickiness · Jetha 2018',
     cohort: 'n = 97',
     thermoabVariant: 'Blended 1D',
     ai: '+0.02',
@@ -362,7 +362,7 @@ export const BENCHMARK_CARD_C_ROWS: ReadonlyArray<TransferRow> = [
   },
   {
     test: 'Jain 2017 → GDPa1 HIC (<90% NW)',
-    mobileTest: 'Jain 2017 → GDPa1 HIC',
+    mobileTest: 'Stickiness · Jain → Main lab',
     cohort: 'n = 105',
     thermoabVariant: 'Blended 3D',
     ai: '+0.26',
@@ -371,7 +371,7 @@ export const BENCHMARK_CARD_C_ROWS: ReadonlyArray<TransferRow> = [
   },
   {
     test: 'GDPa1 → Jain 2017 HIC (<90% NW)',
-    mobileTest: 'Jain 2017 HIC',
+    mobileTest: 'Stickiness · Jain 2017',
     cohort: 'n = 137',
     thermoabVariant: 'Blended 3D',
     ai: '+0.30',
@@ -380,7 +380,7 @@ export const BENCHMARK_CARD_C_ROWS: ReadonlyArray<TransferRow> = [
   },
   {
     test: 'GDPa1 → Jain 2017 AC-SINS (<90% NW)',
-    mobileTest: 'Jain 2017 AC-SINS',
+    mobileTest: 'Clumping · Jain 2017',
     cohort: 'n = 137',
     thermoabVariant: 'Blended 3D',
     ai: '+0.52',
@@ -391,62 +391,62 @@ export const BENCHMARK_CARD_C_ROWS: ReadonlyArray<TransferRow> = [
 
 export const GLOSSARY_ITEMS: ReadonlyArray<{ term: string; definition: string }> = [
   {
-    term: 'Variable region (Fv)',
+    term: 'Antibody tip (variable region, Fv)',
     definition:
-      'The paired heavy (VH) and light (VL) tips at the arms of a Y-shaped antibody. They grab the drug target and drive most clumping risk.',
+      'The paired heavy (VH) and light (VL) tips at the ends of a Y-shaped antibody. They grab the medicine target and drive most clumping risk.',
   },
   {
-    term: 'Binding loops (H1–H3, L1–L3)',
+    term: 'Binding loops (H1–H3 and L1–L3)',
     definition:
-      'Six exposed loops (called CDRs) at the antibody tip. Oily or positively charged spots here make antibodies stick together.',
+      'Six exposed loops at the very tip of the antibody, also called CDRs. Oily patches or extra positive charge on these loops make antibodies stick together.',
   },
   {
-    term: 'Self-clumping (AC-SINS)',
+    term: 'Self-clumping test (AC-SINS)',
     definition:
-      'A lab test at blood pH 7.4 that spots antibodies pulling toward each other in liquid. It tracks nanoparticle color shift (Δλ_max), not clinical trial outcomes.',
+      'A lab test at blood pH 7.4 that measures whether antibodies pull toward each other in liquid by tracking a color shift on tiny gold particles. It checks lab prep behavior, not clinical trial outcomes.',
   },
   {
-    term: 'Surface stickiness (HIC)',
+    term: 'Surface stickiness test (HIC)',
     definition:
-      'A lab filter test that times how long an antibody clings to an oily column. Exposed greasy letters (W, Y, F, I, L) make antibodies stick.',
+      'A lab filter test that times how long an antibody clings to an oily column. Exposed water-avoiding letters (W, Y, F, I, L) make antibodies stick longer.',
   },
   {
-    term: 'Off-target binding (PR-CHO)',
+    term: 'Off-target cell sticking (PR-CHO)',
     definition:
-      'A lab test for unwanted sticking to cell membranes. Extra positive charge at the tip pulls the antibody onto negatively charged cell surfaces.',
+      'A lab test for unwanted sticking to bystander cells. Extra positive charge at the antibody tip pulls it onto negatively charged cell membranes.',
   },
   {
-    term: '3D tip dipole & pI',
+    term: '3D charge tilt & neutral pH (pI)',
     definition:
-      'The charge gap from the base to the binding loops — a proposed cause of clumping. pI is the pH where the tip has zero net charge.',
+      'The electric charge imbalance between the base of the tip and its binding loops, which can pull neighboring antibodies together. The pI is the pH level where the tip carries zero net charge.',
   },
   {
-    term: 'Heat stability (Tm2) & cell yield (Titer)',
+    term: 'Heat stability & cell yield',
     definition:
-      'Tm2 is the heat level (°C) where the antibody unfolds, set mostly by IgG1/IgG2/IgG4 type. Titer measures how much antibody lab cells make.',
+      'Heat stability (Tm2) is the temperature where the antibody unfolds, controlled largely by its IgG1, IgG2, or IgG4 lower backbone. Cell yield (Titer) measures how much antibody lab cells produce.',
   },
   {
-    term: 'Physics-guided blending',
+    term: 'Physics-guided AI blend',
     definition:
-      'A smooth learned mix of 3D physics and AI, fit by nested cross-validation. It uses physics for surface tests, AI for cell yield, and IgG type for heat stability.',
+      'A smooth mix of 3D physics and protein AI fit on held-out antibody groups. It leans on physics for surface tests, AI for cell yield, and the IgG backbone for heat stability.',
   },
 ];
 
 export const TECHNICAL_NOTES: ReadonlyArray<{ heading: string; body: string }> = [
   {
-    heading: 'Zero-shot 3D physics (0 training labels)',
-    body: 'On GDPa1 AC-SINS pH 7.4 (n = 242), ThermoAb-ZS (3D) scores ρ = +0.5518 (95% CI +0.458 to +0.636, p = 1.1 × 10⁻²⁰, AUC 0.7868). It beats all 13 official comparators reporting AC-SINS (best AI AbLang2 +0.5344; commercial MOE 3D +0.4656). The raw unfitted 3D axial tip dipole alone scores +0.5095 (beating 12 of 13, trailing AbLang2).',
+    heading: 'Clumping accuracy with zero training',
+    body: 'On 242 drug-stage antibodies from the public GDPa1 dataset, ThermoAb 3D physics reaches a +0.5518 rank match on pH 7.4 self-clumping with zero training labels (95% confidence range +0.46 to +0.64). That ranks ahead of all 13 published models tested on this assay, including trained AbLang2 AI (+0.5344) and commercial MOE 3D software (+0.4656). The raw 3D tip charge tilt alone scores +0.5095.',
   },
   {
-    heading: '5-fold cluster cross-validation',
-    body: 'All blended models use nested 5-fold cluster CV with zero test leaks. On GDPa1 Full-IgG (tip + constant IgG type), ThermoAb-Gate-3D reaches 0.4938 mean Spearman ρ across 5 tests (per-fold avg 0.4703), vs. 0.3693 mean Spearman ρ for the top official ESM-2 + TAP Ridge baseline. Separately, ThermoAb-Gate-3D scores 0.7913 red-flag AUC across the 5 tests. On strict Fv-only inputs it reaches 0.4561 mean ρ (vs. 0.4004 for MultiLM). On uniform-IgG1 Jain 2017 (n = 137), it reaches 0.5191 mean ρ across 9 tests.',
+    heading: 'Held-out testing across five lab assays',
+    body: 'We split unrelated antibody groups into five separate folds so test drugs never leak into training. Adding the lower stem type reaches 0.4938 across five tests (versus 0.3693 for the prior top ESM-2 + TAP model) and a 0.7913 red-flag score. Tips alone score 0.4561, and a second lab set of 137 uniform-IgG1 drugs averages 0.5191 across nine tests.',
   },
   {
-    heading: 'Cross-lab unseen antibody transfer (<90% NW)',
-    body: 'External lab tests filter out any antibody with 90% or higher global Needleman–Wunsch match (match +1, mismatch −1, gap −2). Pure AbLang2 drops to +0.0319 on Jain 2024 HIC (n = 37) and +0.0204 on Jetha 2018 HIC (n = 97). ThermoAb holds +0.51 to +0.69 across the four HIC stickiness transfers and +0.6203 on 3D Jain 2017 clumping (AC-SINS). Strict <90% NW sequence-only Jain 2024 clumping (n = 37) is lower (+0.2302 best).',
+    heading: 'Testing across different labs',
+    body: 'Each model trains in one lab and tests in another after dropping any drug with 90% or more sequence match. Pure AbLang2 AI drops to +0.03 on Jain 2024 stickiness (37 drugs) and +0.02 on Jetha 2018 (97 variants). ThermoAb holds +0.51 to +0.69 across all four stickiness sets and +0.6203 on 3D Jain 2017 clumping. Sequence-only clumping on the 37-drug Jain 2024 set is harder (+0.2302).',
   },
   {
-    heading: 'Cohort scope & scientific limits',
-    body: 'Jain 2017 shares 135/137 sequences with GDPa1 (133 matched ABB3 3D structures joined by Fv sequence), making it a cross-lab reassay on matched antibodies. Jetha 2018 contains 97 variants of one parent scaffold. All scores measure lab prep behavior, not clinical trial outcomes. Concept DOI: 10.5281/zenodo.24727880.',
+    heading: 'Dataset scope & scientific limits',
+    body: 'The Jain 2017 study shares 135 of 137 sequences with the main 246-drug GDPa1 benchmark (133 with matched 3D structures), making it a cross-lab re-measurement of known drugs. The Jetha 2018 dataset tests 97 variants built on one parent antibody scaffold. Every score in ThermoAb predicts lab prep tests rather than clinical trial outcomes. Preprint DOI: 10.5281/zenodo.24727880.',
   },
 ];

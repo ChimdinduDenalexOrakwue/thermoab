@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { GLOSSARY_ITEMS, TECHNICAL_NOTES } from '../engine/clinicalData.ts';
 import { BookIcon, DocIcon, GitHubIcon, XLogoIcon } from './Icons.tsx';
+import { FooterSuiteNav } from './ProjectSwitcher.tsx';
 
 export function ReferenceDrawersAndFooter() {
   const [glossaryOpen, setGlossaryOpen] = useState(false);
@@ -76,6 +77,7 @@ export function ReferenceDrawersAndFooter() {
 
       <footer className="site-footer">
         <div className="container">
+          <FooterSuiteNav currentId="thermoab" />
           <div className="footer-ants-row">
             <a
               href="https://doi.org/10.5281/zenodo.24727880"

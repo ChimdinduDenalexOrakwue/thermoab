@@ -54,8 +54,13 @@ export function InfoIcon() {
   return (
     <svg className="info-svg" width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
       <circle cx="8" cy="8" r="6.5" stroke="currentColor" strokeWidth="1.35" />
-      <line x1="8" y1="7.2" x2="8" y2="11.2" stroke="currentColor" strokeWidth="1.35" strokeLinecap="round" />
-      <circle cx="8" cy="4.8" r="0.65" fill="currentColor" />
+      <path
+        d="M6.2 6.2a1.9 1.9 0 0 1 3.55.85c0 1.05-1.15 1.35-1.55 1.85-.15.18-.2.42-.2.75"
+        stroke="currentColor"
+        strokeWidth="1.3"
+        strokeLinecap="round"
+      />
+      <circle cx="8" cy="11.6" r="0.7" fill="currentColor" />
     </svg>
   );
 }
@@ -124,12 +129,12 @@ export function HeroAntibodySvgDesktop() {
       width="100%"
       style={{ display: 'block' }}
       role="img"
-      aria-label="Proposed biophysical mechanism schematic comparing even surface charge associated with low colloidal self-interaction (Trastuzumab) against a hypothesized 3D axial tip dipole and hydrophobic CDR patch associated with elevated colloidal self-interaction (Bococizumab)"
+      aria-label="Diagram comparing a balanced antibody with even surface charge that stays separate (Trastuzumab) against an uneven antibody whose charged tip and oily patch pull neighbors together (Bococizumab)"
     >
       {/* Panel 01: Balanced Antibody */}
       <rect x="0.5" y="0.5" width="308" height="243" rx="3" fill="#F2F6FC" stroke="#DCE5F4" />
       <text x="16" y="23" fill="#2457C5" fontSize="9.5" fontWeight="600" letterSpacing="0.06em" fontFamily="IBM Plex Mono, monospace">
-        01 · BALANCED
+        BALANCED
       </text>
 
       {/* Left Balanced Antibody (upright at x=86) */}
@@ -195,7 +200,7 @@ export function HeroAntibodySvgDesktop() {
       {/* Panel 02: Polarized Antibody (Proposed Mechanism) */}
       <rect x="319.5" y="0.5" width="308" height="243" rx="3" fill="#FCF4F1" stroke="#ECD3CB" />
       <text x="336" y="23" fill="#C84B31" fontSize="9.5" fontWeight="600" letterSpacing="0.06em" fontFamily="IBM Plex Mono, monospace">
-        02 · POLARIZED (PROPOSED)
+        POLARIZED
       </text>
 
       {/* Callout: 3D dipole */}
@@ -203,9 +208,9 @@ export function HeroAntibodySvgDesktop() {
         3D dipole
       </text>
 
-      {/* Callout: hydrophobic patch */}
+      {/* Callout: oily patch */}
       <text x="462" y="75" fill="#A63923" fontSize="9.2" fontWeight="500" fontFamily="IBM Plex Mono, monospace">
-        hydrophobic
+        oily patch
       </text>
       <line x1="459" y1="78" x2="446" y2="95" stroke="#C84B31" strokeWidth="0.9" strokeOpacity="0.65" />
 
@@ -303,12 +308,12 @@ export function HeroAntibodySvgMobile() {
       width="100%"
       style={{ display: 'block' }}
       role="img"
-      aria-label="Proposed biophysical schematic comparing even surface charge associated with low colloidal self-interaction (Trastuzumab) versus hypothesized tip-dipole attraction associated with elevated colloidal self-interaction (Bococizumab)"
+      aria-label="Diagram comparing an evenly charged antibody that stays separate (Trastuzumab) against an unevenly charged antibody whose tip pulls neighbors together (Bococizumab)"
     >
       {/* Left: 01 · BALANCED */}
       <rect x="0.5" y="0.5" width="171" height="145" rx="3" fill="#F2F6FC" stroke="#DCE5F4" />
       <text x="10" y="19" fill="#2457C5" fontSize="8.5" fontWeight="600" letterSpacing="0.06em" fontFamily="IBM Plex Mono, monospace">
-        01 · BALANCED
+        BALANCED
       </text>
       {/* Left Y */}
       <g transform="translate(46 78)">
@@ -343,7 +348,7 @@ export function HeroAntibodySvgMobile() {
       {/* Right: 02 · POLARIZED */}
       <rect x="178.5" y="0.5" width="171" height="145" rx="3" fill="#FCF4F1" stroke="#ECD3CB" />
       <text x="188" y="19" fill="#C84B31" fontSize="8.5" fontWeight="600" letterSpacing="0.06em" fontFamily="IBM Plex Mono, monospace">
-        02 · POLARIZED
+        POLARIZED
       </text>
       {/* Upright polarized Y */}
       <g transform="translate(216 82)">
@@ -370,7 +375,7 @@ export function HeroAntibodySvgMobile() {
         <circle cx="16" cy="-20" r="3.3" fill="#C84B31" />
       </g>
       <text x="188" y="133" fill="#A63923" fillOpacity="0.82" fontSize="8.0" fontFamily="IBM Plex Mono, monospace">
-        Proposed dipole · Bococizumab
+        Charged tip · Bococizumab
       </text>
     </svg>
   );

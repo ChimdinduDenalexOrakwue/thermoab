@@ -175,7 +175,7 @@ export function PythonSdkSection() {
               <span>Python</span>{' '}
               <InfoTooltip
                 ariaLabel="About the ThermoAb Python package"
-                content="Core sequence scoring uses standard Python; install thermoab[3d] to score 3D PDB structures."
+                content="Run sequence scoring with standard Python and zero extra libraries. Install the optional [3d] add-on to score 3D antibody structure files."
               />
             </h2>
           </div>
@@ -194,7 +194,7 @@ export function PythonSdkSection() {
                 <InfoTooltip
                   darkSurface
                   ariaLabel="About Python dependencies and thermoab[3d]"
-                  content="Core sequence scoring uses standard Python only. Add thermoab[3d] to score 3D PDB files."
+                  content="Plain thermoab scores amino-acid sequences using standard Python only. Add [3d] if you also want to score 3D PDB structure files."
                 />
               </div>
 
