@@ -4,7 +4,7 @@
 [![PyPI](https://img.shields.io/pypi/v/thermoab?color=2457C5)](https://pypi.org/project/thermoab/)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24727880.svg)](https://doi.org/10.5281/zenodo.24727880)
 [![CI](https://github.com/ChimdinduDenalexOrakwue/thermoab/actions/workflows/ci.yml/badge.svg)](https://github.com/ChimdinduDenalexOrakwue/thermoab/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-47505E)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-47505E)](https://github.com/ChimdinduDenalexOrakwue/thermoab/blob/main/LICENSE)
 
 > **Try it live in your browser (zero install):** **[thermoab.dev](https://thermoab.dev)**.
 
@@ -14,7 +14,7 @@ Antibody drugs are tiny Y-shaped proteins. In a dense liquid dose, they must sta
 
 **ThermoAb** checks these lab risks from sequence and 3D shape. It pairs simple surface physics with antibody AI models in one smooth blend. These scores track lab prep tests, not human trial outcomes.
 
-![ThermoAb 3D Axial Electrostatics & Unseen-Antibody Generalization](docs/figures/thermoab_hero.svg)
+![ThermoAb 3D Axial Electrostatics & Unseen-Antibody Generalization](https://raw.githubusercontent.com/ChimdinduDenalexOrakwue/thermoab/main/docs/figures/thermoab_hero.svg)
 
 ---
 
@@ -30,7 +30,7 @@ Training AI on lab scores hits a second wall. Drug sets are small—only a few h
 
 Building on [**ThermoIDP**](https://github.com/ChimdinduDenalexOrakwue/thermoidp), **ThermoAb** scores 3D surface charge and oiliness before blending with frozen AI models.
 
-1. **Signed 3D Tip-to-Base Charge Dipole:** Each antibody arm has a steady base and six binding loops (`CDRs`) at its tip. Older tools checked only dipole size (`|μ|`), which points the wrong way (`ρ = −0.2024`) on self-clumping (`AC-SINS pH 7.4`). Projecting the 3D charge arrow onto the signed **base → tip axis** captures a clear physical link: a strong positive tip over a neutral or negative base tracks higher clumping risk. That single raw 3D score hits **`ρ = +0.5095`** (`p = 2.17 × 10⁻¹⁷`, `n = 242`) with zero training labels. It beats `12` of `13` official baselines on `AC-SINS`.
+1. **Signed 3D Tip-to-Base Charge Dipole:** Each antibody arm has a steady base and six binding loops (`CDRs`) at its tip. Older tools checked only dipole size (`|μ|`), which points the wrong way (`ρ = −0.2024`) on self-clumping (`AC-SINS pH 7.4`). Projecting the 3D charge arrow onto the signed **base → tip axis** captures a clear physical link: a strong positive tip over a neutral or negative base tracks higher clumping risk. That single raw 3D score hits **`ρ = +0.5095`** (`p = 2.17 × 10⁻¹⁷`, `n = 242`) with zero training labels. It beats `12` of `13` official baselines reporting `AC-SINS` (including `1` random baseline).
 2. **Exact Sequence and 3D Surface Physics:** A pure-Python 1D core needs zero extra packages. It splits all six loops (`246/246` exact vs. official AHo), finds exact `pI` (`+0.9777` zero-shot on Jain 2024 `Fab_pI`), and spots oily sites. The optional `numpy` + `scipy` 3D module adds surface area (`SASA`), oily patches (`ASP`, `SAP3D`), and 3D charge fields (`ESP3D`).
 3. **Gated Physics and AI Fusion:** A smooth weight ($g_{\text{phys}} \in [0, 1]$) blends 3D physics with frozen AI (`AbLang2`, `ESM-2 650M`, `AntiBERTa2`). Without being told any biology, it leans on 3D physics for stickiness `HIC` (`77%`) and clumping `AC-SINS` (`67%`). It leans on AI for cell yield `Titer` (`73%`), and uses constant `IgG1/2/4` type for heat stability `Tm2` (`68%`).
 
@@ -38,9 +38,9 @@ Building on [**ThermoIDP**](https://github.com/ChimdinduDenalexOrakwue/thermoidp
 
 ## Key Verified Results
 
-Results below come from audited test suites across seven public cohorts ([`results/benchmark_summary.json`](results/benchmark_summary.json)). Each row states its exact setup: zero-shot physics (0 labels), official 5-fold cluster CV, cross-lab reassay, or strict `< 90%` sequence-match transfer. Scores track lab prep assays, not human clinical trials.
+Results below come from audited test suites across seven public cohorts ([`results/benchmark_summary.json`](https://github.com/ChimdinduDenalexOrakwue/thermoab/blob/main/results/benchmark_summary.json)). Each row states its exact setup: zero-shot physics (0 labels), official 5-fold cluster CV, cross-lab reassay, or strict `< 90%` sequence-match transfer. Scores track lab prep assays, not human clinical trials.
 
-- **Zero-Shot 3D Physics Beats All 13 Official Baselines on Clumping:** With **0 training labels**, `ThermoAb-ZS (3D)` hits **`ρ = +0.5518`** (`95% CI [+0.458, +0.636]`, `p = 1.1 × 10⁻²⁰`, AUC `0.7868`) on GDPa1 `AC-SINS_pH7.4` (`n = 242`). That beats all **13** official baselines reporting `AC-SINS`, including trained `ablang2_elastic_net` (`+0.5344`) and commercial 3D `moe_baseline` (`+0.4656`).
+- **Zero-Shot 3D Physics Beats All 13 Official Baselines on Clumping:** With **0 training labels**, fixed composite `ThermoAb-ZS (3D)` hits **`ρ = +0.5518`** (`95% CI [+0.458, +0.636]`, `p = 1.1 × 10⁻²⁰`, AUC `0.7868`) on GDPa1 `AC-SINS_pH7.4` (`n = 242`). That beats all **13** official baselines reporting `AC-SINS` (including `1` random baseline), ahead of trained `ablang2_elastic_net` (`+0.5344`) and commercial 3D `moe_baseline` (`+0.4656`).
 - **Top Scores Across 5 Core Lab Tests:** In official 5-fold nested cluster CV on **Full-IgG** GDPa1, blended `ThermoAb-Gate-3D` hits **`0.4938`** 5-test mean `ρ` vs. **`0.3693`** for the top official baseline (`esm2_tap_ridge`). Its 5-test red-flag AUC is **`0.7913`**. On strict **Fv-only** GDPa1, it hits **`0.4561`** mean `ρ` (vs. `0.4004` for `MultiLM`). On **Jain 2017** (`n = 137`, cross-lab reassay), it hits **`0.5191`** across 9 lab tests.
 - **Holds Up on Unseen `<90%` Match Drugs Across Labs:** On strict `< 90%` sequence-match transfers, `AbLang2` drops to **`+0.02–0.03`** on stickiness. `ThermoAb` holds **`+0.51–0.69`** across four HIC stickiness transfers and **`+0.6203`** on 3D Jain 2017 clumping. In the repo's 3D **ABodyBuilder3** run on Jain 2024 (`n = 37`, `< 90%` NW), `Gate3D-OODGate` lifts HIC rank correlation to **`+0.8190`** (vs. `0.1978` for `MultiLM`); the preprint snapshot evaluates Jain 2024 and Jetha 2018 in 1D mode (`+0.6147` and `+0.5065`).
 
@@ -148,8 +148,8 @@ python verify_thermoab.py --ci
 
 ## Artifacts, Sister Projects & Citation
 
-- **Data & receipts:** [`results/benchmark_summary.json`](results/benchmark_summary.json), [`results/dataset_audit.json`](results/dataset_audit.json), and [`results/gdpa1_cv_oof_predictions.csv`](results/gdpa1_cv_oof_predictions.csv).
-- **Code & web app:** [`src/thermoab/`](src/thermoab/), [`scripts/`](scripts/), and the interactive web app [`web/`](web/) at **[thermoab.dev](https://thermoab.dev)**.
+- **Data & receipts:** [`results/benchmark_summary.json`](https://github.com/ChimdinduDenalexOrakwue/thermoab/blob/main/results/benchmark_summary.json), [`results/dataset_audit.json`](https://github.com/ChimdinduDenalexOrakwue/thermoab/blob/main/results/dataset_audit.json), and [`results/gdpa1_cv_oof_predictions.csv`](https://github.com/ChimdinduDenalexOrakwue/thermoab/blob/main/results/gdpa1_cv_oof_predictions.csv).
+- **Code & web app:** [`src/thermoab/`](https://github.com/ChimdinduDenalexOrakwue/thermoab/tree/main/src/thermoab), [`scripts/`](https://github.com/ChimdinduDenalexOrakwue/thermoab/tree/main/scripts), and the interactive web app [`web/`](https://github.com/ChimdinduDenalexOrakwue/thermoab/tree/main/web) at **[thermoab.dev](https://thermoab.dev)**.
 - **Preprint (PDF + LaTeX bundle):** [DOI: 10.5281/zenodo.24727880](https://doi.org/10.5281/zenodo.24727880).
 
 ### Sister Projects
@@ -161,4 +161,4 @@ python verify_thermoab.py --ci
 
 > Chimdindu Denalex Orakwue (2026). *Signed 3D Axial Electrostatics and Physics-Weighted Language Model Fusion for Therapeutic Antibody Developability*. Zenodo. https://doi.org/10.5281/zenodo.24727880
 
-**Author:** Chimdindu Denalex Orakwue ([ORCID: 0009-0003-9851-042X](https://orcid.org/0009-0003-9851-042X)) · **License:** [MIT](LICENSE).
+**Author:** Chimdindu Denalex Orakwue ([ORCID: 0009-0003-9851-042X](https://orcid.org/0009-0003-9851-042X)) · **License:** [MIT](https://github.com/ChimdinduDenalexOrakwue/thermoab/blob/main/LICENSE).

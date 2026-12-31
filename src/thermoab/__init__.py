@@ -3,7 +3,10 @@
 from .numbering import ChainRegions, infer_light_isotype, segment_vh, segment_vl
 from .physics_seq import isoelectric_point, net_charge, score_antibody_seq
 
+__version__ = "0.2.0"
+
 __all__ = [
+    "__version__",
     "ChainRegions",
     "infer_light_isotype",
     "segment_vh",

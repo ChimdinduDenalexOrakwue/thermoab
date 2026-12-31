@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "thermoab"
-version = "0.1.0"
+version = "0.2.0"
 description = "First-principles 1D/3D biophysical and physics-gated developability engine for therapeutic antibodies."
 readme = "README.md"
 license = { text = "MIT" }
@@ -45,8 +45,9 @@ lm = ["torch>=2.1", "transformers>=4.40", "ablang2>=0.2", "rjieba>=0.2"]
 dev = ["pytest>=8.0"]
 
 [project.urls]
-Homepage = "https://github.com/ChimdinduDenalexOrakwue/thermoab"
+Homepage = "https://thermoab.dev"
 Repository = "https://github.com/ChimdinduDenalexOrakwue/thermoab"
+Documentation = "https://doi.org/10.5281/zenodo.24727880"
 Issues = "https://github.com/ChimdinduDenalexOrakwue/thermoab/issues"
 ThermoIDP = "https://github.com/ChimdinduDenalexOrakwue/thermoidp"
 "ThermoIDP DOI" = "https://doi.org/10.5281/zenodo.24708774"
