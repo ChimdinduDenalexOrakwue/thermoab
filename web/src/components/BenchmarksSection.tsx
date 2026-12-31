@@ -170,59 +170,6 @@ export function BenchmarksSection() {
             </table>
           </div>
         </div>
-
-        {/* Full-Width Card D: Uncertainty-weighted physics & AI blending on unfamiliar sequences */}
-        <div className="plate bench-card-c" style={{ marginTop: '14px' }}>
-          <div className="bench-card-header">
-            <h3 className="bench-card-title">
-              <span>Uncertainty-weighted physics blending</span>
-              <InfoTooltip
-                ariaLabel="About inverse-variance Bayesian blending of physics and machine learning"
-                title="Shifting Weight Automatically on Unfamiliar Antibodies"
-                content="Fixed blends use the same mix of physics and machine learning for every antibody, even when a new sequence looks unfamiliar. Weighting each prediction by inverse variance (w ∝ σ⁻²) leans toward the more certain predictor per molecule—cutting held-out low-homology error by 7.29% on hydrophobic stickiness (HIC, 0.221 → 0.205 RMSE, and 13.1% below pure AI) and 4.01% on self-clumping (AC-SINS), as part of a +15.72% average reduction across five cross-domain holdout benchmarks."
-              />
-            </h3>
-            <span className="plate-meta mono">w ∝ σ⁻² · low-homology</span>
-          </div>
-
-          <div className="bench-bar-list">
-            <div className="bench-bar-row">
-              <div className="bench-bar-label-wrap">
-                <span className="bench-bar-name bold">
-                  <span className="desktop-only-inline">Hydrophobic stickiness (HIC) error cut</span>
-                  <span className="mobile-only-inline">HIC error cut</span>
-                </span>
-                <span className="bench-bar-val mono mobile-inline-val" style={{ color: '#16735B' }}>
-                  −7.29%
-                </span>
-              </div>
-              <div className="bench-bar-track" aria-hidden="true">
-                <div className="bench-bar-fill" style={{ width: '73%', backgroundColor: '#16735B' }} />
-              </div>
-              <div className="bench-bar-val mono desktop-only-val" style={{ color: '#16735B' }}>
-                −7.29%
-              </div>
-            </div>
-
-            <div className="bench-bar-row">
-              <div className="bench-bar-label-wrap">
-                <span className="bench-bar-name bold">
-                  <span className="desktop-only-inline">Self-clumping (AC-SINS) error cut</span>
-                  <span className="mobile-only-inline">AC-SINS error cut</span>
-                </span>
-                <span className="bench-bar-val mono mobile-inline-val" style={{ color: '#2457C5' }}>
-                  −4.01%
-                </span>
-              </div>
-              <div className="bench-bar-track" aria-hidden="true">
-                <div className="bench-bar-fill" style={{ width: '40%', backgroundColor: '#2457C5' }} />
-              </div>
-              <div className="bench-bar-val mono desktop-only-val" style={{ color: '#2457C5' }}>
-                −4.01%
-              </div>
-            </div>
-          </div>
-        </div>
       </div>
     </section>
   );

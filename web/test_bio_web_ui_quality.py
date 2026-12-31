@@ -256,15 +256,22 @@ def test_video_captions_disabled_by_default_and_mobile_ready() -> None:
         _check(ve_path.is_file(), f"{app}: missing src/components/VideoExplainer.tsx")
         src = ve_path.read_text(encoding="utf-8")
         _check(
-            re.search(r"<track\b[^>]*\bdefault\b", src, flags=re.DOTALL) is None,
-            f"{app}/VideoExplainer.tsx: <track> must not have default attribute (captions must be off by default)",
+            "<track" not in src,
+            f"{app}/VideoExplainer.tsx: must contain 0 <track> tags (use programmatic webvttCaptions.ts)",
+        )
+        wc_path = _app_dir(app) / "src" / "components" / "webvttCaptions.ts"
+        _check(wc_path.is_file(), f"{app}: missing src/components/webvttCaptions.ts")
+        wc_src = wc_path.read_text(encoding="utf-8")
+        _check(
+            "prepareSafeWebVttCaptions" in src
+            and "addTextTrack" in wc_src
+            and "track.mode = 'disabled'" in wc_src
+            and "onLoadedMetadata" in wc_src
+            and "addtrack" in wc_src,
+            f"{app}: must programmatically attach captions disabled via prepareSafeWebVttCaptions / webvttCaptions.ts",
         )
         _check(
-            "track.mode = 'disabled'" in src and "loadedmetadata" in src and "addtrack" in src,
-            f"{app}/VideoExplainer.tsx: must explicitly disable textTracks on mount, loadedmetadata, and addtrack",
-        )
-        _check(
-            "playsInline" in src and "webkit-playsinline" in src,
+            "playsInline" in src and ("webkit-playsinline" in src or "webkit-playsinline" in wc_src),
             f"{app}/VideoExplainer.tsx: must configure playsInline and webkit-playsinline for mobile playback",
         )
         _check(

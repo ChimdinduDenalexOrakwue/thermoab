@@ -250,6 +250,32 @@ if (/hide-mobile-row|display:\s*['"]none['"]/.test(cardCBlockMatch[1])) {
   throw new Error('Card C row template in BenchmarksSection.tsx must not hide any of the 5 strict <90% NW rows on mobile');
 }
 
+// 6. Verify retracted Bayesian OOD fusion strings are absent across src/
+const srcRoot = path.resolve(__dirname, '../src');
+const retractedThermoabPatterns = [
+  /7\.29%/,
+  /4\.01%/,
+  /15\.72%/,
+  /0\.221\s*→\s*0\.205/,
+  /w\s*∝\s*σ/,
+  /\bBayesian\b/i,
+];
+function scanDir(dir) {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) scanDir(full);
+    else if (/\.(ts|tsx|css|json)$/.test(entry.name)) {
+      const txt = fs.readFileSync(full, 'utf-8');
+      for (const re of retractedThermoabPatterns) {
+        if (re.test(txt)) {
+          throw new Error(`Retracted Bayesian OOD pattern ${re} found in ${path.relative(srcRoot, full)}`);
+        }
+      }
+    }
+  }
+}
+scanDir(srcRoot);
+
 console.log(
-  `CROSS-LANGUAGE PARITY PASSED: ${testCases.length} antibodies (${totalFields} biophysical features + exact AHo CDR loops) + 5/5 strict <90% NW Card C rows (mobile-visible) | max_err = ${maxErr.toExponential(2)} (< 1e-12)`,
+  `CROSS-LANGUAGE PARITY PASSED: ${testCases.length} antibodies (${totalFields} biophysical features + exact AHo CDR loops) + 5/5 strict <90% NW Card C rows (mobile-visible) + 0 retracted strings | max_err = ${maxErr.toExponential(2)} (< 1e-12)`,
 );

@@ -32,7 +32,7 @@ Building on [**ThermoIDP**](https://github.com/ChimdinduDenalexOrakwue/thermoidp
 
 1. **Signed 3D Tip-to-Base Charge Dipole:** Each antibody arm has a steady base and six binding loops (`CDRs`) at its tip. Older tools checked only dipole size (`|μ|`), which points the wrong way (`ρ = −0.2024`) on self-clumping (`AC-SINS pH 7.4`). Projecting the 3D charge arrow onto the signed **base → tip axis** captures a clear physical link: a strong positive tip over a neutral or negative base tracks higher clumping risk. That single raw 3D score hits **`ρ = +0.5095`** (`p = 2.17 × 10⁻¹⁷`, `n = 242`) with zero training labels. It beats `12` of `13` official baselines on `AC-SINS`.
 2. **Exact Sequence and 3D Surface Physics:** A pure-Python 1D core needs zero extra packages. It splits all six loops (`246/246` exact vs. official AHo), finds exact `pI` (`+0.9777` zero-shot on Jain 2024 `Fab_pI`), and spots oily sites. The optional `numpy` + `scipy` 3D module adds surface area (`SASA`), oily patches (`ASP`, `SAP3D`), and 3D charge fields (`ESP3D`).
-3. **Uncertainty-Aware Physics and AI Fusion:** A smooth weight ($g_{\text{phys}} \in [0, 1]$) blends 3D physics with frozen AI (`AbLang2`, `ESM-2 650M`, `AntiBERTa2`). Without being told any biology, it leans on 3D physics for stickiness `HIC` (`77%`) and clumping `AC-SINS` (`67%`). It leans on AI for cell yield `Titer` (`73%`), and uses constant `IgG1/2/4` type for heat stability `Tm2` (`68%`). On low-homology antibodies, Bayesian inverse-variance fusion ($w \propto \sigma^{-2}$) shifts trust per antibody using model uncertainty.
+3. **Gated Physics and AI Fusion:** A smooth weight ($g_{\text{phys}} \in [0, 1]$) blends 3D physics with frozen AI (`AbLang2`, `ESM-2 650M`, `AntiBERTa2`). Without being told any biology, it leans on 3D physics for stickiness `HIC` (`77%`) and clumping `AC-SINS` (`67%`). It leans on AI for cell yield `Titer` (`73%`), and uses constant `IgG1/2/4` type for heat stability `Tm2` (`68%`).
 
 ---
 
@@ -42,8 +42,7 @@ Results below come from audited test suites across seven public cohorts ([`resul
 
 - **Zero-Shot 3D Physics Beats All 13 Official Baselines on Clumping:** With **0 training labels**, `ThermoAb-ZS (3D)` hits **`ρ = +0.5518`** (`95% CI [+0.458, +0.636]`, `p = 1.1 × 10⁻²⁰`, AUC `0.7868`) on GDPa1 `AC-SINS_pH7.4` (`n = 242`). That beats all **13** official baselines reporting `AC-SINS`, including trained `ablang2_elastic_net` (`+0.5344`) and commercial 3D `moe_baseline` (`+0.4656`).
 - **Top Scores Across 5 Core Lab Tests:** In official 5-fold nested cluster CV on **Full-IgG** GDPa1, blended `ThermoAb-Gate-3D` hits **`0.4938`** 5-test mean `ρ` vs. **`0.3693`** for the top official baseline (`esm2_tap_ridge`). Its 5-test red-flag AUC is **`0.7913`**. On strict **Fv-only** GDPa1, it hits **`0.4561`** mean `ρ` (vs. `0.4004` for `MultiLM`). On **Jain 2017** (`n = 137`, cross-lab reassay), it hits **`0.5191`** across 9 lab tests.
-- **Holds Up on Unseen `<90%` Match Drugs Across Labs:** On strict `< 90%` sequence-match transfers, `AbLang2` drops to **`+0.02–0.03`** on stickiness. `ThermoAb` holds **`+0.51–0.69`** across four HIC stickiness transfers and **`+0.6203`** on 3D Jain 2017 clumping. With 3D **ABodyBuilder3** structures and OOD-gating on Jain 2024 (`n = 37`, `< 90%` NW), `Gate3D-OODGate` lifts HIC rank correlation to **`+0.8190`** (vs. `0.1978` for `MultiLM`).
-- **Bayesian Inverse-Variance OOD Fusion ($w \propto \sigma^{-2}$):** On low-homology out-of-distribution splits, weighting physics and ML by inverse predictive variance cuts test error beyond fixed-weight blending. It reduces **ThermoAb HIC** OOD RMSE by **`+7.29%`** (`0.2212 → 0.2050`) and **ThermoAb AC-SINS** OOD RMSE by **`+4.01%`** (`7.7463 → 7.4356`). This is part of a 5-benchmark scientific transfer suite averaging **`+15.72%`** OOD RMSE reduction across materials, brain entry, antibodies, and small molecules.
+- **Holds Up on Unseen `<90%` Match Drugs Across Labs:** On strict `< 90%` sequence-match transfers, `AbLang2` drops to **`+0.02–0.03`** on stickiness. `ThermoAb` holds **`+0.51–0.69`** across four HIC stickiness transfers and **`+0.6203`** on 3D Jain 2017 clumping. In the repo's 3D **ABodyBuilder3** run on Jain 2024 (`n = 37`, `< 90%` NW), `Gate3D-OODGate` lifts HIC rank correlation to **`+0.8190`** (vs. `0.1978` for `MultiLM`); the preprint snapshot evaluates Jain 2024 and Jetha 2018 in 1D mode (`+0.6147` and `+0.5065`).
 
 ### GDPa1 Benchmark (5-Fold Cluster CV & Zero-Shot)
 
@@ -59,7 +58,7 @@ Results below come from audited test suites across seven public cohorts ([`resul
 | *Official `#1` `esm2_tap_ridge` (Full-IgG)* | Official 5-fold CV | 0.4138 | 0.2455 | 0.2233 | 0.5220 | 0.4416 | 0.3693 | — |
 | **`ThermoAb_Gate_3D_FullIgG` (Full-IgG Main)** | 5-fold nested CV | **0.6747** | **0.3112** | 0.2719 | **0.5614** | **0.6498** | **0.4938** | **0.7913** |
 
-### Cross-Lab External Transfer (`< 90%` Global NW Match) & Bayesian OOD Fusion
+### Cross-Lab External Transfer (`< 90%` Global NW Match)
 
 | External Transfer Test | Protocol / Notes | Test `n` | ESM2-650M | AbLang2 | MultiLM | **ThermoAb-ZS** *(0-label)* | **ThermoAb (Best)** |
 |---|---|---:|---:|---:|---:|---:|---:|
@@ -67,7 +66,6 @@ Results below come from audited test suites across seven public cohorts ([`resul
 | GDPa1 $\to$ **Jetha 2018 HIC** | `< 90%` NW single-scaffold transfer | 97 | 0.3691 | **0.0204** | 0.2600 | 0.4475 | **0.5065** *(Blend 1D; Seq 0.5862)* |
 | Jain 2017 $\to$ **GDPa1-disjoint HIC** | `< 90%` NW external transfer (3D) | 105 | 0.1642 | 0.2590 | 0.2569 | 0.3469 | **0.5054** *(Blended 3D)* |
 | GDPa1-disjoint $\to$ **Jain 2017 HIC / AC-SINS** | `< 90%` NW external transfer (3D) | 137 | 0.4884 / 0.1971 | 0.3022 / 0.5223 | 0.4223 / 0.4497 | 0.6271 / 0.5795 | **0.6906** / **0.6203** *(Blended 3D)* |
-| **Low-Homology OOD RMSE (Bayesian $w \propto \sigma^{-2}$)** | HIC / AC-SINS vs. fixed blend | 49 | — | — | — | 0.2297 / 7.8446 *(Prior)* | **0.2050 (`+7.29%`)** / **7.4356 (`+4.01%`)** |
 
 ---
 
@@ -99,7 +97,7 @@ Results below come from audited test suites across seven public cohorts ([`resul
 
 - **Lab prep vs. clinical trials:** All scores measure lab tests in a dish. They do not predict if a drug passes human clinical trials.
 - **Yield (`Titer`) and heat (`Tm2`):** Surface clumping physics alone cannot predict cell yield (`ZS-3D` `−0.1304`) or full-IgG `Tm2`. That is why ThermoAb blends with AI for `Titer` and IgG type for `Tm2`.
-- **3D mode needs an Fv PDB file:** Predicted 3D models (such as ABodyBuilder3) unlock the full 3D axial dipole (`~220 ms/Ab`). Without a PDB file, ThermoAb falls back cleanly to its zero-dependency 1D sequence engine.
+- **3D mode needs an Fv PDB file:** Predicted 3D models (such as ABodyBuilder3) enable the full 3D axial dipole (`~220 ms/Ab`). Without a PDB file, ThermoAb falls back cleanly to its zero-dependency 1D sequence engine.
 
 </details>
 
